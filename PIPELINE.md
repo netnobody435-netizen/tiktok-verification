@@ -2,14 +2,14 @@
 
 Owner's instruction (2026-12-23): make as many videos as possible and post them automatically.
 Account: TikTok `thisisntirl`, Metricool brand 5561970, timezone America/New_York.
-Post to YouTube Shorts too once getBrandSettings lists a YouTube channel for that brand.
+Also YouTube channel Heros of the Past (@HerosofthePast3, UCZnImzWx1ex05npIVO65_Rw), same Metricool brand, linked 2026-12-23. Every new video goes to both. If one network is missing from getBrandSettings, post to the other and say so in the report.
 Work on branch `war-stories` only. Never touch `main` (TikTok's verification files).
 
 ## 0. Setup
 `pip install --break-system-packages -r requirements.txt`; check ffmpeg and the Anton font.
 Read `queue.json`. Resume a story in state `making`; otherwise take the first `todo`, set `making`, commit, push.
 When fewer than 3 `todo` are left, add more from https://www.purpleheartmission.org/stories-of-valor-home .
-Metricool's free plan publishes 20 posts a month. If the target month already has 20 (published plus scheduled), make the video but schedule it for the first open slot next month.
+Metricool's free plan publishes 20 posts a month. If the target month already has 20 (published plus scheduled; count each network's post separately until Metricool shows otherwise), make the video but schedule it for the first open slot next month.
 If 10 or more pipeline posts are already waiting, stop: the monthly cap is the limit, so more videos would only pile up.
 
 ## 1. Facts
@@ -47,7 +47,7 @@ Never post if qc fails or a frame is broken.
 2. URL: https://raw.githubusercontent.com/netnobody435-netizen/tiktok-verification/war-stories/videos/<slug>.mp4
 3. getScheduledPosts: stop if this story is already there.
 4. Time: the first free slot at 10:00, 12:00 or 18:00 New York time, at least 24 hours away. The owner can cancel in that window.
-5. createScheduledPost: autoPublish true; tiktokData PUBLIC_TO_EVERYONE, isAigc true, comments on, and a `title` (Metricool rejects TikTok posts without one). The reply's `media` must be a static.metricool.com address: that means Metricool copied the file. YouTube if linked: short, public, not for kids, EDUCATION, title under 70 characters.
+5. createScheduledPost: autoPublish true; tiktokData PUBLIC_TO_EVERYONE, isAigc true, comments on, and a `title` (Metricool rejects TikTok posts without one). The reply's `media` must be a static.metricool.com address: that means Metricool copied the file. YouTube, as a second post at the same time: youtubeData type short, privacy public, madeForKids false, category EDUCATION, isAiGeneratedContent true, title under 70 characters, 5 or so tags.
 6. Caption: hook; who, where, when; "Animated retelling of a true story. Source: National Purple Heart Honor Mission."; 4 or 5 tags.
 7. Confirm with getScheduledPosts. Save id and time in `queue.json`, status `scheduled`, push.
 Never change posts this pipeline did not make. Never reply to comments or messages.
