@@ -49,8 +49,30 @@ def main(st,SD,WD,ROOT,preview=None):
         if not used: return None
         s.flush(); a=np.frombuffer(s.get_data(),np.uint8).reshape(H,W,4).copy(); return a
     yy,xx=np.mgrid[0:H//8,0:W//8]; vg=1-.30*np.clip(((xx/(W/8)-.5)**2*1.5+(yy/(H/8)-.47)**2*1.7),0,1); VG=cv2.resize((vg*255).astype(np.uint8),(W,H)); VG=cv2.merge([VG]*3)
+    import cards as insert_cards; CARDS=insert_cards.bake(st,WD); HITS=getattr(st,'HITS',[]); assert len(HITS)<=3,'at most 3 full-picture hits in a film'
+    GL=getattr(st,'GLOW',.55)
+    def glow(img):   # light spilling off fire, lamps and the sun: strong red, little blue
+        s=cv2.resize(img,(W//4,H//4),interpolation=cv2.INTER_AREA); m=((s[:,:,2]>=249)&(s[:,:,0]<176)).astype(np.uint8)
+        if not GL or m.sum()<20: return img
+        s=cv2.multiply(s,cv2.merge([m]*3)); b=cv2.addWeighted(cv2.GaussianBlur(s,(0,0),7),.6,cv2.GaussianBlur(s,(0,0),26),.7,0); return cv2.addWeighted(img,1,cv2.resize(b,(W,H)),GL,0)
+    def held(i):     # hit-stop: the picture freezes 2 to 4 frames on contact, then catches up; sound keeps running
+        for h in HITS:
+            a=round(h[0]*FPS); n=1+h[1]; d=i-a
+            if 0<=d<n: return a
+            if n<=d<3*n: return a+(d-n)*3//2+(1 if d>n else 0)
+        return i
+    def punch(i,img):
+        for h in HITS:
+            d=i-round(h[0]*FPS)
+            if 0<=d<14:
+                z=1+.022*h[1]*math.exp(-d/4); return cv2.warpAffine(img,np.float32([[z,0,(1-z)*W/2],[0,z,(1-z)*H*.42]]),(W,H),flags=cv2.INTER_LINEAR)
+        return img
     def frame(i,img):
-        t=i/FPS; img=cv2.multiply(img,VG,scale=1/255)
+        t=i/FPS; img=cv2.multiply(punch(i,glow(img)),VG,scale=1/255)
+        for a,b,d in CARDS:
+            q=f'{d}/{round((t-a)*FPS)+1:04d}.png'
+            if a<=t<b and os.path.exists(q):
+                c=cv2.imread(q,cv2.IMREAD_UNCHANGED); al=cv2.merge([c[:,:,3]]*3); img=cv2.add(cv2.multiply(img,255-al,scale=1/255),cv2.multiply(c[:,:,:3],al,scale=1/255))
         o=overlay(t)
         if o is not None:
             r=np.where(o[:,:,3].any(1))[0]
@@ -62,7 +84,8 @@ def main(st,SD,WD,ROOT,preview=None):
     def src(i):
         for n,(a,b) in T.items():
             if round(a*FPS)<=i<round(b*FPS): return n,i-round(a*FPS)
-    path=lambda i:'%s/frames/%s/%04d.jpg'%((WD,)+src(i))
+    def path(i):
+        n,k=src(i); j=held(i); m=src(j) if j!=i else (n,k); return '%s/frames/%s/%04d.jpg'%((WD,)+(m if m and m[0]==n else (n,k)))
     if preview:
         o=[cv2.resize(frame(round(float(x)*FPS),cv2.imread(path(round(float(x)*FPS)))),(432,768),interpolation=cv2.INTER_AREA) for x in preview.split(',')]
         while len(o)%4: o.append(o[0]*0)

@@ -36,7 +36,7 @@ def tick(f): t=T(.22); return np.sin(2*np.pi*f*t)*np.exp(-t*17)
 def main(st,SD,W):
     global D,N,tt,fx,mu
     D=st.END; N=int(D*SR); tt=np.arange(N)/SR; fx=np.zeros((N,2)); mu=np.zeros((N,2)); g=globals()
-    exec(compile(open(SD+'/cues.py').read(),'cues.py','exec'),g); fx,mu=g['fx'],g['mu']
+    exec(compile(open(SD+'/cues.py').read(),'cues.py','exec'),g); fx,mu=g['fx'],g['mu']; sf.write(W+'/fx.wav',np.tanh(fx),SR)
     ir=rng.normal(size=(int(1.8*SR),2))*np.exp(-np.arange(int(1.8*SR))/SR*3.2)[:,None]; ir/=np.sqrt((ir**2).sum(0))
     wet=np.stack([fftconvolve(mu[:,c],ir[:,c])[:N] for c in (0,1)],1); m=mu*.8+wet*.42
     v,_=sf.read(W+'/voice.wav'); v=resample_poly(v,2,1); v=np.pad(v,(0,max(0,N-len(v))))[:N]

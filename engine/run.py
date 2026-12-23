@@ -1,4 +1,4 @@
-"""python engine/run.py <slug> tts | still <shot> t,t | sheet | render | blend | audio | compose | qc
+"""python engine/run.py <slug> tts | still <shot> t,t | sheet | render | blend | audio | sync | compose | qc
 Everything story-specific lives in stories/<slug>/story.py. Work files go to work/<slug>/ (not committed)."""
 import sys,os,importlib.util,glob,subprocess
 E=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(E); sys.path.insert(0,E)
@@ -56,4 +56,5 @@ elif mode=='blend':
 elif mode=='tts': import voice; voice.main(st,SD,W)
 elif mode=='audio': import mix; mix.main(st,SD,W)
 elif mode in('compose','preview'): import captions; captions.main(st,SD,W,ROOT,sys.argv[3] if mode=='preview' else None)
+elif mode=='sync': import sync; sync.main(st,W)
 elif mode=='qc': import qc; qc.main(st,W,ROOT)

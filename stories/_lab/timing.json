@@ -1,0 +1,17 @@
+{
+ "lines": [
+  {
+   "shot": "l01",
+   "text": "Then, the roof comes down.",
+   "start": 0.05,
+   "end": 1.463
+  },
+  {
+   "shot": "l02",
+   "text": "Ten men. Three never came home.",
+   "start": 2.763,
+   "end": 4.445
+  }
+ ],
+ "total": 4.744666666666667
+}

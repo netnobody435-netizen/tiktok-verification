@@ -53,6 +53,9 @@ def mat(col,emit=0,alpha=1,fog=True):
         e=n.new('ShaderNodeEmission'); ad=n.new('ShaderNodeAddShader')
         l.new(g.outputs['Normal'],s.inputs[0]); l.new(s.outputs[2],mr.inputs[0]); l.new(mr.outputs[0],mx.inputs[0]); l.new(mx.outputs[2],e.inputs[0])
         l.new(d.outputs[0],ad.inputs[0]); l.new(e.outputs[0],ad.inputs[1]); sh=ad
+        if LOOK.get('ao'):   # soft contact shadow in the ambient light. LOOK['ao'] = reach in metres
+            ao=n.new('ShaderNodeAmbientOcclusion'); ao.samples=4; ao.inputs['Distance'].default_value=LOOK['ao']
+            am=n.new('ShaderNodeMapRange'); am.inputs[3].default_value=LOOK.get('ao_dark',.35); l.new(ao.outputs['AO'],am.inputs[0]); l.new(am.outputs[0],e.inputs[1])
         rim=LOOK.get('rim')
         if rim and (not rim.get('only') or col in rim['only']):
             vm=n.new('ShaderNodeVectorMath'); vm.operation='DOT_PRODUCT'; vm.inputs[1].default_value=V(rim['dir']).normalized(); l.new(g.outputs['Normal'],vm.inputs[0])
@@ -252,3 +255,57 @@ def shake(t,a,f=9): return V((noise.noise(V((t*f,1.3,0))),noise.noise(V((t*f,7.7
 def aim(cam,loc,tgt,lens=35,roll=0):
     cam.location=loc; q=(V(tgt)-V(loc)).to_track_quat('-Z','Y'); cam.rotation_mode='QUATERNION'
     cam.rotation_quaternion=q@Euler((0,0,roll)).to_quaternion(); cam.data.lens=lens
+
+# ---- bakes: react-three-rapier's physics engine and pixelfx's hand-timed effects, played back as facets
+import subprocess,json,hashlib,os
+_E=os.path.dirname(os.path.abspath(__file__)); _C=os.path.join(os.path.dirname(_E),'work','bakes')
+def _bake(script,args=(),stdin=''):
+    k=hashlib.sha1((script+repr(args)+stdin).encode()+open(f'{_E}/{script}','rb').read()).hexdigest()[:16]; p=f'{_C}/{k}.json'
+    if not os.path.exists(p):
+        os.makedirs(_C,exist_ok=True); r=subprocess.run(['node',f'{_E}/{script}',*map(str,args)],input=stdin,capture_output=True,text=True)
+        if r.returncode: raise RuntimeError(f'{script}: {r.stderr[-600:]}  (run engine/setup.sh first?)')
+        open(p+f'.{os.getpid()}','w').write(r.stdout); os.replace(p+f'.{os.getpid()}',p)
+    return json.load(open(p))
+def rigid(o,half,vel=(0,0,0),spin=(0,0,0),hold=0,fixed=False,density=1,bounce=.15,friction=.8,drag=.05,ball=False):
+    """describe one object for simulate(). half = half sizes of its box. hold = seconds it stays put unless a blast hits it"""
+    return dict(o=o,half=list(half),vel=list(vel),spin=list(spin),hold=hold,fixed=fixed,density=density,bounce=bounce,friction=friction,drag=drag,ball=ball)
+def simulate(bodies,dur,ground=0,blasts=(),gravity=-9.8,fps=60):
+    """real collisions: things fall, stack, knock each other over. blasts=[dict(t,pos,radius,speed)]. Objects need no parent.
+    Pieces that overlap at the start fly apart: leave 1 to 2 cm between them."""
+    B=[]
+    for b in bodies:
+        o=b['o']; q=o.rotation_quaternion if o.rotation_mode=='QUATERNION' else o.rotation_euler.to_quaternion(); B.append({**{k:v for k,v in b.items() if k!='o'},'pos':[round(x,5) for x in o.location],'rot':[round(x,6) for x in q]})
+    from mathutils import Quaternion as Q
+    F=_bake('phys_bake.mjs',(),json.dumps(dict(fps=fps,frames=int(dur*fps)+2,gravity=gravity,ground=ground,bodies=B,blasts=[dict(b,pos=list(b['pos'])) for b in blasts])))
+    for i,b in enumerate(bodies):
+        if b['fixed']: continue
+        o=b['o']; o.rotation_mode='QUATERNION'
+        def fn(t,o=o,i=i):
+            x=max(0,min(len(F)-1.001,t*fps)); k=int(x); u=x-k; a,c=F[k][i],F[k+1][i]; o.location=V(a[:3]).lerp(V(c[:3]),u); o.rotation_quaternion=Q(a[3:]).slerp(Q(c[3:]),u)
+        ANIM.append((o,fn))
+def pixel_fx(name,loc,size,t0=0,face=(0,-1),cell=11,speed=1,cols=7,glow=1.1,depth=.5,parent=None,opts=None):
+    """a pixelfx effect rebuilt as faceted puffs. name like 'explosions/big-explosion' (list: node ~/.warstory/pixelfx/tools/list.mjs <word>).
+    size = metres per cell. face = ground direction toward the camera. Only fire, smoke, dirt, water and weather: no game magic or UI."""
+    D=_bake('fx_bake.mjs',(name,cell,30,cols,json.dumps(opts or {}))); fy=V((face[0],face[1],0)).normalized(); rt=V((-fy.y,fy.x,0)); pools=[]
+    def rgb(c): return [int(c[i:i+2],16) for i in (1,3,5)]
+    def hot(c): r,g,b=rgb(c); return r>120 and r-b>48
+    fire=('#e2401a','#ff7a1a','#ffb52e','#fff0a0')   # the averaged cells come out muddy: put fire back on this look's own ramp
+    for k,c in enumerate(D['palette']):
+        n=max(sum(q[2]==k for q in f) for f in D['frames']); h=hot(c)
+        if h: c=fire[min(3,max(0,int((sum(rgb(c))-260)/75)))]
+        m=mat(c,glow) if h else mat(c); P=[]
+        for i in range(n):
+            o=ico(1,m,parent,sub=1,jit=.2,seed=i*13+k); o.visible_shadow=not h; P.append(o)
+        pools.append(P)
+    st={}
+    def fn(t):
+        i=int((t-t0)*30*speed); 
+        if st.get('i')==i: return
+        st['i']=i; use=[0]*len(pools); f=D['frames'][i] if 0<=i<len(D['frames']) else []
+        for x,z,k,cv in f:
+            o=pools[k][use[k]]; use[k]+=1; h=V((x*.73,z*.61,k)); a,b,c=noise.noise(h),noise.noise(h+V((9,2,4))),noise.noise(h+V((3,8,1)))
+            o.location=V(loc)+rt*(x+a*.5)*size+V((0,0,(z+b*.5)*size))+fy*(c*2*depth*size*3); o.scale=(size*(.5+.42*cv+.2*a),)*3; o.rotation_euler=(a*6,b*6,c*6)
+        for P,u in zip(pools,use):
+            for o in P[u:]: o.scale=(.0001,)*3
+    every=[o for P in pools for o in P]
+    for j,o in enumerate(every): ANIM.append((o,fn if j==0 else (lambda t:None)))
