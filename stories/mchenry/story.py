@@ -2,6 +2,7 @@
 import random
 from lp import *
 SLUG='mchenry'; FPS=30; END=50.4
+MIN_LEN=45  # older, shorter story: leave this line out of new ones
 VOICE='am_michael'; SPEED=1.08
 # (shot, text, gap_after)
 L=[
