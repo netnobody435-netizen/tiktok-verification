@@ -6,10 +6,13 @@
    "war": "WWII",
    "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-2lt-william-mchenry-world-war-ii-",
    "hook": "Pilot holds a burning B-24 steady so six can bail out",
-   "status": "rendered",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": ""
+   "status": "scheduled",
+   "scheduled_for": "2026-12-30T10:00:00-05:00",
+   "post_ids": {
+    "tiktok_metricool": 483012072,
+    "uuid": "7835354289761173611"
+   },
+   "notes": "Private test published 2026-12-23 14:20 ET (Metricool 482989619)."
   },
   {
    "slug": "pirga",
