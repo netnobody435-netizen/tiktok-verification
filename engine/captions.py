@@ -1,0 +1,74 @@
+"""Word-by-word captions, labels, vignette and the final encode."""
+import cairocffi as cairo, numpy as np, cv2, json, subprocess, os, math
+W_,H_=1080,1920; W,H=W_,H_; FPS=30; GOLD=(1,.80,.22); WH=(1,1,1)
+def ctx():
+    s=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,H); c=cairo.Context(s); c.select_font_face('Anton'); return s,c
+def text(c,x,y,s,size,col,a=1,sw=.17,):
+    c.set_font_size(size); c.move_to(x,y); c.text_path(s); c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_line_width(size*sw); c.set_source_rgba(.05,.04,.06,a*.92); c.stroke_preserve(); c.set_source_rgba(*col,a); c.fill()
+def wid(c,s,size): c.set_font_size(size); return c.text_extents(s)[4]
+def main(st,SD,WD,ROOT,preview=None):
+    T=st.T; L=json.load(open(SD+'/timing.json'))['lines']
+    cards=[]
+    for l in L:
+        if l['shot'] in st.COUNT_SHOTS: cards.append(dict(s=l['start'],e=l['start']+.75,num=str(len([c for c in cards if 'num' in c])+1))); continue
+        ws=l['text'].split(); w=[len(x)+2+(4 if x[-1] in ',.:' else 0)+(7 if x.startswith('1943') else 0) for x in ws]; tot=sum(w)-(4 if ws[-1][-1]=='.' else 0); t=l['start']; k=(l['end']-l['start'])/tot; tm=[]
+        for x,y in zip(ws,w): tm.append((x.upper(),t,t+y*k)); t+=y*k
+        # clauses -> balanced groups of up to 3 words
+        cl=[[]]
+        for q in tm:
+            cl[-1].append(q)
+            if q[0][-1] in ',.:' and not q[0].startswith('OCTOBER'): cl.append([])
+        for c0 in [c for c in cl if c]:
+            best=None
+            for n in range(1,len(c0)+1):
+                k0=math.ceil(len(c0)/n); gs=[c0[a*len(c0)//n:(a+1)*len(c0)//n] for a in range(n)]
+                if max(sum(len(q[0])+1 for q in g) for g in gs)<=18 and max(len(g) for g in gs)<=4: best=gs; break
+            for g in best or [[q] for q in c0]: cards.append(dict(s=g[0][1],e=g[-1][2],w=g))
+    for a,b in zip(cards,cards[1:]): a['e']=b['s'] if b['s']-a['e']<.35 else a['e']+.25
+    def overlay(t):
+        s,c=ctx(); used=False
+        for d in cards:
+            if d['s']-.02<=t<d['e']:
+                used=True; u=(t-d['s'])/.13; pop=1+.16*(1-min(1,max(0,u)))**2
+                if 'num' in d:
+                    f=min(1,max(0,(t-d['s'])/.16)); size=430*(1.35-.35*(1-(1-f)**3)); n=d['num']; w=wid(c,n,size); text(c,790-w/2,520+size*.12,n,size,GOLD,min(1,(d['e']-t)/.12),.06); break
+                size=108; full=' '.join(q[0] for q in d['w']); 
+                while wid(c,full,size)>880: size-=4
+                size0=size; size*=pop; x=W/2-20-wid(c,full,size)/2
+                for q in d['w']:
+                    text(c,x,1330,q[0],size,GOLD if q[1]-.03<=t<q[2]+.02 or (q is d['w'][-1] and t>=q[1]) else WH); x+=wid(c,q[0]+' ',size)
+                break
+        for a,b,ls,ly in st.LABELS:
+            if a<=t<b:
+                used=True; al=min(1,(t-a)/.2+(.99 if a==0 else 0),(b-t)/.2 if b<st.END-.1 else 1); y=ly
+                for i,x in enumerate(ls):
+                    z=50 if i==0 else 38; ww=wid(c,x,z); text(c,70,y,x,z,WH if i==0 else GOLD,al,.14); y+=58
+                break
+        if t>st.SOURCE[0]:
+            used=True; text(c,70,1580,st.SOURCE[1],27,WH,min(1,(t-st.SOURCE[0])/.3)*.95,.14)
+        if not used: return None
+        s.flush(); a=np.frombuffer(s.get_data(),np.uint8).reshape(H,W,4).copy(); return a
+    yy,xx=np.mgrid[0:H//8,0:W//8]; vg=1-.30*np.clip(((xx/(W/8)-.5)**2*1.5+(yy/(H/8)-.47)**2*1.7),0,1); VG=cv2.resize((vg*255).astype(np.uint8),(W,H)); VG=cv2.merge([VG]*3)
+    def frame(i,img):
+        t=i/FPS; img=cv2.multiply(img,VG,scale=1/255)
+        o=overlay(t)
+        if o is not None:
+            r=np.where(o[:,:,3].any(1))[0]
+            if len(r):
+                a,b=r[0],r[-1]+1; al=255-cv2.merge([o[a:b,:,3]]*3); img[a:b]=cv2.add(cv2.multiply(img[a:b],al,scale=1/255),np.ascontiguousarray(o[a:b,:,:3]))
+        for a,d in st.FLASHES:
+            if 0<=t-a<d: img=cv2.addWeighted(img,1-.75*(1-(t-a)/d),np.full_like(img,(205,240,255)),.75*(1-(t-a)/d),0)
+        return img
+    def src(i):
+        for n,(a,b) in T.items():
+            if round(a*FPS)<=i<round(b*FPS): return n,i-round(a*FPS)
+    path=lambda i:'%s/frames/%s/%04d.jpg'%((WD,)+src(i))
+    if preview:
+        o=[cv2.resize(frame(round(float(x)*FPS),cv2.imread(path(round(float(x)*FPS)))),(432,768),interpolation=cv2.INTER_AREA) for x in preview.split(',')]
+        while len(o)%4: o.append(o[0]*0)
+        cv2.imwrite(WD+'/preview.jpg',np.vstack([np.hstack(o[j:j+4]) for j in range(0,len(o),4)])); print(WD+'/preview.jpg'); return
+    N=round(st.END*FPS); miss=[i for i in range(N) if not os.path.exists(path(i))]; assert not miss,f'{len(miss)} frames missing, first at {miss[0]}'
+    tmp=WD+'/tmp.mp4'; os.makedirs(ROOT+'/videos',exist_ok=True)
+    p=subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {FPS} -i - -i {WD}/mix.wav -map 0:v -map 1:a -vf scale=out_color_matrix=bt709:out_range=tv,format=yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:v libx264 -preset veryfast -crf 19 -af loudnorm=I=-14:TP=-1.5:LRA=7 -ar 48000 -c:a aac -b:a 192k -movflags +faststart -shortest {tmp}'.split(),stdin=subprocess.PIPE)
+    for i in range(N): p.stdin.write(cv2.cvtColor(frame(i,cv2.imread(path(i))),cv2.COLOR_BGR2RGB).tobytes())
+    p.stdin.close(); assert p.wait()==0; os.replace(tmp,f'{ROOT}/videos/{st.SLUG}.mp4'); print(f'{ROOT}/videos/{st.SLUG}.mp4')

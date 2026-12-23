@@ -1,0 +1,158 @@
+{
+ "stories": [
+  {
+   "slug": "mchenry",
+   "name": "William S. McHenry Jr.",
+   "war": "WWII",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-2lt-william-mchenry-world-war-ii-",
+   "hook": "Pilot holds a burning B-24 steady so six can bail out",
+   "status": "rendered",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": ""
+  },
+  {
+   "slug": "pirga",
+   "name": "Michael J. Pirga",
+   "war": "WWII",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/wwii/us-army-air-force-ssg-michael-pirga",
+   "hook": "Buried under a collapsed barracks at Pearl Harbor, dug out by comrades",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": ""
+  },
+  {
+   "slug": "fike",
+   "name": "Zachariah Fike",
+   "war": "GWOT",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/zachariah-fike-captain-united-states-army",
+   "hook": "A tarnished medal in an antique shop leads to a story",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": ""
+  },
+  {
+   "slug": "leavey",
+   "name": "Megan Leavey",
+   "war": "GWOT",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/megan-leavey-corporal-united-states-marine-corps",
+   "hook": "Marine reunited with her military dog Rex",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": ""
+  },
+  {
+   "slug": "hackford",
+   "name": "Richard Hackford Jr.",
+   "war": "Vietnam",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/vietnam-air-force-col-richard-hackford-jr",
+   "hook": "F-105 pilot shot down over Laos in 1966",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": ""
+  },
+  {
+   "slug": "anderson-james",
+   "name": "James Anderson Jr.",
+   "war": "Vietnam",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/us-marine-corps-pfc-james-anderson-vietnam",
+   "hook": "First Black Marine to receive the Medal of Honor for Vietnam service",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": ""
+  },
+  {
+   "slug": "davis",
+   "name": "Ralph Lester Davis",
+   "war": "WWII",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/world-war-ii-army-ralph-davis",
+   "hook": "Tank shelled and burned in Holland, 1944",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": ""
+  },
+  {
+   "slug": "isom",
+   "name": "Luther J. Isom",
+   "war": "WWII",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/world-war-ii-us-navy-seaman-first-class-luther-isom",
+   "hook": "Killed aboard USS Arizona",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": ""
+  },
+  {
+   "slug": "capers",
+   "name": "James Capers Jr.",
+   "war": "Vietnam",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/us-marine-corpos-maj-james-capers-jr-medal-of-honor",
+   "hook": "Marine major, three Purple Hearts, Medal of Honor",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": ""
+  },
+  {
+   "slug": "detommaso",
+   "name": "Dominick De Tommaso",
+   "war": "WWII",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/tech-sgt-dominick-detommaso-us-army-world-war-ii",
+   "hook": "Combat engineer, D-Day and the Bulge",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": ""
+  },
+  {
+   "slug": "oliver",
+   "name": "John D. Oliver",
+   "war": "WWII/Korea/Vietnam",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/wwii-korea-vietnam-cmsgt-john-d-oliver",
+   "hook": "Wounded on a 1944 bombing mission",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": ""
+  },
+  {
+   "slug": "craig",
+   "name": "Warren Craig",
+   "war": "WWII",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/water-tender-second-class-warren-craig-united-states-navy-world-war-ii-a-story-of-valor",
+   "hook": "Injured near Guadalcanal, 1942",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": ""
+  },
+  {
+   "slug": "nadal",
+   "name": "Ramon \"Tony\" Nadal",
+   "war": "Vietnam",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-col-ramon-tony-nadal-vietnam",
+   "hook": "7th Cavalry officer",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": ""
+  },
+  {
+   "slug": "pixler",
+   "name": "Ross Pixler",
+   "war": "GWOT",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/ross-pixler-captain-united-states-army",
+   "hook": "Saved a friend on a mountain at 18",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": ""
+  }
+ ]
+}
