@@ -50,8 +50,13 @@ SK=('#c98f68','#d9a27c','#8a5a3c','#e0ae88','#b87f5a'); NAD='#cf9870'
 OD,OD2,WEB='#5a6440','#525b3a','#6d6a48'
 GR=('#c9b06c','#d8c07c','#b89c58','#a68f52')
 _reset=reset
-def reset(look):   # adaptive sampling: same picture, a third less time
-    s=_reset(look); c=s.cycles; c.use_adaptive_sampling=True; c.adaptive_min_samples=2; c.adaptive_threshold=.05; return s
+def reset(look):   # 2 samples: this film is mostly grass, which is slow. Faces get 3
+    s=_reset(look); s.cycles.samples=SPP; return s
+SPP=2
+def bare(c):   # a colour without the contact-shadow ray: for grass, where it costs the most and shows the least
+    k=('bare',c)
+    if k not in MATS: q=LOOK.get('ao'); m0=MATS.pop((c,0,1,True),None); LOOK['ao']=0; MATS[k]=mat(c); MATS.pop((c,0,1,True)); LOOK['ao']=q; MATS.update({(c,0,1,True):m0} if m0 else {})
+    return MATS[k]
 # ---- ground
 def spin(o,fn): ANIM.append((o,fn))
 def lane(L):
@@ -73,7 +78,7 @@ def blades(P,cols,h=1.2,w=.05,seed=1,z=lambda x,y:0,parent=None,lean=.35,per=7):
             a=rd.uniform(0,2*pi); r=rd.uniform(0,.16)*h; bx,by=x+r*math.cos(a),y+r*math.sin(a); q=rd.uniform(0,2*pi); hh=h*s*rd.uniform(.65,1.1); l=lean*hh*rd.uniform(.2,1); tx,ty=bx+l*math.cos(a)+.10*hh,by+l*math.sin(a); n=len(vs); c,d=math.cos(q)*w*h,math.sin(q)*w*h
             vs+=[(bx-c,by-d,zz-.05),(bx+c,by+d,zz-.05),((bx*.55+tx*.45)+c*.8,(by*.55+ty*.45)+d*.8,zz+hh*.6),((bx*.55+tx*.45)-c*.8,(by*.55+ty*.45)-d*.8,zz+hh*.6),(tx+.10*hh,ty,zz+hh)]
             fs+=[(n,n+1,n+2,n+3),(n+3,n+2,n+4)]; mi+=[k,k]
-    me=bpy.data.meshes.new('grass'); me.from_pydata(vs,[],fs); [me.materials.append(mat(c)) for c in cols]
+    me=bpy.data.meshes.new('grass'); me.from_pydata(vs,[],fs); [me.materials.append(bare(c)) for c in cols]
     for p,i in zip(me.polygons,mi): p.material_index=i
     o=bpy.data.objects.new('grass',me); bpy.context.scene.collection.objects.link(o); o.parent=parent; return o
 def scatter(n,x0,x1,y0,y1,seed=1,skip=None):
@@ -186,7 +191,7 @@ def prone(J,yaw,z=.17,tilt=0):
 def poncho_litter(par,L=1.8):
     e=empty('poncho',par); loft([[(-.3,-L/2,.05),(.3,-L/2,.05),(.12,-L/2,.12),(-.12,-L/2,.12)],[(-.38,-.4,.0),(.38,-.4,.0),(.2,-.4,.24),(-.2,-.4,.24)],[(-.4,.3,.0),(.4,.3,.0),(.22,.3,.27),(-.22,.3,.27)],[(-.3,L/2,.05),(.3,L/2,.05),(.1,L/2,.14),(-.1,L/2,.14)]],mat('#48523a'),None,e); return e
 def nadal(arms=(1,-1)):
-    e=empty('nadal'); b,h=bust(e,OD,None,'#241b14',None,chev=0,skin=NAD,arms=arms); C=mat(WEB)
+    bpy.context.scene.cycles.samples=3; e=empty('nadal'); b,h=bust(e,OD,None,'#241b14',None,chev=0,skin=NAD,arms=arms); C=mat(WEB)
     for sx in (1,-1): box((.05,.014,.62),C,b,(sx*.2,.206,-.16),(.02,0,0)); box((.05,.014,.4),C,b,(sx*.2,-.2,-.05))
     m1(h,.30,1.13); 
     for sx in (1,-1): tube((sx*.165,.05,.28),(sx*.12,.10,.02),.008,.008,mat('#55583c'),h,4)
@@ -610,7 +615,7 @@ def s24b():
 def s25():
     s=reset({**DAWN,'sun':(-.45,.6,.28)}); ground(260,lambda x,y:-.02,('#9a7f5c','#a68a62','#8f7552'),40); blades(scatter(1700,-22,22,1.4,42,4,lambda x,y:abs(x)<.0),('#b89a68','#c9aa74','#a68658','#94764e'),1.0,.045,4); treeline(70,-50,50,18,5,(9,13)); hills(620,95,'#8d7a86',7,1900); hills(1000,190,'#a98d94',9,3000)
     q=V((-.13,.8,.115)).normalized()*1500; disc(None,q,-q,75,mat('#fff0c8',1.05,1,False),32); disc(None,q*1.01,-q,100,mat('#ffd39c',1,1,False),32)
-    e=empty('memorial'); r=m16(e,True,(0,0,.86),(-pi/2,0,0)); h=empty('h',e,(0,-.02,1.24)); m1(h,-.02,1.05); K=mat('#2c241e')
+    s.cycles.samples=3; e=empty('memorial'); r=m16(e,True,(0,0,.86),(-pi/2,0,0)); h=empty('h',e,(0,-.02,1.24)); m1(h,-.02,1.05); K=mat('#2c241e')
     for sx in (-1,1): box((.105,.29,.09),K,e,(sx*.10,-.18,.045)); tube((sx*.10,-.08,.05),(sx*.10,-.07,.30),.062,.07,mat('#4a4c34'),e,7)
     sway([(-1.0,.5),(.95,.6),(1.5,.1),(-1.6,.2),(.45,1.2),(-.4,1.3)],.95,cols=('#b89a68','#c9aa74','#a68658'),amt=.08)
     return lambda t:aim(s.camera,V((-.65+.16*t,-3.5-.18*t,.78+.05*t)),V((0,0,1.02+.03*t)),36,0)
@@ -618,7 +623,7 @@ def s26():
     s=reset(dict(sun=(.75,.55,.5),sunc='#ffdca8',sunp=2.5,amb_up='#8d8a96',amb_dn='#5c4a48',fog='#3a3038',fogd=0,sky_top='#3a3038',sky_hor='#3a3038',sky_bot='#3a3038',ao=.3)); W=mat('#6f6058'); box((12,.2,8),W,None,(0,-2.6,1)); box((1.5,.12,1.9),mat('#3f2f28'),None,(-1.15,-2.45,1.0)); box((1.36,.13,1.76),mat('#c8a36a'),None,(-1.15,-2.43,1.0))
     P=empty('pic',None,(-1.15,-2.35,1.0)); obj('sky',[(-.6,0,-.8),(.6,0,-.8),(.6,0,.8),(-.6,0,.8)],[(0,1,2,3)],mat('#e8c890'),None,P); obj('hill',[(-.6,.01,-.8),(.6,.01,-.8),(.6,.01,.05),(.2,.01,.28),(-.15,.01,.12),(-.6,.01,.2)],[(0,1,2,3,4,5)],mat('#7d8f6a'),None,P); obj('gr',[(-.6,.02,-.8),(.6,.02,-.8),(.6,.02,-.35),(-.6,.02,-.28)],[(0,1,2,3)],mat('#c2a566'),None,P)
     tube((1.35,-1.9,-1.6),(1.35,-1.9,.55),.03,.03,mat('#2c2622'),None,6); loft([ring_z(.5,.36,.36,10),ring_z(.95,.22,.22,10)],mat('#ffdf9c',1.05),None,None,loc=(1.35,-1.9,0)); box((1.5,.28,1.5),mat('#5a3a30'),None,(0,-.42,-.38))
-    e=empty('him'); b,h=bust(e,'#e8e3d6',None,'#c9c4bc',None,chev=0,skin='#cf9c78',older=True,coat='#39435a'); obj('shirt',[(-.10,.232,.16),(.10,.232,.16),(.02,.236,-.34),(-.02,.236,-.34)],[(0,1,2,3)],mat('#e8e3d6'),None,b); spin(h,lambda t:setattr(h,'rotation_euler',(-.02-.09*ease((t-1.1)/.8),0,-.38+.22*ease((t-.2)/1.2)))); spin(b,lambda t:setattr(b,'location',(0,0,.007*math.sin(t*2))))
+    s.cycles.samples=3; e=empty('him'); b,h=bust(e,'#e8e3d6',None,'#c9c4bc',None,chev=0,skin='#cf9c78',older=True,coat='#39435a'); obj('shirt',[(-.10,.232,.16),(.10,.232,.16),(.02,.236,-.34),(-.02,.236,-.34)],[(0,1,2,3)],mat('#e8e3d6'),None,b); spin(h,lambda t:setattr(h,'rotation_euler',(-.02-.09*ease((t-1.1)/.8),0,-.38+.22*ease((t-.2)/1.2)))); spin(b,lambda t:setattr(b,'location',(0,0,.007*math.sin(t*2))))
     return lambda t:aim(s.camera,V((-.72+.10*t,2.75-.16*t,.55)),(.02,0,.36),41,0)
 def s27():
     s=creek({**FIGHT,'sun':(.25,.85,.34),'sunc':'#ffc787'},seed=7,near=False); line_men((-3.6,-2.45,1.75,3.0),2,True)
