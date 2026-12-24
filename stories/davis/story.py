@@ -44,7 +44,7 @@ T={'s01':(0,2.17),'s02':(2.17,3.95),'s03':(3.95,6.0),'s04':(6.0,8.75),'s04b':(8.
    's08':(21.65,25.0),'s09':(25.0,28.9),'s10':(28.9,32.5),'s11':(32.5,34.05),'s12':(34.05,37.35),'s13':(37.35,39.1),'s14':(39.1,41.4),'s15':(41.4,43.25),'s15b':(43.25,47.4),
    's17':(47.4,49.2),'s18':(49.2,52.2),'s19':(52.2,55.9),'s20':(55.9,59.2),'s21':(59.2,61.2),'s22':(61.2,64.75),'s23':(64.75,66.7),'s24':(66.7,68.65),'s24b':(68.65,70.4),'s25':(70.4,72.55),'s26':(72.55,74.9)}
 HIT1=42.87; GUN1,GUN2=40.05,40.75
-DAWN=dict(sun=(-.62,.55,.26),sunc='#ffd2a0',sunp=2.7,amb_up='#a3a9c6',amb_dn='#7d6a72',fog='#f2cfae',fogd=130,sky_top='#7f9cc4',sky_hor='#ffdcb0',sky_bot='#f2cfae',ao=.8)
+DAWN=dict(sun=(-.62,.55,.26),sunc='#ffd2a0',sunp=2.7,amb_up='#a3a9c6',amb_dn='#7d6a72',fog='#f2cfae',fogd=130,sky_top='#7f9cc4',sky_hor='#ffd6ac',sky_bot='#f2cfae',ao=.8)
 NOON=dict(sun=(-.55,-.5,.62),sunc='#ffe8c4',sunp=2.7,amb_up='#a9bbd4',amb_dn='#857468',fog='#ead7b8',fogd=210,sky_top='#6f9ac2',sky_hor='#f6e2c0',sky_bot='#ead7b8',ao=.8)
 FIRE=dict(sun=(-.6,-.5,.40),sunc='#ffbf86',sunp=2.7,amb_up='#9a93b4',amb_dn='#80595c',fog='#d99a78',fogd=170,sky_top='#565b86',sky_hor='#f2a678',sky_bot='#d99a78',ao=.8)
 NIGHT=dict(sun=(.45,.55,.55),sunc='#a9c0ff',sunp=2.0,amb_up='#7787ba',amb_dn='#4c4c6e',fog='#3b4066',fogd=150,sky_top='#141a3a',sky_hor='#4d4a72',sky_bot='#3b4066',ao=.8)
