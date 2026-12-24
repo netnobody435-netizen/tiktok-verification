@@ -310,7 +310,7 @@ def s21():   # in its case, on a hospital blanket; the window light crosses it
     g=empty('win',None,(-3.2,-4.0,3.6)); 
     for i in range(-4,5): b=box((.16,.02,12),mat('#ffffff'),g,(i*1.5,0,0)); b.visible_camera=False
     ANIM.append((g,lambda t:setattr(g,'location',(-3.9+.75*t,-4.0,4.2))))
-    return lambda t:aim(s.camera,V((-1.5+.42*t,-8.6+.45*t,1.6-.15*t)),(0,0,.42),46,-.03)
+    return lambda t:aim(s.camera,V((-1.5+.42*t,-8.6+.45*t,1.6-.15*t)),(0,0,-.22),46,-.03)
 def pier(s,yaw=0):
     box((44,420,6),mat('#a59684'),None,(-41,120,0)); quads([((-41,y,3.02),(21,0,0),(0,.08,0)) for y in range(-60,300,5)],mat('#8c7e6e'))
     for y in range(-20,220,24): tube((-21.5,y,3),(-21.5,y,4.1),.45,.38,mat('#3a3636'),None,8)
@@ -347,7 +347,7 @@ def s26():
     for x in range(-5,6): tube((x*1.3+.4,-.75,0),(x*1.3+.4,-.75,.98),.035,.035,mat('#d9d4c8'),None,5)
     gulls((-4,-22,3.2),4,sp=(1.6,0,.1)); return lambda t:aim(s.camera,V((.42-.10*t,2.75-.10*t,1.45)),(0,0,1.37),42,-.01)
 COUNT_SHOTS=()
-LABELS=[(0,2.1,['TRUE STORY'],285),(4.25,6.0,['RALPH LESTER DAVIS','CO. C, 31ST TANK BATTALION'],1465),(18.75,21.6,['7TH ARMORED DIVISION','AUGUST TO OCTOBER 1944'],285),(29.1,32.4,['OCTOBER 28, 1944','NEAR LIESSEL, HOLLAND'],285),(72.75,74.9,['RALPH LESTER DAVIS','U.S. ARMY, 1942 - 1945'],1465)]
+LABELS=[(0,2.1,['TRUE STORY'],285),(4.25,6.0,['RALPH LESTER DAVIS','CO. C, 31ST TANK BATTALION'],1465),(18.75,20.7,['7TH ARMORED DIVISION','AUGUST TO OCTOBER 1944'],285),(29.1,32.4,['OCTOBER 28, 1944','NEAR LIESSEL, HOLLAND'],285),(72.75,74.9,['RALPH LESTER DAVIS','U.S. ARMY, 1942 - 1945'],1465)]
 SOURCE=(72.9,'SOURCE: NATIONAL PURPLE HEART HONOR MISSION')
 HITS=[(HIT1,3)]
 FLASHES=[(HIT1,.1)]
