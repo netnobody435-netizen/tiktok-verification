@@ -1,6 +1,10 @@
 """Word-by-word captions, labels, vignette and the final encode."""
 import cairocffi as cairo, numpy as np, cv2, json, subprocess, os, math
 W_,H_=1080,1920; W,H=W_,H_; FPS=30; GOLD=(1,.80,.22); WH=(1,1,1)
+def load(p):   # frames rendered small (st.PCT) are cleaned of grain and enlarged; the overlays stay full size
+    im=cv2.imread(p)
+    if im is None or im.shape[1]==W: return im
+    im=cv2.resize(cv2.bilateralFilter(im,5,16,2.2),(W,H),interpolation=cv2.INTER_LANCZOS4); return cv2.addWeighted(im,1.45,cv2.GaussianBlur(im,(0,0),1.1),-.45,0)
 def ctx():
     s=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,H); c=cairo.Context(s); c.select_font_face('Anton'); return s,c
 def text(c,x,y,s,size,col,a=1,sw=.17,):
@@ -11,7 +15,7 @@ def main(st,SD,WD,ROOT,preview=None):
     cards=[]
     for l in L:
         if l['shot'] in st.COUNT_SHOTS: cards.append(dict(s=l['start'],e=l['start']+.75,num=str(len([c for c in cards if 'num' in c])+1))); continue
-        ws=l['text'].split(); w=[len(x)+2+(4 if x[-1] in ',.:' else 0)+(7 if x.startswith('1943') else 0) for x in ws]; tot=sum(w)-(4 if ws[-1][-1]=='.' else 0); t=l['start']; k=(l['end']-l['start'])/tot; tm=[]
+        ws=l['text'].split(); w=[len(x)+2+(4 if x[-1] in ',.:' else 0)+(7 if x[:4].isdigit() else 5 if x[:3].isdigit() else 0) for x in ws]; tot=sum(w)-(4 if ws[-1][-1]=='.' else 0); t=l['start']; k=(l['end']-l['start'])/tot; tm=[]
         for x,y in zip(ws,w): tm.append((x.upper(),t,t+y*k)); t+=y*k
         # clauses -> balanced groups of up to 3 words
         cl=[[]]
@@ -87,11 +91,11 @@ def main(st,SD,WD,ROOT,preview=None):
     def path(i):
         n,k=src(i); j=held(i); m=src(j) if j!=i else (n,k); return '%s/frames/%s/%04d.jpg'%((WD,)+(m if m and m[0]==n else (n,k)))
     if preview:
-        o=[cv2.resize(frame(round(float(x)*FPS),cv2.imread(path(round(float(x)*FPS)))),(432,768),interpolation=cv2.INTER_AREA) for x in preview.split(',')]
+        o=[cv2.resize(frame(round(float(x)*FPS),load(path(round(float(x)*FPS)))),(432,768),interpolation=cv2.INTER_AREA) for x in preview.split(',')]
         while len(o)%4: o.append(o[0]*0)
         cv2.imwrite(WD+'/preview.jpg',np.vstack([np.hstack(o[j:j+4]) for j in range(0,len(o),4)])); print(WD+'/preview.jpg'); return
     N=round(st.END*FPS); miss=[i for i in range(N) if not os.path.exists(path(i))]; assert not miss,f'{len(miss)} frames missing, first at {miss[0]}'
     tmp=WD+'/tmp.mp4'; os.makedirs(ROOT+'/videos',exist_ok=True)
     p=subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {FPS} -i - -i {WD}/mix.wav -map 0:v -map 1:a -vf scale=out_color_matrix=bt709:out_range=tv,format=yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:v libx264 -preset veryfast -crf 19 -af loudnorm=I=-14:TP=-1.5:LRA=7 -ar 48000 -c:a aac -b:a 192k -movflags +faststart -shortest {tmp}'.split(),stdin=subprocess.PIPE)
-    for i in range(N): p.stdin.write(cv2.cvtColor(frame(i,cv2.imread(path(i))),cv2.COLOR_BGR2RGB).tobytes())
+    for i in range(N): p.stdin.write(cv2.cvtColor(frame(i,load(path(i))),cv2.COLOR_BGR2RGB).tobytes())
     p.stdin.close(); assert p.wait()==0; os.replace(tmp,f'{ROOT}/videos/{st.SLUG}.mp4'); print(f'{ROOT}/videos/{st.SLUG}.mp4')

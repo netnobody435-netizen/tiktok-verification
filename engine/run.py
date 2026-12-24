@@ -16,6 +16,13 @@ def build(n):
     return frame,cam
 def shoot(n,t,path,pct=100):
     import bpy; s=bpy.context.scene; s.render.resolution_percentage=pct; s.render.filepath=path; bpy.ops.render.render(write_still=True)
+PCT=getattr(st,'PCT',100)   # 67: a third of the time; captions.py cleans and enlarges the frames. AO then takes 1 ray, not 4
+def fast():
+    import bpy
+    if PCT<100:
+        for m in bpy.data.materials:
+            for q in m.node_tree.nodes:
+                if q.type=='AMBIENT_OCCLUSION': q.samples=1
 def bake(n,frame,cam):
     import bpy; from lp import ANIM
     s=bpy.context.scene; N=nfr(n); s.frame_start=1; s.frame_end=N; obs=[]
@@ -42,11 +49,11 @@ elif mode=='sheet':   # cheap motion check: 8 small frames per shot, 6 shots per
     for j in range(0,len(rows),6): cv2.imwrite(f'{W}/sheet{j//6}.jpg',np.vstack(rows[j:j+6])); print(f'{W}/sheet{j//6}.jpg')
 elif mode=='render':  # resumable; one process per shot keeps memory flat
     if len(sys.argv)>3:
-        n=sys.argv[3]; d=f'{W}/frames/{n}'; os.makedirs(d,exist_ok=True); fr,_=build(n)
+        n=sys.argv[3]; d=f'{W}/frames/{n}'; os.makedirs(d,exist_ok=True); fr,_=build(n); fast()
         for i in range(nfr(n)):
             p=f'{d}/{i:04d}.jpg'
             if os.path.exists(p): continue
-            fr(i/FPS); shoot(n,0,p[:-4]+'_tmp.jpg'); os.rename(p[:-4]+'_tmp.jpg',p)
+            fr(i/FPS); shoot(n,0,p[:-4]+'_tmp.jpg',PCT); os.rename(p[:-4]+'_tmp.jpg',p)
     else:
         for n in T:
             r=subprocess.run([sys.executable,__file__,slug,'render',n],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); print(n,'ok' if r.returncode==0 else 'FAILED',flush=True)

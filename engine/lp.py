@@ -164,8 +164,8 @@ def b24(name='B24',detail=True):
         tube((sx*1.1,-1.6,.4),(sx*2.3,-2.2,.3),.05,.05,DK,root,4)
     for x in (-.25,.25): tube((x,-10.5,.6),(x,-12,.75),.05,.05,DK,root,4)
     root['L']=0; return root,wings
-def zero(name='Zero'):
-    r=empty(name); G,L,R,D,GL=mat('#4d6b4b'),mat('#b9bdb0'),mat('#c0241c'),mat('#22252a'),mat('#a9cfdd')
+def zero(name='Zero',top='#4d6b4b',bot='#b9bdb0'):   # 1941 carrier Zeros were pale grey all over: zero(top='#b4b6a4',bot='#c2c4b4')
+    r=empty(name); G,L,R,D,GL=mat(top),mat(bot),mat('#c0241c'),mat('#22252a'),mat('#a9cfdd')
     loft([ring(*s) for s in ((3.3,.5,.5),(3.0,.66,.66),(1.4,.62,.7),(-1.5,.42,.55,.05),(-4.8,.12,.18,.2))],[G,L,D],lambda p:2 if p.center.y>1.9 else (0 if p.normal.z>-.3 else 1),r)
     loft([ring(1.2,.2,.05,.68,6),ring(.5,.36,.35,.8,6),ring(-.9,.34,.32,.75,6),ring(-2,.1,.05,.6,6)],GL,None,r)
     for sx in (1,-1):
@@ -283,7 +283,7 @@ def simulate(bodies,dur,ground=0,blasts=(),gravity=-9.8,fps=60):
         def fn(t,o=o,i=i):
             x=max(0,min(len(F)-1.001,t*fps)); k=int(x); u=x-k; a,c=F[k][i],F[k+1][i]; o.location=V(a[:3]).lerp(V(c[:3]),u); o.rotation_quaternion=Q(a[3:]).slerp(Q(c[3:]),u)
         ANIM.append((o,fn))
-def pixel_fx(name,loc,size,t0=0,face=(0,-1),cell=11,speed=1,cols=7,glow=1.1,depth=.5,parent=None,opts=None):
+def pixel_fx(name,loc,size,t0=0,face=(0,-1),cell=11,speed=1,cols=7,glow=1.1,depth=.5,parent=None,opts=None,heat=260):
     """a pixelfx effect rebuilt as faceted puffs. name like 'explosions/big-explosion' (list: node ~/.warstory/pixelfx/tools/list.mjs <word>).
     size = metres per cell. face = ground direction toward the camera. Only fire, smoke, dirt, water and weather: no game magic or UI."""
     D=_bake('fx_bake.mjs',(name,cell,30,cols,json.dumps(opts or {}))); fy=V((face[0],face[1],0)).normalized(); rt=V((-fy.y,fy.x,0)); pools=[]
@@ -292,7 +292,7 @@ def pixel_fx(name,loc,size,t0=0,face=(0,-1),cell=11,speed=1,cols=7,glow=1.1,dept
     fire=('#e2401a','#ff7a1a','#ffb52e','#fff0a0')   # the averaged cells come out muddy: put fire back on this look's own ramp
     for k,c in enumerate(D['palette']):
         n=max(sum(q[2]==k for q in f) for f in D['frames']); h=hot(c)
-        if h: c=fire[min(3,max(0,int((sum(rgb(c))-260)/75)))]
+        if h: c=fire[min(3,max(0,int((sum(rgb(c))-heat)/75)))]
         m=mat(c,glow) if h else mat(c); P=[]
         for i in range(n):
             o=ico(1,m,parent,sub=1,jit=.2,seed=i*13+k); o.visible_shadow=not h; P.append(o)
@@ -309,3 +309,151 @@ def pixel_fx(name,loc,size,t0=0,face=(0,-1),cell=11,speed=1,cols=7,glow=1.1,dept
             for o in P[u:]: o.scale=(.0001,)*3
     every=[o for P in pools for o in P]
     for j,o in enumerate(every): ANIM.append((o,fn if j==0 else (lambda t:None)))
+
+# ---- added with Pirga: people with joints, a portrait bust, 1941 barracks, dive bomber, waving flag
+def quads(Q,m,parent=None,name='quads'):
+    """many flat rectangles as one mesh. Q=[(centre, half vector a, half vector b)]"""
+    vs=[];fs=[]
+    for c,a,b in Q:
+        c,a,b=V(c),V(a),V(b); k=len(vs); vs+=[c-a-b,c+a-b,c+a+b,c-a+b]; fs.append((k,k+1,k+2,k+3))
+    return obj(name,vs,fs,m,None,parent)
+def hat_on(hd,kind,z=0,k=1.0,col=None):
+    """kind: dish (M1917 helmet), campaign, garrison, service. hd = head empty, z = crown line height, k = head half width / .135"""
+    r=lambda zz,w,d,n=10:[(x*k,y*k,z+zz*k) for x,y,_ in ring_z(0,w,d,n)]
+    if kind=='dish': loft([r(-.02,.27,.3,12),r(.02,.24,.27,12),r(.045,.165,.185,12),r(.12,.13,.15,12),r(.16,.06,.07,12)],mat(col or '#565a3a'),None,hd)
+    if kind=='campaign': c=mat(col or '#8a7448'); loft([r(-.012,.29,.31,12),r(.008,.29,.31,12)],c,None,hd); loft([r(.0,.15,.17),r(.1,.135,.155),r(.24,.03,.04)],c,None,hd); loft([r(.005,.156,.176),r(.035,.153,.173)],mat('#4a3a22'),None,hd)
+    if kind=='garrison':
+        c=mat(col or '#b39a66'); vs=[(-.142,-.17,0),(.142,-.17,0),(.142,.17,0),(-.142,.17,0),(0,-.18,.115),(0,.175,.095)]
+        obj('cap',[(x*k,y*k,z+zz*k) for x,y,zz in vs],[(0,1,2,3),(0,1,4),(2,3,5),(1,2,5,4),(3,0,4,5)],c,None,hd)
+        for sx in (1,-1): obj('fold',[(x*k,y*k,z+zz*k) for x,y,zz in ((sx*.15,-.175,-.012),(sx*.15,.178,-.012),(sx*.118,.178,.07),(sx*.118,-.178,.095))],[(0,1,2,3)],mat('#9c8452' if not col else col),None,hd)
+    if kind=='fedora': c=mat(col or '#4a4038'); loft([r(-.012,.235,.26,12),r(.006,.235,.26,12)],c,None,hd); loft([r(.0,.15,.17),r(.09,.14,.16),r(.13,.09,.12)],c,None,hd); loft([r(.002,.155,.175),r(.03,.153,.173)],mat('#221d1c'),None,hd)
+    if kind=='service':
+        c=mat(col or '#6a6238'); loft([r(-.01,.152,.17),r(.05,.156,.174)],c,None,hd); loft([r(.05,.158,.176),r(.09,.2,.22),r(.13,.19,.205),r(.145,.1,.11)],c,None,hd)
+        box((.24*k,.13*k,.014),mat('#15131a'),hd,(0,.2*k,z-.01*k),(-.3,0,0)); ico(.028*k,mat('#e0b048',.7),hd,(0,.187*k,z+.075*k),1)
+def fig(shirt='#b39a66',pants='#a68e5c',skin='#d9a27c',hair='#3b2a1c',hat=None,hatcol=None,parent=None,loc=(0,0,0),rot=0,h=1.75):
+    """jointed person facing +Y. Returns joints: root body head armL armR foreL foreR legL legR shinL shinR (empties: rotate about X).
+    + swings a limb forward, forearms bend with +, shins bend with -, the body leans forward with -."""
+    J={}; k=h/1.75; r=J['root']=empty('fig',parent,loc,(0,0,rot)); r.scale=(k,)*3; C,P,S,H,B=mat(shirt),mat(pants),mat(skin),mat(hair),mat('#3a2a1e')
+    b=J['body']=empty('body',r,(0,0,.95)); loft([ring_z(-.04,.18,.13),ring_z(.25,.2,.14),ring_z(.47,.24,.13),ring_z(.55,.1,.08)],C,None,b); loft([ring_z(-.05,.186,.136),ring_z(-.01,.186,.136)],B,None,b); tube((0,0,.5),(0,.01,.62),.058,.055,S,b,6)
+    hd=J['head']=empty('head',b,(0,.015,.7)); ico(.135,S,hd,(0,0,0),2,scale=(.9,1,1.12)); ico(.144,H,hd,(0,-.03,.03),2,scale=(.96,.98,1)); box((.03,.04,.05),S,hd,(0,.14,-.01),taper=.6)
+    for sx in (1,-1): box((.026,.02,.024),mat('#2b2018'),hd,(sx*.047,.122,.012))
+    if hat: hat_on(hd,hat,.06,.94,hatcol)
+    for n,sx in (('L',-1),('R',1)):
+        a=J['arm'+n]=empty('arm',b,(sx*.27,0,.43)); tube((0,0,.03),(0,0,-.29),.068,.055,C,a,6); f=J['fore'+n]=empty('fore',a,(0,0,-.29)); tube((0,0,0),(0,0,-.24),.054,.042,S if shirt!=hatcol else C,f,6); ico(.052,S,f,(0,0,-.29),1,scale=(.8,1,1.3))
+        l=J['leg'+n]=empty('leg',r,(sx*.105,0,.93)); tube((0,0,.03),(0,0,-.43),.105,.08,P,l,6); q=J['shin'+n]=empty('shin',l,(0,0,-.43)); tube((0,0,0),(0,0,-.42),.078,.058,P,q,6); box((.1,.27,.09),B,q,(0,.05,-.45))
+    return J
+def pose(J,**k):
+    for n,a in k.items(): J[n].rotation_euler=a if isinstance(a,(tuple,list)) else (a,0,0)
+def run_cycle(J,rate=2.6,ph=0,amp=.85,lean=-.22):
+    def fn(t):
+        a=2*pi*rate*t/2+ph; s,c=math.sin(a),math.cos(a)
+        pose(J,body=lean,legL=amp*s+.15,legR=-amp*s+.15,shinL=-.35-.75*max(0,c),shinR=-.35-.75*max(0,-c),armL=-.75*s,armR=.75*s,foreL=1.45,foreR=1.45); J['body'].location=(0,0,.95+.035*abs(c))
+    ANIM.append((J['body'],fn)); [ANIM.append((J[n],lambda t:None)) for n in ('legL','legR','shinL','shinR','armL','armR','foreL','foreR')]
+def bust(parent=None,shirt='#b39a66',tie='#2a2622',hair='#4a321f',hat='garrison',hatcol=None,chev=3,skin='#dca57e',chevcol='#e8e0c8',older=False,coat=None,arms=(1,-1)):
+    """portrait, facing +Y, chin about z .33, eyes z .52. Returns (body, head)"""
+    b=empty('bust',parent); C,SK,HR=mat(shirt),mat(skin),mat(hair)
+    loft([ring_z(-.9,.31,.2),ring_z(-.35,.34,.21),ring_z(-.02,.37,.2),ring_z(.12,.34,.18),ring_z(.23,.13,.12)],mat(coat) if coat else C,None,b)
+    for sx in arms:
+        tube((sx*.37,-.01,.08),(sx*.45,.03,-.42),.115,.095,mat(coat) if coat else C,b,7); tube((sx*.45,.02,-.36),(sx*.42,.14,-.9),.1,.08,mat(coat) if coat else C,b,7)
+    for sx in (1,-1):
+        obj('collar',[(sx*.02,.215,.12),(sx*.13,.17,.24),(sx*.17,.165,.12),(sx*.10,.225,.03)],[(0,1,2,3)],mat(shirt),None,b)
+        if coat: obj('lapel',[(sx*.05,.222,-.32),(sx*.10,.215,.10),(sx*.2,.185,.12),(sx*.2,.212,-.02)],[(0,1,2,3)],mat(coat),None,b)
+        else: box((.13,.02,.13),mat(shirt),b,(sx*.19,.2,-.2)); box((.14,.025,.04),mat(shirt),b,(sx*.19,.205,-.14))
+        for k in range(chev if sx in arms else 0):   # chevrons, points up
+            z=-.12-k*.045; y=lambda zz:.118
+            obj('chev',[(sx*.405-.07,.112,z-.05),(sx*.405,.126,z),(sx*.405+.07,.10,z-.05),(sx*.405+.07,.10,z-.075),(sx*.405,.126,z-.025),(sx*.405-.07,.112,z-.075)],[(0,1,4,5),(1,2,3,4)],mat(chevcol,.8),None,b)
+    if tie: loft([[(-.03,.2,.17),(.03,.2,.17),(.03,.24,.17),(-.03,.24,.17)],[(-.035,.21,.02),(.035,.21,.02),(.035,.245,.02),(-.035,.245,.02)],[(-.045,.215,-.3),(.045,.215,-.3),(.045,.235,-.3),(-.045,.235,-.3)]],mat(tie),None,b)
+    tube((0,0,.17),(0,.01,.37),.085,.08,SK,b,7); hd=empty('head',b,(0,.02,.33))
+    loft([ring_z(-.02,.07,.09,10),ring_z(.05,.125,.14,10),ring_z(.16,.15,.165,10),ring_z(.28,.15,.165,10),ring_z(.36,.12,.14,10),ring_z(.4,.05,.06,10)],SK,None,hd)
+    loft([[(x*1.07,y*.98-.045 if y>0 else y*1.12-.02,z) for x,y,z in ring_z(zz,w,d,10)] for zz,w,d in ((.12,.146,.12),(.26,.15,.15),(.37,.13,.145),(.425,.05,.06))],HR,None,hd)
+    for x in (-1,1):
+        box((.03,.05,.085),SK,hd,(x*.157,.0,.17)); box((.046,.012,.024),mat('#f4efe6'),hd,(x*.058,.158,.192),(0,0,-x*.25)); box((.021,.014,.024),mat('#2b2018'),hd,(x*.056,.161,.192),(0,0,-x*.25)); box((.062,.02,.016),HR,hd,(x*.06,.163,.23),(0,x*.1,-x*.25))
+        if older: box((.045,.006,.005),mat('#c08d6c'),hd,(x*.058,.160,.168),(0,0,-x*.25))
+    box((.036,.06,.075),mat('#d2966e'),hd,(0,.17,.145),(.3,0,0),.6); box((.07,.012,.013),mat('#9c5a48'),hd,(0,.153,.078))
+    if hat: hat_on(hd,hat,.285,1.1,hatcol)
+    return b,hd
+def barracks(L=34,W=11,floors=3,parent=None,loc=(0,0,0),rot=0,wall='#e9e2cf',eave='#4f8a86',roof='#a9604a',win='#33474c',bay=2.6,ends=True):
+    """long three-storey concrete block, length along X, front faces -Y"""
+    e=empty('barracks',parent,loc,(0,0,rot)); H=floors*3.5+.6; box((L,W,H),mat(wall),e,(0,0,H/2)); box((L+2.4,W+2.4,.25),mat(eave),e,(0,0,H+.12)); a,b=L/2+1.25,W/2+1.25
+    loft([[(-a,-b,H+.25),(a,-b,H+.25),(a,b,H+.25),(-a,b,H+.25)],[(-a+b,-.05,H+2.9),(a-b,-.05,H+2.9),(a-b,.05,H+2.9),(-a+b,.05,H+2.9)]],mat(roof),None,e); Q=[];S=[]
+    n=int((L-2)/bay)
+    for f in range(floors):
+        z=f*3.5+2.35
+        for i in range(n):
+            x=(i-(n-1)/2)*bay
+            for s in (-1,1): Q.append(((x,s*(W/2+.03),z),(.85,0,0),(0,0,.95))); S.append(((x,s*(W/2+.05),z-1.02),(.95,0,0),(0,0,.07)))
+        if ends:
+            for i in range(int((W-2)/bay)):
+                y=(i-(int((W-2)/bay)-1)/2)*bay
+                for s in (-1,1): Q.append(((s*(L/2+.03),y,z),(0,.85,0),(0,0,.95)))
+        if f: 
+            for s in (-1,1): S.append(((0,s*(W/2+.04),f*3.5+.45),(L/2,0,0),(0,0,.09)))
+    quads(Q,mat(win),e); quads(S,mat('#cfc7b0'),e); return e
+def palm(loc,h,seed,parent=None,sway=.06):
+    rd=random.Random(seed); e=empty('palm',parent,loc); b=V((rd.uniform(-.12,.12)*h,rd.uniform(-.12,.12)*h,h)); m=V((b.x*.25,b.y*.25,h*.5)); T1=mat('#8a6e50'); tube((0,0,0),m,h*.028,h*.02,T1,e,5); tube(m,b,h*.02,h*.015,T1,e,5); c=empty('crown',e,b)
+    for i in range(9):
+        a=2*pi*i/9+rd.uniform(-.2,.2); L=h*rd.uniform(.34,.42); d=V((math.cos(a),math.sin(a),0)); s=V((-d.y,d.x,0))*h*.035; p1=d*L*.5+V((0,0,h*.09)); p2=d*L+V((0,0,-h*.10))
+        obj('frond',[(0,0,0),p1+s,p1-s,p2],[(0,1,2),(1,3,2)],mat(('#4f7f3d','#5f8f45','#43703a')[i%3]),None,c)
+    ANIM.append((c,lambda t:setattr(c,'rotation_euler',(sway*math.sin(t*1.7+seed),sway*math.sin(t*1.3+seed*2),0)))); return e
+def val(name='Val'):
+    """1941 carrier dive bomber: fixed spatted wheels, long greenhouse, pale grey-green"""
+    r=empty(name); G,L,R,D,GL=mat('#a7ab96'),mat('#bfc2b2'),mat('#c0241c'),mat('#22252a'),mat('#a9cfdd')
+    loft([ring(*s) for s in ((3.6,.52,.52),(3.3,.72,.72),(1.6,.68,.78),(-1.5,.5,.65,.05),(-5.2,.14,.2,.2))],[G,L,D],lambda p:2 if p.center.y>2.2 else (0 if p.normal.z>-.3 else 1),r)
+    loft([ring(1.5,.2,.05,.72,6),ring(.8,.4,.42,.85,6),ring(-1.6,.36,.38,.8,6),ring(-2.4,.12,.06,.62,6)],GL,None,r)
+    for sx in (1,-1):
+        wing(sx,.2,4.6,2.9,2.3,.6,.55,-.35,-.05,.34,.2,[G,L],r); wing(sx,4.55,7.0,2.3,.8,.55,.4,-.05,.2,.2,.08,[G,L],r); disc(r,(sx*4.9,.5,.2),(-.08*sx,.06,1),.72,R); disc(r,(sx*4.9,.5,-.22),(0,0,-1),.72,R)
+        wing(sx,0,2.3,1.3,.7,-4.6,-4.7,.25,.3,.13,.06,[G,L],r); disc(r,(sx*.5,-1.9,.12),(sx,-.1,0),.36,R)
+        loft([[(sx*1.9+a,.9+b,-.35) for a,b in ((-.12,-.5),(.12,-.5),(.12,.5),(-.12,.5))],[(sx*1.9+a,1.0+b,-1.7) for a,b in ((-.17,-.62),(.17,-.62),(.17,.55),(-.17,.55))]],L,None,r); tube((sx*1.9-.1,1.05,-1.75),(sx*1.9+.1,1.05,-1.75),.3,.3,D,r,8)
+    obj('fin',[(0,-3.7,.4),(0,-5.5,.3),(0,-5.5,1.6),(0,-4.8,1.75),(.07,-4.6,.4)],[(0,1,2,3),(0,4,2,3)],G,None,r); tube((0,1.6,-.85),(0,-.4,-.85),.17,.12,D,r,6)
+    prop(r,(0,3.6,0),1.6); return r
+def flag_us(parent=None,loc=(0,0,0),w=1.9,h=1.0,tatter=0,seed=1,wind=1,nx=16,rot=0):
+    """waving 1941 flag (48 stars). hoist edge at loc, flies toward +X, faces -Y. tatter 0..1 eats the fly end"""
+    e=empty('flag',parent,loc,(0,0,rot)); rd=random.Random(seed); nz=13; cut=[nx-int(rd.random()*tatter*nx*.45+ (tatter>0)) for _ in range(nz)]; vs=[(i/nx*w,0,k/nz*h) for k in range(nz+1) for i in range(nx+1)]; fs=[];mi=[]; cx=round(nx*.4)
+    for k in range(nz):
+        for i in range(cut[k]):
+            a=k*(nx+1)+i; fs.append((a,a+1,a+nx+2,a+nx+1)); mi.append(2 if (k>=6 and i<cx) else k%2)
+    base=[V(v) for v in vs]
+    for r_ in range(6):
+        for c in range(8):
+            for off in (-.012,.012):
+                p=V(((c+.7)/8.4*cx/nx*w,off*h,h*(6.35/13+(r_+.45)/6*6.6/13))); s=.017*h; q=len(base); base+=[p+V((-s,0,0)),p+V((0,0,-s)),p+V((s,0,0)),p+V((0,0,s))]; fs.append((q,q+1,q+2,q+3)); mi.append(1)
+    o=obj('flag',base,fs,[mat('#b02a30'),mat('#efe6d4'),mat('#26396e')],mi,e); me=o.data
+    def fn(t):
+        for i,b in enumerate(base):
+            u=b.x/w; ph=t*5.2*wind-u*6.5; me.vertices[i].co=(b.x*(1-.05*u),b.y+.13*w*u*math.sin(ph)*(.5+.5*u),b.z-.13*h*u*u+.05*h*u*math.sin(ph*.8+1))
+        me.update()
+    ANIM.append((o,fn)); return e
+def puffs(loc,t0,n=26,r=3,rise=1.2,cols=('#d9c6a2','#c9b38d','#b9a27e'),seed=1,life=(1.6,3.2),size=(.6,1.5),flat=.35,parent=None):
+    """rolling dust: spreads along the ground from loc, then thins"""
+    rd=random.Random(seed)
+    for i in range(n):
+        o=ico(1,mat(rd.choice(cols)),parent,sub=1,jit=.16,seed=seed*50+i); a=rd.uniform(0,2*pi); d=V((math.cos(a),math.sin(a),0))*r*rd.uniform(.35,1); L=rd.uniform(*life); s=rd.uniform(*size); u=rd.uniform(.2,1)*rise; w=rd.uniform(-1,1); t1=t0+rd.uniform(0,.18)
+        def fn(t,o=o,d=d,L=L,s=s,u=u,w=w,t1=t1):
+            k=(t-t1)/L
+            if k<=0 or k>=1: o.scale=(.0001,)*3; return
+            o.location=V(loc)+d*out(k*1.3)+V((0,0,s*flat+u*k*2)); o.scale=[s*(.3+1.1*out(k*2))*(1 if k<.6 else (1-k)/.4)]*3; o.rotation_euler=(w*k*2,w*k,w)
+        ANIM.append((o,fn))
+def column(loc,h,w,n=26,seed=1,cols=('#2f2b2d','#3f3a3a','#544b48'),lean=(.35,0),speed=.12,parent=None,fire=True):
+    """standing smoke column that keeps rising"""
+    rd=random.Random(seed)
+    for i in range(n):
+        f=fire and i%7==0; o=ico(1,mat('#ff8a2a',1.05) if f else mat(cols[i%len(cols)]),parent,sub=1,jit=.18,seed=seed*31+i); o.visible_shadow=False; ph=i/n; ox,oy=rd.uniform(-1,1),rd.uniform(-1,1); q=rd.uniform(.75,1.25)
+        def fn(t,o=o,ph=ph,ox=ox,oy=oy,q=q,f=f):
+            k=(ph+t*speed)%1
+            if f: k*=.16
+            s=w*(.28+.95*k**.8)*q*(1 if k<.8 else (1-k)/.2)*(.6 if f else 1); o.location=V(loc)+V((lean[0]*h*k**1.5+ox*w*(.25+.7*k),lean[1]*h*k**1.5+oy*w*(.25+.7*k),h*k)); o.scale=(max(.001,s),)*3; o.rotation_euler=(k*3+ox,k*2+oy,ox*3)
+        ANIM.append((o,fn))
+
+def reach(J,side,hand,bend=(0,-.3,-1),wrist=.31):
+    """two-bone arm: puts the hand at a point in body space. bend = where the elbow points. side 'L' or 'R'"""
+    sx=1 if side=='R' else -1; S=V((sx*.27,0,.43)); a,b=.29,wrist; T=V(hand)-S; d=max(.05,min(a+b-.002,T.length)); n=T.normalized(); q=(a*a-b*b+d*d)/(2*d); h=math.sqrt(max(0,a*a-q*q)); w=V(bend); w=(w-n*w.dot(n)).normalized(); E=n*q+w*h
+    A,F=J['arm'+side],J['fore'+side]; A.rotation_mode=F.rotation_mode='QUATERNION'; qa=E.to_track_quat('-Z','Y'); A.rotation_quaternion=qa; F.rotation_quaternion=qa.inverted()@((n*d-E).to_track_quat('-Z','Y'))
+def salute(J,k=1): reach(J,'R',V((.30,.06,-.12)).lerp(V((.135,.175,.775)),k),(1,-.1,-.35))
+def ridge(y,h,col,seed=1,w=3400,depth=260,x=0,z=-8,n=26):
+    """a mountain line far away; stays a strip, never covers the foreground"""
+    rd=random.Random(seed); vs=[];fs=[]
+    for i in range(n+1):
+        u=i/n; px=x+(u-.5)*w; q=h*(.35+.65*abs(noise.fractal(V((u*5+seed,seed*1.7,0)),1,2,3))*1.6)*rd.uniform(.8,1.1); vs+=[(px,y-depth*rd.uniform(.35,.5),z),(px+rd.uniform(-20,20),y-depth*.2,z+q*rd.uniform(.35,.55)),(px+rd.uniform(-30,30),y,z+q),(px,y+depth*.4,z)]
+    for i in range(n):
+        for k in range(3): a=i*4+k; b=a+4; fs+=[(a,b,b+1),(a,b+1,a+1)] if (i+k)%2 else [(a,b,a+1),(b,b+1,a+1)]
+    return obj('ridge',vs,fs,mat(col))
