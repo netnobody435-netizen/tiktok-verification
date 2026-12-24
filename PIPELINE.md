@@ -9,6 +9,7 @@ Work on branch `war-stories` only. Never touch `main` (TikTok's verification fil
 `sh engine/setup.sh`; check ffmpeg and the Anton font. Read `engine/TOOLKIT.md`: the owner wants its tools used to make every new video better.
 If one tool will not install, go on without it and say so in the report.
 Read `queue.json`. Resume a story in state `making`; otherwise take the first `todo`, set `making`, commit, push.
+Skip stories in state `assigned` (a parallel agent has them) and `ready` (finished, waiting for a posting slot).
 When fewer than 3 `todo` are left, add more from https://www.purpleheartmission.org/stories-of-valor-home .
 Metricool's free plan publishes 20 posts a month. If the target month already has 20 (published plus scheduled; Metricool counts each network separately, so one video on TikTok and YouTube uses 2 of the 20: about 10 videos a month), make the video but schedule it for the first open slot next month.
 If 10 or more pipeline posts are already waiting, stop: the monthly cap is the limit, so more videos would only pile up.
