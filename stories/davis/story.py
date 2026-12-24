@@ -1,6 +1,10 @@
 """Davis: there and back on the same ship, with one road in between."""
 import random
+import lp
 from lp import *
+_reset=lp.reset
+def reset(look): s=_reset(look); s.cycles.samples=3; return s   # 3 samples look the same as 4 here and save a quarter of the time
+lp.reset=reset
 SLUG='davis'; FPS=30; END=74.9; PCT=67
 VOICE='am_michael'; SPEED=1.11
 SAY={'June 7th, 1944':'June seventh, nineteen forty-four','October 7th, 1945':'October seventh, nineteen forty-five','February, 1942':'February, nineteen forty-two','October 27th':'October twenty-seventh','31st':'thirty-first'}
@@ -216,7 +220,7 @@ def s15():
     fl=box((5.2,8.0,.3),mat('#5c5b35'),None,(0,0,1.78)); fl.hide_render=True; B.append(rigid(fl,(1.28,2.7,.12),fixed=True))
     simulate(B,2.2,-.0,[dict(t=h,pos=(-.55,.3,1.0),radius=4.2,speed=13)])
     pixel_fx('explosions/small-explosion',(-1.6,-.2,1.2),.34,t0=h,face=(-.6,-1),speed=1.25); 
-    f=ico(1.2,mat('#fff0a0',1.3),None,(-1.5,-.2,1.5),1,.3); f.visible_shadow=False; ANIM.append((f,lambda t:setattr(f,'scale',(.8+3*(t-h),)*3 if 0<=t-h<.07 else (.0001,)*3))); puffs((-1.4,0,.6),h+.05,24,3.6,1.8,seed=8,size=(.4,1.1),cols=('#5a5048','#776a5c','#8f8068'),life=(1.2,2.4))
+    f=ico(1.2,mat('#fff0a0',1.3),None,(-1.5,-.2,1.5),1,.3); f.visible_shadow=False; ANIM.append((f,lambda t:setattr(f,'scale',(.8+3*(t-h),)*3 if 0<=t-h<.07 else (.0001,)*3))); puffs((-1.4,0,.6),h+.05,40,3.4,1.8,seed=8,size=(.2,.6),cols=('#5a5048','#776a5c','#8f8068'),life=(1.2,2.4))
     return lambda t:aim(s.camera,hit_cam(t)+shake(t,.7*math.exp(-(t-h)*3.2) if t>h else .03,14),V((-.55,.2,1.95)),32,.02)
 def s15b():  # it takes hold. Nobody speaks for a while
     s=peel({**FIRE,'fogd':150,'sky_top':'#6a7698','sky_hor':'#efb48a'},3,clear=(-4,4,0,60)); J=tank(0,0,pi,0,stow=False,hatch=True,col='#5c5a38'); J['turret'].rotation_euler=(0,0,-.32)
@@ -327,7 +331,7 @@ def s22():   # up the gangway
     for i,(x,y) in enumerate(((-37,18),(-36,21.5),(-40,24),(-38.6,15))): J=boarder(i+2); J['root'].location=(x,y,3); J['root'].rotation_euler=(0,0,-.9+.3*i); 
     gulls((-34,60,24),4,sp=(-1.5,2,0)); return lambda t:aim(s.camera,V((-36.5+.35*t,9.5+.9*t,4.6+.25*t)),V((-23.5,40,10.6+.5*t)),30,.0)
 def s23():   # tilt up the side: three funnels
-    s=reset({**DUSK,'sun':(-.75,.10,.40),'fogd':1500,'ao':1.2,'sunp':2.9,'amb_up':'#a7a2c8','sky_hor':'#ffcf9c'}); sea(2600,40,.8,30,loc=(0,900,-3)); liner(men=600); pier(s); gulls((-30,66,34),5,sp=(2,1,.4)); k=lambda t:ease((t+.1)/1.45)
+    s=reset({**DUSK,'sun':(-.75,.10,.40),'fogd':1500,'ao':1.2,'sunp':2.9,'amb_up':'#a7a2c8','sky_hor':'#ffcf9c'}); sea(2600,40,.8,30,loc=(0,900,-3)); liner(men=600); pier(s); gulls((-30,66,34),5,sp=(2,1,.4)); k=lambda t:ease((t+.1)/2.3)
     for i in range(7): J=boarder(i); J['root'].location=(-47+i*2.6+(i%2),128+(i*5%7),3); J['root'].rotation_euler=(0,0,-2.2+.2*(i%3)); pose(J,head=.35)
     return lambda t:aim(s.camera,V((-60,158-3*t,5+3*k(t))),V((-34,80,2)).lerp(V((-6,30,40)),k(t)),25,.0)
 def s24(): s=reset(SEA); sea(); ship(-6,20,-.80,18,700); [cloud(120+i*22,i,None,(-1500+i*620,3000+150*(i%2),330+70*(i%3)),n=5) for i in range(6)]; return lambda t:sail_cam(s,t+.4)
