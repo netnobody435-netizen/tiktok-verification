@@ -36,3 +36,10 @@ This branch is public. Do not commit any file from the seven repos to it.
 - Lemo Opuscar docs are CC BY-NC with permission to use them for making our own films, commercial ones too. Never copy their text here.
 - pixelfx MIT, ShotCraft Apache 2.0, Rapier Apache 2.0, react-three-rapier MIT, Manim MIT, librosa ISC, Blender MCP GPL 3. No credit is needed in the videos.
 - Never use footage, music, voices, characters or logos from their demos.
+
+## Learned while making Pirga (2026-12-24)
+- With `ao` on, a full-size frame took about 15 s on this 2-core machine, 9 hours a film. Put `PCT=67` in story.py: about 5 s a frame, 3 hours, and captions.py cleans and enlarges the frames.
+- `SAY={'1941':'nineteen forty-one'}` in story.py fixes how the voice reads years and names; captions keep the written form. Without it years come out as "nineteen hundred forty-one".
+- New in lp.py: `fig` + `pose`, `run_cycle`, `reach`, `salute` (jointed people), `bust` (portrait), `barracks`, `palm`, `val`, `flag_us`, `ridge`, `puffs`, `column`. `zero()` takes pale 1941 colours.
+- A stack in `simulate` can stay standing after a weak blast: use several blasts at speed 13 to 17 across the ground floor.
+- Story pages open for the web reader only once their address has turned up in a search in the same run: search the name first.

@@ -20,10 +20,15 @@
    "war": "WWII",
    "url": "https://www.purpleheartmission.org/stories-of-valor/wwii/us-army-air-force-ssg-michael-pirga",
    "hook": "Buried under a collapsed barracks at Pearl Harbor, dug out by comrades",
-   "status": "making",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": ""
+   "status": "scheduled",
+   "scheduled_for": "2026-12-25T10:00:00-05:00",
+   "post_ids": {
+    "tiktok_metricool": 483957936,
+    "tiktok_uuid": "-2370137166355739932",
+    "youtube_metricool": 483957967,
+    "youtube_uuid": "1966304377517394776"
+   },
+   "notes": "71.9 s. Second source: Hickam casualty list (Air Force history, Appendix F)."
   },
   {
    "slug": "fike",
