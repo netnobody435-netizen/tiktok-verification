@@ -42,8 +42,8 @@ for q in (.35,.8,1.3): add(fx,flak(),51.95+q,.42,rng.uniform(-.6,.6))
 crack=lambda: (lambda t: bp(rng.normal(size=len(t)),300,9000)*np.exp(-t*60)*1.6)(T(.12))
 def clang(f=310,d=.9): t=T(d); return sum(np.sin(2*np.pi*f*k*t)*np.exp(-t*(6+3*k))*g for k,g in ((1,.5),(2.32,.4),(3.9,.3),(5.7,.2)))
 add(fx,boom(2.0,100),H1,1.25); add(fx,crack(),H1,1.6); add(fx,clang(210),H1,.6)
-add(fx,boom(.8,110),H2,.75); add(fx,crack(),H2,1.9); add(fx,clang(330,.6),H2,.6); add(fx,crack(),H2+.16,.6,.4); add(fx,clang(420,.6),H2+.16,.35,.4)
-add(fx,crack(),H2+1.05,.6); add(fx,clang(280,.6),H2+1.05,.3); add(fx,boom(.6,90),H2+1.05,.2); add(fx,clang(450,.4),H2+1.19,.15,-.4)
+add(fx,boom(.5,110),H2,.6); add(fx,crack(),H2,1.9); add(fx,clang(330,.6),H2,.6); add(fx,crack(),H2+.16,.6,.4); add(fx,clang(420,.6),H2+.16,.35,.4)
+add(fx,crack(),H2+1.05,.4); add(fx,clang(280,.6),H2+1.05,.15); add(fx,boom(.6,90),H2+1.05,.1); add(fx,clang(450,.4),H2+1.19,.15,-.4)
 # --- fire on the jet
 cr=bp(rng.normal(size=N)*(rng.random(N)>.9985)*13,500,5000)+bp(rng.normal(size=N),70,420)*.09; lay(cr,[(0,0),(23.3,0),(23.5,.4),(23.8,.6),(26.6,.5),(26.75,.25),(27.9,0),(75,0)])
 # --- canopy, seat, parachute
