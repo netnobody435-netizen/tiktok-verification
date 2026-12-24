@@ -457,3 +457,142 @@ def ridge(y,h,col,seed=1,w=3400,depth=260,x=0,z=-8,n=26):
     for i in range(n):
         for k in range(3): a=i*4+k; b=a+4; fs+=[(a,b,b+1),(a,b+1,a+1)] if (i+k)%2 else [(a,b,a+1),(b,b+1,a+1)]
     return obj('ridge',vs,fs,mat(col))
+
+# ---- added with Davis: 1944 medium tank, German tank and gun, ocean liner, bogland road, 1944 helmets
+def helmet(hd,kind='m1',z=.06,k=.94,col=None):
+    """kind: m1 (US steel helmet, 1941 on), tanker (US leather-and-fibre crash helmet), stahl (German). hd = head empty"""
+    r=lambda zz,w,d,oy=0,n=12:[(x*k,y*k+oy,z+zz*k) for x,y,_ in ring_z(0,w,d,n)]
+    if kind=='m1': c=mat(col or '#5b5f3b'); loft([r(-.035,.185,.215),r(-.01,.178,.205),r(.07,.172,.192),r(.14,.135,.15),r(.175,.06,.07)],c,None,hd); tube((-.13*k,.06,z-.03),(-.07,.10,z-.17),.008,.008,mat('#b3a16c'),hd,4); tube((.13*k,.06,z-.03),(.07,.10,z-.17),.008,.008,mat('#b3a16c'),hd,4)
+    if kind=='stahl': c=mat(col or '#4c5148'); loft([r(-.085,.20,.215,-.012),r(-.03,.185,.20),r(.06,.168,.185),r(.135,.13,.145),r(.165,.06,.07)],c,None,hd)
+    if kind=='tanker':
+        c=mat(col or '#5a5138'); d=mat('#2f2822'); loft([r(.0,.166,.19),r(.06,.166,.186),r(.13,.13,.146),r(.17,.06,.07)],c,None,hd); loft([r(-.012,.171,.196),r(.018,.171,.196)],d,None,hd)
+        for sx in (1,-1): box((.035*k,.15*k,.21*k),c,hd,(sx*.158*k,-.01,z-.09*k),(0,0,0),.8); tube((sx*.17*k,-.01,z-.08*k),(sx*.19*k,-.01,z-.08*k),.05*k,.045*k,d,hd,8)
+        box((.05*k,.34*k,.02*k),d,hd,(0,-.0,z+.165*k)); 
+def rifle(parent,loc=(0,0,0),rot=(0,0,0)):
+    e=empty('rifle',parent,loc,rot); W=mat('#6d4a2c'); box((.045,.80,.07),W,e,(0,-.02,0)); box((.05,.28,.12),W,e,(0,-.50,-.05),(.18,0,0)); tube((0,.36,.02),(0,.62,.02),.014,.012,mat('#2b2b2c'),e,5); return e
+def _belt(path,x,w,cols,parent,dist,pitch=.17,th=.05):
+    """a tank track: links round a closed (y,z) path, moved by dist(t) metres"""
+    P=[V((0,a,b)) for a,b in path]; S=[(P[(i+1)%len(P)]-P[i]).length for i in range(len(P))]; tot=sum(S); n=int(tot/pitch); p=tot/n
+    def at(s):
+        s%=tot
+        for i,l in enumerate(S):
+            if s<=l: d=(P[(i+1)%len(P)]-P[i])/l; return P[i]+d*s,d
+            s-=l
+        return P[0],(P[1]-P[0]).normalized()
+    fs=[]
+    for i in range(n): k=i*8; fs+=[(k,k+1,k+2,k+3),(k+4,k+5,k+6,k+7),(k,k+1,k+5,k+4),(k+1,k+2,k+6,k+5),(k+2,k+3,k+7,k+6),(k+3,k,k+4,k+7)]
+    def verts(o):
+        vs=[]
+        for i in range(n):
+            c,d=at(i*p+o); u=V((0,-d.z,d.y)); h=p*.43; t2=th*(1.25 if i%2 else 1)
+            for q in (u*0,-u*t2): 
+                for a,b in ((-1,-1),(1,-1),(1,1),(-1,1)): v=c+q+d*h*b; vs.append((x+a*w/2,v.y,v.z))
+        return vs
+    ob=obj('belt',verts(0),fs,[mat(c) for c in cols],lambda q:(q.index//6)%len(cols),parent); st={}
+    def fn(t):
+        o=dist(t)%(2*p)
+        if st.get('o')==o: return
+        st['o']=o; me=ob.data; me.vertices.foreach_set('co',[c for v in verts(-o) for c in v]); me.update()
+    ANIM.append((ob,fn)); return ob
+def _wheel(par,x,y,z,r,w,m,m2,dist,n=10):
+    e=empty('wheel',par,(x,y,z)); tube((-w/2,0,0),(w/2,0,0),r,r,mat('#2a2826'),e,n); s=1 if x>0 else -1; tube((s*w*.3,0,0),(s*w*.56,0,0),r*.78,r*.7,m,e,n); quads([((s*w*.58,math.cos(a)*r*.42,math.sin(a)*r*.42),(0,math.cos(a)*r*.22,math.sin(a)*r*.22),(0,-math.sin(a)*r*.07,math.cos(a)*r*.07)) for a in [2*pi*i/5 for i in range(5)]],m2,e)
+    ANIM.append((e,lambda t:setattr(e,'rotation_euler',(-dist(t)/r,0,0)))); return e
+def sherman(dist=lambda t:0,col='#6b6a3d',star=True,stow=True,burnt=False,hatch=False,parent=None):
+    """US M4 medium tank, 75 mm gun, facing +Y, tracks on z=0. dist(t) = metres rolled (turns tracks and wheels; move J['root'] yourself).
+    Returns root, hull (rock this), turret (turn about Z), gun (raise about X), deck (list of loose stowage boxes)"""
+    c1,c2,c3=(col,'#5c5b35','#7a784a') if not burnt else ('#3b3431','#2c2827','#4c403a'); M,D,L,K,W=mat(c1),mat(c2),mat(c3),mat('#262424'),mat('#efeadb' if not burnt else '#5a504a'); J={}; r=J['root']=empty('sherman',parent); h=J['hull']=empty('hull',r)
+    box((1.72,5.0,.85),D,h,(0,-.05,.86)); pr=[(2.80,1.02),(1.86,1.86),(-2.35,1.93),(-2.80,1.72),(-2.72,1.12)]; loft([[(x,y,z) for y,z in pr] for x in (-1.31,1.31)],[M,L],lambda p:1 if p.normal.z>.35 and p.normal.y>.3 else 0,h)
+    loft([[(x,y,z) for y,z in ((2.42,.50),(2.72,.55),(2.90,.78),(2.86,1.04),(2.40,1.10))] for x in (-.88,.88)],M,None,h)     # final drive cover
+    for sx in (1,-1):
+        g=J['trk'+('R' if sx>0 else 'L')]=empty('track',r); path=[(-1.80,.05),(1.78,.05),(2.32,.42),(2.66,.66),(2.70,.88),(2.52,1.10),(2.24,1.14),(-2.30,1.04),(-2.62,.92),(-2.70,.70),(-2.55,.48)]
+        _belt(path,sx*1.10,.42,('#38332f','#4a433c'),g,dist)
+        for y in (-1.86,-1.36,-.38,.12,1.10,1.60): _wheel(g,sx*1.10,y,.34,.255,.24,M,D,dist)
+        for y in (-1.61,-.13,1.35): box((.20,.26,.42),D,g,(sx*1.13,y,.66),(0,0,0),.6); box((.24,.62,.10),M,g,(sx*1.13,y,.50)); tube((sx*1.02,y-.12,.93),(sx*1.2,y-.12,.93),.075,.075,K,g,7)
+        _wheel(g,sx*1.10,2.32,.80,.33,.26,M,D,dist,9); _wheel(g,sx*1.10,-2.34,.72,.28,.24,M,D,dist)
+        box((.46,.62,.05),M,h,(sx*1.10,2.42,1.24),(-.34,0,0)); box((.10,.30,.02),L,h,(sx*.55,1.99,1.80),(-.10,0,0)); tube((sx*.92,2.35,1.44),(sx*.92,2.44,1.44),.075,.075,W,h,7)
+        disc(h,(sx*.52,1.80,1.935),(0,.1,1),.27,D,10)
+    tube((.55,2.18,1.52),(.55,2.62,1.50),.045,.03,K,h,6); ico(.13,M,h,(.55,2.20,1.52),1)   # bow gun
+    quads([((x,-2.05,1.945),(.32,0,0),(0,.03,0)) for x in (-.5,.5)]+[((x,-1.5+.16*i,1.94),(.34,0,0),(0,.02,0)) for x in (-.5,.5) for i in range(-2,3)],K,h)
+    t=J['turret']=empty('turret',h,(0,.18,1.90)); R=lambda z,w,f,b,n=12:[(w*math.cos(a),(f if math.sin(a)>0 else b)*math.sin(a),z) for a in [2*pi*(i+.5)/n for i in range(n)]]
+    loft([R(0,.86,.98,1.0),R(.08,1.0,1.06,1.42),R(.40,.96,.98,1.40),R(.66,.80,.76,1.12),R(.74,.55,.52,.8)],[M,L],lambda p:1 if p.normal.z>.6 else 0,t)
+    g=J['gun']=empty('gun',t,(0,.92,.36)); box((.92,.26,.50),M,g,(0,.10,0),(0,0,0),.92); tube((0,.18,0),(0,.62,0),.13,.10,M,g,8); tube((0,.6,0),(0,2.42,0),.068,.058,M,g,8); tube((0,2.38,0),(0,2.50,0),.070,.070,D,g,8); tube((0,2.505,0),(0,2.51,0),.040,.040,K,g,8)
+    for x,y in ((.36,-.22),): tube((x,y,.70),(x,y,.84),.33,.30,M,t,10); lid=J['lid']=empty('lid',t,(x,y-.30,.85),(-1.9 if hatch else 0,0,0)); tube((0,.30,.0),(0,.30,.04),.27,.27,D,lid,9)
+    if hatch: disc(t,(.36,-.22,.845),(0,0,1),.255,K,10)
+    disc(t,(-.42,.15,.735),(0,0,1),.24,D,9); tube((-.5,-.95,.62),(-.62,-1.1,2.7),.012,.006,K,t,4)
+    if not burnt: tube((.36,-.62,.86),(.36,-.62,1.12),.03,.03,K,t,5); box((.08,.5,.12),K,t,(.36,-.50,1.16)); tube((.36,-.28,1.17),(.36,.62,1.17),.025,.02,K,t,5)
+    if star:
+        S=lambda n,p,q,rr,m: obj('star',[p]+[V(p)+n[0]*((rr if i%2==0 else rr*.42)*math.sin(pi*i/5))+n[1]*((rr if i%2==0 else rr*.42)*math.cos(pi*i/5)) for i in range(10)],[(0,i+1,(i+1)%10+1) for i in range(10)],m,None,q)
+        for sx in (1,-1): S((V((0,1,0)),V((0,0,1))),V((sx*1.322,-.35,1.50)),h,.30,W); S((V((0,1,0)),V((0,-.0,1))),V((sx*1.005,-.35,.24)),t,.0001,W)
+        gz=V((0,-.745,.667)); S((V((1,0,0)),gz),V((0,2.36,1.43)),h,.30,W)
+    J['deck']=[]
+    if stow and not burnt:
+        for sz,lc,cl,rz in (((.95,.36,.32),(-.35,-2.42,2.10),'#8c8459',.05),((.5,.34,.36),(.55,-2.38,2.12),'#7a5c3a',-.1),((.2,.38,.46),(1.02,-2.30,2.17),'#55592f',.1),((.2,.38,.46),(-1.06,-2.2,2.17),'#55592f',-.05),((.7,.28,.26),(.35,-1.92,2.08),'#a09770',.3)):
+            o=box(sz,mat(cl),h,lc,(0,0,rz)); J['deck'].append(o)
+        tube((-1.18,-1.4,2.0),(-1.18,.0,2.0),.14,.14,mat('#8c8459'),h,7)
+    return J
+def panther(dist=lambda t:0,col='#8d8458',parent=None):
+    """German Panther, facing +Y: long sloped hull, big overlapped wheels, very long gun with a muzzle brake"""
+    M,D,L,K=mat(col),mat('#6e6a45'),mat('#a0966a'),mat('#262424'); J={}; r=J['root']=empty('panther',parent); h=J['hull']=empty('hull',r)
+    box((1.95,6.2,.9),D,h,(0,-.1,.95)); loft([[(x*k,y,z) for y,z in ((3.35,1.05),(2.05,1.98),(-3.1,1.98),(-3.45,1.05))] for x,k in ((-1.70,1),(1.70,1))],[M,L],lambda p:1 if p.normal.y>.3 else 0,h); loft([[(-1.0,3.35,1.05),(1.0,3.35,1.05),(1.0,2.75,.45),(-1.0,2.75,.45)],[(-1.0,2.6,1.1),(1.0,2.6,1.1),(1.0,2.5,.6),(-1.0,2.5,.6)]],M,None,h)
+    for sx in (1,-1):
+        _belt([(-2.1,.05),(2.0,.05),(2.95,.55),(3.2,.85),(3.05,1.15),(2.7,1.22),(-2.8,1.12),(-3.15,.95),(-3.1,.6)],sx*1.36,.64,('#38332f','#4a433c'),r,dist,.2)
+        for i in range(8): _wheel(r,sx*(1.36+(.12 if i%2 else .02)),-2.05+i*.56,.48,.43,.3,M,D,dist,12)
+        _wheel(r,sx*1.36,2.85,.85,.34,.3,D,M,dist)
+        box((.05,5.2,.55),M,h,(sx*1.72,-.4,1.12),(0,0,0))
+    t=J['turret']=empty('turret',h,(0,.35,1.98)); loft([[(-.95,1.05,0),(.95,1.05,0),(1.15,-.4,0),(.95,-1.35,0),(-.95,-1.35,0),(-1.15,-.4,0)],[(-.62,.95,.74),(.62,.95,.74),(.78,-.4,.78),(.66,-1.2,.74),(-.66,-1.2,.74),(-.78,-.4,.78)]],[M,L],lambda p:1 if p.normal.z>.6 else 0,t); tube((-.35,-.6,.75),(-.35,-.6,1.0),.32,.29,M,t,9)
+    g=J['gun']=empty('gun',t,(0,1.05,.38)); tube((-.58,.1,0),(.58,.1,0),.30,.30,M,g,9); tube((0,.2,0),(0,2.2,0),.11,.09,M,g,8); tube((0,2.2,0),(0,4.55,0),.075,.062,M,g,8); tube((0,4.45,0),(0,4.62,0),.12,.12,D,g,8); tube((0,4.68,0),(0,4.86,0),.12,.12,D,g,8); tube((0,4.6,0),(0,4.7,0),.07,.07,K,g,6)
+    return J
+def at_gun(parent=None,col='#8d8458'):
+    """German towed anti-tank gun, facing +Y: low sloped shield, long barrel, muzzle brake, split trails"""
+    e=empty('atgun',parent); M,D,K=mat(col),mat('#6e6a45'),mat('#262424'); g=empty('barrel',e,(0,.2,.98))
+    loft([[(-1.0,.42,.45),(1.0,.42,.45),(1.0,.36,.45),(-1.0,.36,.45)],[(-.92,.12,1.32),(.92,.12,1.32),(.92,.06,1.32),(-.92,.06,1.32)]],M,None,e)
+    tube((0,-.7,0),(0,.5,0),.12,.11,D,g,7); tube((0,.4,0),(0,2.75,0),.07,.058,M,g,7); tube((0,2.68,0),(0,2.84,0),.11,.11,D,g,7); tube((0,2.9,0),(0,3.04,0),.11,.11,D,g,7); tube((0,2.8,0),(0,2.95,0),.06,.06,K,g,5)
+    for sx in (1,-1): tube((sx*.85,.1,.45),(sx*1.02,.1,.45),.45,.45,K,e,11); tube((sx*1.0,.1,.45),(sx*1.04,.1,.45),.33,.30,M,e,11); tube((sx*.3,0,.5),(sx*1.25,-2.7,.1),.08,.06,D,e,5)
+    return e,g
+def liner(grey=True,men=0,seed=1,parent=None):
+    """1936 three-funnel ocean liner, 311 m, bow toward +Y, water at z=0. grey = wartime paint all over. men = tiny soldiers on the open decks"""
+    e=empty('liner',parent); H,S,S2,F,D=(mat(c) for c in (('#7f8b95','#8f9ba4','#a0abb2','#86929b','#4d5961') if grey else ('#1f2226','#efe8da','#f7f1e4','#b8432c','#33383c'))); 
+    def sec(y,w,z,wl,yb): return [(0-w,y,z),(w,y,z),(wl,yb,-1),(-wl,yb,-1)]
+    st=[(155,.4,21,.3,146),(140,6.5,19.5,3.5,136),(115,13,17.5,10,114),(80,17,16,15.5,80),(0,18,15,17.5,0),(-90,17.6,15.5,16.5,-90),(-130,14.5,17,9,-126),(-150,8.5,18,3,-140),(-155,3.5,18.5,.5,-142)]
+    loft([sec(*q) for q in st],[H,mat('#9a8f7e')],lambda p:1 if p.normal.z>.7 else 0,e,'hull')
+    quads([((sx*(17.9-.0),y,z),(0,.75,0),(0,0,.75)) for sx in (1,-1) for z in (6.0,9.5) for y in range(-84,74,7)],D,e)
+    for w,a,b,z,h,m in ((31,-104,86,16,4,S),(29,-96,80,20,4,S2),(27,-86,72,24,3.6,S),(16,-70,62,27.6,2.6,S2),(26,54,70,24,7.5,S2)): box((w,b-a,h),m,e,(0,(a+b)/2,z+h/2))
+    box((34,5,2.6),S2,e,(0,66,32.8)); quads([((0,70.1,29.5),(12,0,0),(0,0,.9))],D,e); quads([((sx*(w/2+.05),(a+b)/2,z),(0,(b-a)/2-2,0),(0,0,.55)) for sx in (1,-1) for w,a,b,z in ((31,-104,86,18.3),(29,-96,80,22.3),(27,-86,72,26))],D,e)
+    for y,h in ((40,24),(2,22.5),(-36,21)):
+        n=12; ringf=lambda z,k=1,dy=0:[(5.2*k*math.cos(2*pi*i/n),y+dy+8*k*math.sin(2*pi*i/n),z) for i in range(n)]; loft([ringf(28),ringf(28+h-4.5,1,-3.2)],F,None,e,'funnel'); loft([ringf(28+h-4.5,1.01,-3.2),ringf(28+h,1.01,-4.0)],mat('#59656d' if grey else '#1c1c1e'),None,e); loft([ringf(28+h-.2,.9,-4.0),ringf(28+h+.05,.9,-4.0)],mat('#22262a'),None,e)
+    for sx in (1,-1):
+        for i in range(12): b=loft([[(sx*15.6-1.3,-72+i*12-4,28.4),(sx*15.6+1.3,-72+i*12-4,28.4),(sx*15.6,-72+i*12-3,26.4)],[(sx*15.6-1.5,-72+i*12,28.4),(sx*15.6+1.5,-72+i*12,28.4),(sx*15.6,-72+i*12,26.1)],[(sx*15.6-1.3,-72+i*12+4,28.4),(sx*15.6+1.3,-72+i*12+4,28.4),(sx*15.6,-72+i*12+3,26.4)]],S2,None,e,'boat')
+    for y,t in ((104,62),(-112,54)): tube((0,y,17),(0,y-4,t),.55,.25,D,e,5)
+    for y in (104,-112): tube((0,y-3,56 if y>0 else 50),(0,y-(46 if y>0 else -40),48),.08,.08,D,e,3)
+    if men:
+        rd=random.Random(seed); Q=[]
+        for i in range(men):
+            q=rd.random(); 
+            if q<.45: x,y,z=rd.uniform(-9,9)*(1),rd.uniform(92,134),18.4; x*=(150-y)/60
+            elif q<.7: x,y,z=rd.choice((-1,1))*rd.uniform(13.2,14.2),rd.uniform(-94,78),28.2
+            else: x,y,z=rd.uniform(-12,12),rd.uniform(-126,-106),19.2
+            Q+=[((x,y,z),(.42,0,0),(0,0,1.0)),((x,y,z),(0,.42,0),(0,0,1.0))]
+        quads(Q[:len(Q)//2//2*2],mat('#77734a'),e); quads(Q[len(Q)//2//2*2:],mat('#8d8558'),e)
+    return e
+def peel(look,seed=1,road=7,size=700,mud='#8d7a5c',cols=('#8f8552','#9d8f58','#7f7a4b','#a58f5e'),trees=26,clear=None,pools=26):
+    """Dutch bogland: one raised road along Y, a wet ditch on each side, pools, reeds and thin autumn trees. clear=(x0,x1,y0,y1) keeps trees out"""
+    s=reset(look); rd=random.Random(seed); terrain(size,60,.35,22,cols,(0,size*.32,-.55),seed); W1,W2=mat('#8fa6ae'),mat('#a9b9b8'); n=int(size/9)
+    vs=[];fs=[]
+    for i in range(n+1):
+        y=-size*.15+i*9; j=rd.uniform(-.25,.25); vs+=[(-road/2-1.7,y,-.9),(-road/2+j*.4,y,.0),(road/2+rd.uniform(-.1,.1),y,.0),(road/2+1.7,y,-.9)]
+    for i in range(n):
+        for k in range(3): a=i*4+k; fs.append((a,a+1,a+5,a+4))
+    obj('road',vs,fs,[mat('#86794f'),mat(mud)],lambda p:1 if p.normal.z>.95 else 0)
+    quads([((sx*(road/2+2.5),size*.3,-.52),(1.15,0,0),(0,size*.45,0)) for sx in (1,-1)],W1); quads([((sx*1.12+rd.uniform(-.1,.1),y*1.0,.006),(.24,0,0),(0,3.2,0)) for sx in (1,-1) for y in range(-100,int(size*.7),7)],mat('#77664c'))
+    for i in range(pools):
+        x,y=rd.choice((-1,1))*rd.uniform(road/2+9,75),rd.uniform(-10,260); a=rd.uniform(3,9); b=a*rd.uniform(.5,1.6); obj('pool',[(x+a*math.cos(2*pi*k/9)*rd.uniform(.8,1.1),y+b*math.sin(2*pi*k/9)*rd.uniform(.8,1.1),-.12) for k in range(9)],[tuple(range(9))],W2 if i%2 else W1)
+    for c,k in (('#b39a5c',0),('#978850',1),('#c4ab6c',2)):   # reeds
+        vs=[];fs=[]
+        for i in range(420):
+            x=rd.choice((-1,1))*(road/2+rd.choice((1.5,3.9,4.4))+abs(rd.gauss(0,1.2 if i%3 else 14))); y=rd.uniform(-14,150)*(rd.random()**.5); h=rd.uniform(.35,1.05); w=rd.uniform(.03,.07); q=len(vs); a=rd.uniform(0,pi); vs+=[(x-w*math.cos(a),y-w*math.sin(a),-.5),(x+w*math.cos(a),y+w*math.sin(a),-.5),(x+rd.uniform(-.2,.2),y+rd.uniform(-.2,.2),h-.3)]; fs.append((q,q+1,q+2))
+        obj('reeds',vs,fs,mat(c))
+    for i in range(trees):
+        x,y=rd.choice((-1,1))*(rd.uniform(road/2+6,60)),rd.uniform(18,230)
+        if clear and clear[0]<x<clear[1] and clear[2]<y<clear[3]: continue
+        tree((x,y,-.4),rd.uniform(5,9),seed*50+i,('#b9853f','#a56f35','#c79a4a','#8a7440'))
+    return s
