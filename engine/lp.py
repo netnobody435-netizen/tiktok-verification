@@ -457,3 +457,249 @@ def ridge(y,h,col,seed=1,w=3400,depth=260,x=0,z=-8,n=26):
     for i in range(n):
         for k in range(3): a=i*4+k; b=a+4; fs+=[(a,b,b+1),(a,b+1,a+1)] if (i+k)%2 else [(a,b,a+1),(b,b+1,a+1)]
     return obj('ridge',vs,fs,mat(col))
+
+# ---- added with Hackford: Vietnam-era aircraft, rescue hoist, limestone country, dense jungle
+def merge(objs,name='merged',keep=False):
+    """several unparented objects -> one mesh (cheap to instance)"""
+    vs=[];fs=[];mi=[];ms=[]; bpy.context.view_layer.update()
+    for o in objs:
+        k=len(vs); vs+=[o.matrix_world@v.co for v in o.data.vertices]; idx=[]
+        for m in o.data.materials:
+            if m not in ms: ms.append(m)
+            idx.append(ms.index(m))
+        for p in o.data.polygons: fs.append(tuple(k+i for i in p.vertices)); mi.append(idx[p.material_index])
+        bpy.data.objects.remove(o)
+    return obj(name,vs,fs,ms,mi)
+def inst(src,loc,rot=(0,0,0),scale=1,parent=None):
+    o=bpy.data.objects.new(src.name+'_i',src.data); bpy.context.scene.collection.objects.link(o); o.parent=parent; o.location=loc; o.rotation_euler=rot; o.scale=(scale,)*3 if isinstance(scale,(int,float)) else scale; return o
+JGREEN=('#3f6a35','#4d7a3a','#5d8a40','#356040','#6f9a48')
+def jungle_kit(cols=JGREEN,n=5,seed=0,trunk='#7a6650',sub=1,top_only=False):
+    """n broadleaf trees 1 unit tall, hidden far below the scene; place them with inst()"""
+    K=[]
+    for q in range(n):
+        rd=random.Random(seed*100+q); P=[]
+        if not top_only: P.append(tube((0,0,0),(rd.uniform(-.04,.04),0,.72),.026,.016,mat(trunk),None,5))
+        for i in range(6):
+            a=2*pi*i/5; r=0 if i==5 else rd.uniform(.13,.22); P.append(ico(rd.uniform(.13,.2),mat(rd.choice(cols)),None,(r*math.cos(a),r*math.sin(a),rd.uniform(.72,.84)+(.08 if i==5 else 0)),sub,.13,(1.1,1.1,.62),seed*17+q*7+i))
+        o=merge(P,'jt'); o.location=(0,0,-9000); K.append(o)
+    return K
+def canopy(K,x,y,step,h=(16,24),seed=0,parent=None,z=0,skip=None,cut=None):
+    """a jungle roof: one tree per step metres in the box x=(x0,x1) y=(y0,y1). skip(x,y)->True leaves a gap. z may be a function"""
+    rd=random.Random(seed); e=empty('jungle',parent); a=x[0]
+    while a<x[1]:
+        b=y[0]
+        while b<y[1]:
+            px,py=a+rd.uniform(-.42,.42)*step,b+rd.uniform(-.42,.42)*step; b+=step
+            if skip and skip(px,py): continue
+            q=rd.uniform(*h); w=step*rd.uniform(2.0,2.7); inst(rd.choice(K),(px,py,z(px,py) if callable(z) else z),(0,0,rd.uniform(0,6.3)),(w,w,q),e)
+        a+=step
+    return e
+def karst(loc,h,r,seed=1,parent=None,rock=('#a9a08e','#bdb39e','#8f8878'),green=('#4f7a3e','#5f8a45','#446d3a')):
+    """limestone tower: steep pale walls, green cap and ledges"""
+    rd=random.Random(seed); n=11; R=[]; L=(0,.12,.3,.5,.68,.82,.93,1.0); W=(1.28,1.02,.94,.88,.78,.62,.40,.12); b=[rd.uniform(.72,1.25) for _ in range(n)]
+    for l,w in zip(L,W): R.append([(r*w*b[i]*rd.uniform(.9,1.1)*math.cos(2*pi*i/n+l*.3),r*w*b[i]*rd.uniform(.9,1.1)*math.sin(2*pi*i/n+l*.3),h*l*rd.uniform(.97,1.03)) for i in range(n)])
+    ms=[mat(c) for c in rock+green]
+    def mi(p):
+        c=p.center; g=p.normal.z>.42 or c.z<h*.13 or (.55<c.z/h<.9 and noise.noise(V((c.x/r+seed,c.y/r,c.z/r)))>.22); return 3+rd.randrange(3) if g else rd.randrange(3)
+    o=loft(R,ms,mi,parent,'karst',loc); return o
+def camo_mi(seed=0,sc=2.6,belly=-.4):
+    """material picker for [tan, green, dark green, belly]"""
+    def f(p):
+        if p.normal.z<belly: return 3
+        c=p.center; v=noise.noise(V((c.x/sc+seed,c.y/sc,c.z/sc+seed*2))); return 0 if v>.12 else (1 if v>-.16 else 2)
+    return f
+SEA=('#a58a5e','#5f7244','#3d4f36','#c9c6b4')
+def _dense(st,k=2):   # more stations, so the paint pattern has facets to live on
+    o=[]
+    for a,b in zip(st,st[1:]): o+=[tuple(x+(y-x)*i/k for x,y in zip(a,b)) for i in range(k)]
+    return o+[st[-1]]
+def _rg(s,n): return ring(*(tuple(s)+(0,))[:4],n)   # ring() from a (y, w, h[, centre z]) station
+def _panel(pts,t,m,parent,mi=None,seed=0):
+    """flat swept surface from 4 corners (root front, root back, tip back, tip front), split so paint shows. t = thickness vector"""
+    a,b,c,d=[V(p) for p in pts]; n,k=4,3; vs=[];fs=[]; T=V(t)
+    for s in (1,-1):
+        for j in range(n+1):
+            for i in range(k+1):
+                u,v=j/n,i/k; p=(a.lerp(d,u)).lerp(b.lerp(c,u),v); e=0 if i in (0,k) else 1; vs.append(p+T*s*e*(1-.55*u))
+    q=(n+1)*(k+1)
+    for s in (0,1):
+        for j in range(n):
+            for i in range(k): f=[j*(k+1)+i,j*(k+1)+i+1,(j+1)*(k+1)+i+1,(j+1)*(k+1)+i]; fs.append(tuple(x+s*q for x in f))
+    ring_=[n*(k+1)+i for i in range(k+1)]; fs.append(tuple(ring_+[q+i for i in reversed(ring_[1:-1])]))
+    return obj('panel',vs,fs,m,mi,parent)
+def f105(name='F105',cols=SEA,burner=1,load=True,seed=1,canopy_open=False,parent=None):
+    """Republic F-105D, single seat, facing +Y, real size in metres (19.6 long, 10.7 span). Tail codes came later: none here"""
+    r=empty(name,parent); M=[mat(c) for c in cols]; mi=camo_mi(seed); D,GL,ST=mat('#23262a'),mat('#8fb9c6'),mat('#8c8a84')
+    st=_dense([(7.7,.42,.44,-.1),(6.6,.55,.62,-.02),(5.2,.66,.80,.08),(3.4,.74,.92,.12),(1,.80,.92,.12),(-2,.84,.92,.12),(-5,.84,.9,.14),(-7.4,.78,.80,.14),(-8.7,.68,.70,.14)],2)
+    loft([ring(*s,10) for s in st],M,mi,r,'fuselage'); loft([ring(9.95,.03,.03,-.18,10),ring(8.9,.24,.25,-.14,10),ring(7.7,.425,.445,-.1,10)],D,None,r,'radome'); tube((0,9.9,-.18),(0,10.9,-.18),.025,.015,ST,r,4)
+    if not canopy_open: loft([ring(6.15,.12,.04,.68,8),ring(5.5,.36,.34,.86,8),ring(4.7,.38,.44,.94,8),ring(4.0,.36,.40,.94,8)],GL,None,r,'canopy')
+    box((.80,.05,.62),D,r,(0,5.02,1.02),(.25,0,0)) if not canopy_open else box((.7,1.5,.1),D,r,(0,4.9,.82))
+    loft([ring(4.0,.37,.41,.94,8),ring(1.5,.34,.34,.96,8),ring(-2,.26,.28,.96,8),ring(-5,.16,.2,.94,8)],M,mi,r,'spine')
+    for sx in (1,-1):
+        _panel([(sx*.6,2.5,0),(sx*.6,-1.9,0),(sx*5.32,-4.1,-.12),(sx*5.32,-2.25,-.12)],(0,0,.13),M,r,mi)
+        _panel([(sx*.5,-6.5,-.2),(sx*.5,-8.7,-.2),(sx*2.7,-9.8,-.3),(sx*2.7,-8.7,-.3)],(0,0,.07),M,r,mi)
+        # forward-swept intakes in the wing roots
+        P=lambda y,x0,x1,h,dy=0:[(sx*x0,y,-h),(sx*x1,y+dy,-h*.8),(sx*x1,y+dy,h*.8),(sx*x0,y,h)]
+        loft([P(2.6,.70,1.5,.34,1.0),P(1.6,.70,1.42,.36,.5),P(-.6,.7,1.15,.2)],M,mi,r,'intake'); obj('mouth',[V(p)+V((0,.02,0)) for p in P(2.62,.74,1.44,.27,.92)],[(0,1,2,3)],D,None,r)
+        if load:
+            loft([[(sx*2.55+a,y,-.72+b) for a,_,b in ring(0,q,q,0,8)] for y,q in ((3.4,.03),(2.4,.27),(.3,.33),(-1.8,.27),(-2.9,.05))],M[3],None,r,'tank'); box((.09,1.5,.5),M[3],r,(sx*2.55,-.2,-.32))
+        roundel_us(r,(sx*.815,-3.9,.2),(sx,0,0),.36,(0,0,1))
+        disc(r,(sx*.80,-8.5,.14),(sx,0,0),.1,D,6)
+    roundel_us(r,(-3.7,-1.55,.10),(0,0,1),.55); 
+    _panel([(0,-4.4,.85),(0,-8.7,.75),(0,-10.0,4.0),(0,-8.4,4.0)],(.08,0,0),M,r,mi); obj('vent',[(0,-6.3,-.6),(0,-8.4,-.55),(0,-8.5,-1.25),(0,-7.4,-1.25)],[(0,1,2,3)],M[2],None,r)
+    if load:
+        for y in (1.6,-1.0):
+            for x,z in ((-.33,-1.18),(.33,-1.18),(0,-1.42)): loft([[(x+a,yy,z+b) for a,_,b in ring(0,q,q,0,6)] for yy,q in ((y+1.1,.03),(y+.7,.17),(y-.5,.17),(y-1.0,.06))],mat('#56603f'),None,r,'bomb'); box((.36,.3,.03),mat('#56603f'),r,(x,y-.95,z))
+        box((.22,4.2,.35),D,r,(0,.2,-.95))
+    for a in range(4): b=pi/4+a*pi/2; loft([[(math.cos(b+q)*w,y,.14+math.sin(b+q)*w) for q in (-.62,0,.62)]+[(math.cos(b)*w*.8,y,.14+math.sin(b)*w*.8)] for y,w in ((-8.6,.72),(-9.6,.62))],ST,None,r,'petal')
+    disc(r,(0,-8.9,.14),(0,-1,0),.52,D,10)
+    if burner:
+        disc(r,(0,-9.0,.14),(0,-1,0),.47,mat('#ffb54a',1.2),10); f=empty('flame',r,(0,-9.0,.14)); loft([[(a,0,b) for a,_,b in ring(0,.42,.42,0,8)],[(a,-1.7,b) for a,_,b in ring(0,.32,.32,0,8)],[(a,-4.2,b) for a,_,b in ring(0,.03,.03,0,8)]],mat('#ffa23c',1.1,.62),None,f); loft([[(a,0,b) for a,_,b in ring(0,.24,.24,0,8)],[(a,-2.4,b) for a,_,b in ring(0,.02,.02,0,8)]],mat('#fff0b8',1.25),None,f)
+        ANIM.append((f,lambda t:setattr(f,'scale',(1,burner*(.86+.22*math.sin(t*61)+.1*math.sin(t*37)),1))))
+    return r
+def _rotor(parent,loc,rad,blades,axis,w,chord,disc_a=.13,ph=0,droop=.0):
+    m=empty('mast',parent,loc); m.rotation_euler=(0,pi/2,0) if axis=='X' else (0,0,0); e=empty('rotor',m); D=mat('#2b2d2c'); tube((0,0,-.25),(0,0,.14),rad*.03,rad*.026,D,e,7)
+    for i in range(blades):
+        a=2*pi*i/blades; c,s=math.cos(a),math.sin(a); q=lambda r_,h,z:(r_*c-h*s,r_*s+h*c,z)
+        obj('blade',[q(rad*.06,-chord*.3,0),q(rad*.06,chord*.3,0),q(rad*.55,chord*.5,-droop*.4),q(rad,chord*.5,-droop),q(rad,-chord*.5,-droop),q(rad*.55,-chord*.5,-droop*.4)],[(0,1,2,5),(5,2,3,4)],D,None,e)
+    d=disc(e,(0,0,.02),(0,0,1),rad*.99,mat('#c9cfc0',.9,disc_a),24); d.visible_shadow=False
+    ANIM.append((e,lambda t:setattr(e,'rotation_euler',(0,0,ph+w*t)))); return e
+HOIST=(1.72,3.35,1.32)
+def hh3(name='Jolly',cols=SEA,seed=3,parent=None,spin=1,crew=True,wheels=False):
+    """Sikorsky HH-3E: boat hull, side sponsons, five-blade rotor, tail rotor on its left, hoist over the right front door. Faces +Y, real size"""
+    r=empty(name,parent); M=[mat(c) for c in cols]; mi=camo_mi(seed,3.2,-.55); D,GL,ST=mat('#1f2326'),mat('#87aebc'),mat('#6f706a')
+    st=[(6.75,.30,.34,-.5),(6.3,.78,.72,-.32),(5.7,1.0,1.0,-.1),(4.7,1.08,1.14,.02),(3.2,1.1,1.16,.02),(1.2,1.1,1.16,.02),(-1,1.1,1.16,.02),(-3,1.08,1.12,.06),(-4.8,.88,.86,.32),(-6.6,.56,.58,.68),(-8.4,.36,.42,.92),(-9.6,.26,.36,1.05)]
+    def fm(p):
+        c=p.center
+        if c.y>4.75 and c.z>-.28 and p.normal.z<.93: return 4
+        return mi(p)
+    loft([ring(*s,12) for s in st],M+[GL],fm,r,'hull')
+    Z=[[V((x*1.015,y+.01,zz*1.01)) for x,y,zz in ring(*q,12)] for q in st[1:4]]   # window frames follow the hull
+    for a,b in zip(Z,Z[1:]):
+        for i in range(12):
+            if a[i].z>-.5 and b[i].z>-.3: tube(a[i],b[i],.035,.035,M[1],r,4)
+    for q in Z[:2]:
+        for i in range(12):
+            if q[i].z>-.45 and q[(i+1)%12].z>-.45: tube(q[i],q[(i+1)%12],.035,.035,M[1],r,4)
+    # engine and gearbox hump
+    loft([ring(4.2,.55,.30,1.38,10),ring(3.9,.78,.46,1.45,10),ring(1.8,.82,.56,1.5,10),ring(-.6,.70,.55,1.45,10),ring(-3.2,.35,.25,1.25,10)],M,mi,r,'hump'); 
+    for sx in (1,-1): disc(r,(sx*.36,4.24,1.42),(0,1,0),.23,D,9); tube((sx*.7,-.2,1.55),(sx*1.08,-.5,1.62),.2,.22,D,r,7)
+    tube((0,1.0,1.9),(0,1.0,2.55),.22,.12,ST,r,7); _rotor(r,(0,1.0,2.62),9.45,5,'Z',21.3*spin,.52,.10 if spin else .001,.4,.1 if spin else 1.0)
+    _panel([(0,-8.0,1.2),(0,-9.7,.85),(0,-10.7,3.1),(0,-9.6,3.2)],(.1,0,0),M,r,mi); _panel([(.05,-9.7,2.85),(.05,-10.5,2.8),(2.0,-10.55,2.85),(2.0,-9.95,2.9)],(0,0,.05),M,r,mi); _rotor(r,(-.28,-10.05,2.75),1.55,5,'X',47*spin,.2,.12 if spin else .001)
+    for sx in (1,-1):
+        loft([[(sx*1.72+a*.62,y,-.72+b) for a,_,b in ring(0,q,q*.72,0,8)] for y,q in ((-.6,.15),(-1.2,.55),(-3.4,.62),(-4.2,.3))],M,mi,r,'sponson'); box((.9,1.6,.16),M[1],r,(sx*1.2,-2.2,-.55)); tube((sx*1.95-.12,-2.4,-1.32 if wheels else -1.18),(sx*1.95+.12,-2.4,-1.32 if wheels else -1.18),.34,.34,D,r,9)
+        for y in (1.6,.1,-1.4): box((.03,.5,.5),D,r,(sx*1.115,y,.38))
+        roundel_us(r,(sx*.80,-5.5,.55),(sx*.97,-.22,0),.34,(0,0,1))
+    if wheels: tube((0,4.9,-1.1),(0,4.9,-1.45),.06,.06,ST,r,5); tube((-.2,4.9,-1.45),(.2,4.9,-1.45),.24,.24,D,r,8)
+    box((.05,1.35,1.75),D,r,(1.09,3.35,.05)); box((.07,1.5,.08),M[2],r,(1.11,3.35,.96)); box((.07,1.35,1.7),M[1],r,(1.14,1.92,.05))
+    hx,hy,hz=HOIST; tube((1.0,hy,hz+.12),(hx,hy,hz+.14),.07,.06,ST,r,5); box((.26,.5,.28),mat('#b8b4a4'),r,(hx,hy,hz+.18)); 
+    if crew: # the flight mechanic in the door, one hand on the cable
+        J=fig('#66704a','#66704a','#dca57e','#3b2a1c',parent=r,loc=(1.02,3.45,-.80),rot=-pi/2,h=1.55); fly_helmet(J['head']); pose(J,body=-.28,legL=.1,legR=-.05); reach(J,'R',(.18,.52,.62)); reach(J,'L',(-.38,.18,.40)); r['crew']=1
+    return r
+def fly_helmet(hd,col='#e9e4d2',visor='#2a3036',k=1.0,up=False):
+    """1960s flight helmet on a fig() head"""
+    ico(.188*k,mat(col),hd,(0,-.028*k,.038*k),2,scale=(.95,1.04,1.02)); 
+    for sx in (1,-1): tube((sx*.14*k,-.01*k,-.03*k),(sx*.185*k,-.01*k,-.03*k),.075*k,.06*k,mat(col),hd,8)
+    z=.105*k if up else .03*k; loft([[(x*k,y*k,z+q*k) for x,y in ((-.155,.06),(-.10,.155),(0,.185),(.10,.155),(.155,.06),(.1,.08),(-.1,.08))] for q in (-.036,.052)],mat(visor),None,hd)
+def flyer(suit='#66704a',skin='#dca57e',hair='#4a321f',helmet='#e9e4d2',parent=None,loc=(0,0,0),rot=0,vest=True,up=False):
+    """airman in flight suit, survival vest, harness, helmet (helmet=None: bare head). fig() joints"""
+    J=fig(suit,suit,skin,hair,parent=parent,loc=loc,rot=rot); b=J['body']
+    if helmet: fly_helmet(J['head'],helmet,up=up)
+    if vest:
+        loft([ring_z(.02,.205,.155),ring_z(.25,.222,.162),ring_z(.45,.245,.15)],mat('#7f8054'),None,b)
+        for sx in (1,-1): box((.045,.02,.46),mat('#cfc6a4'),b,(sx*.12,.158,.24),(0,-sx*.14,0)); box((.1,.05,.1),mat('#8d8c5e'),b,(sx*.12,.165,.09)); box((.05,.05,.03),mat('#b9bcbc'),b,(sx*.13,.17,.36))
+        for n in ('legL','legR'): tube((0,0,-.10),(0,0,-.14),.112,.112,mat('#cfc6a4'),J[n],6)
+    return J
+def penetrator(parent=None,loc=(0,0,0),col='#d9a52c',out_=1):
+    """jungle penetrator: a yellow bullet with fold-down seats. hangs from its top"""
+    e=empty('pen',parent,loc); Y=mat(col); D=mat('#6d6a5e'); tube((0,0,0),(0,0,-.12),.03,.05,D,e,6); loft([ring_z(-.12,.05,.05),ring_z(-.2,.085,.085),ring_z(-.78,.085,.085),ring_z(-.98,.02,.02)],Y,None,e)
+    for i in range(3):
+        a=2*pi*i/3+pi/2; c,s=math.cos(a),math.sin(a)
+        if out_: box((.26,.10,.028),Y,e,(.20*c,.20*s,-.76),(0,0,a))
+        else: box((.03,.10,.34),Y,e,(.10*c,.10*s,-.6),(0,0,a))
+    return e
+def hang(parent,loc,L=15,rider=True,**kw):
+    """cable of length L from loc with a man on the penetrator. Returns (pend, end, J): rotate pend to swing, end to twist. Set end.location.z and end['L'] yourself for a moving hoist"""
+    p=empty('pend',parent,loc); cb=tube((0,0,0),(0,0,-1),.022,.022,mat('#2e2f2f'),p,4,'cable'); cb.scale=(1,1,L); e=empty('end',p,(0,0,-L)); penetrator(e); J=None
+    if rider:
+        J=flyer(parent=e,loc=(0,-.17,-1.62),**kw); pose(J,legL=(1.38,0,.42),legR=(1.38,0,-.42),shinL=(-1.25,0,0),shinR=(-1.12,0,0),body=.05,head=.12)
+        reach(J,'L',(-.02,.20,.55),(-1,-.1,-.6)); reach(J,'R',(.02,.20,.70),(1,-.1,-.6))
+    return p,e,J,cb
+def a1e(name='Spad',cols=SEA,seed=5,parent=None,load=True):
+    """Douglas A-1E: big round nose, wide side-by-side cockpit, straight wings full of pylons"""
+    r=empty(name,parent); M=[mat(c) for c in cols]; mi=camo_mi(seed); D,GL=mat('#23262a'),mat('#8fb9c6')
+    loft([_rg(s,10) for s in _dense([(4.6,.72,.72,0),(3.2,.80,.84,0),(1.2,.78,.95,.05),(-1.6,.66,.85,.1),(-4.2,.38,.5,.25),(-6.3,.12,.2,.4)],2)],M,mi,r); disc(r,(0,4.62,0),(0,1,0),.62,D,10); loft([ring(2.6,.55,.1,.9,8),ring(1.9,.68,.5,1.1,8),ring(-.1,.66,.55,1.12,8),ring(-1.8,.5,.35,.95,8),ring(-3.2,.2,.1,.75,8)],[GL,M[1]],lambda p:1 if p.center.y<-1 or p.normal.z>.93 else 0,r)
+    for sx in (1,-1):
+        _panel([(sx*.5,2.1,-.45),(sx*.5,-1.2,-.45),(sx*7.6,-.35,.3),(sx*7.6,1.25,.3)],(0,0,.2),M,r,mi); _panel([(sx*.1,-4.6,.4),(sx*.1,-6.2,.4),(sx*2.6,-6.2,.45),(sx*2.6,-5.0,.45)],(0,0,.08),M,r,mi)
+        if load:
+            for x in (1.9,3.4,4.3,5.2): tube((sx*x,1.4,-.75),(sx*x,-.5,-.75),.17,.12,M[3] if x<2 else mat('#56603f'),r,6); box((.06,.5,.4),M[3],r,(sx*x,.5,-.5))
+        roundel_us(r,(sx*.60,-2.2,.2),(sx,-.12,0),.4,(0,0,1))
+    _panel([(0,-4.1,.7),(0,-6.4,.5),(0,-6.6,2.9),(0,-5.4,3.0)],(.08,0,0),M,r,mi); prop(r,(0,4.7,0),2.05,4); return r
+def a10(name='A10',cols=('#8f979c','#747e86','#a4abae','#b9bfbf'),seed=2,parent=None):
+    """Fairchild Republic A-10: straight wings, twin tails, engines up on the back"""
+    r=empty(name,parent); M=[mat(c) for c in cols]; mi=camo_mi(seed,2.4,-.6); D,GL=mat('#23262a'),mat('#8fc0d2')
+    loft([ring(*s,10) for s in _dense([(8.0,.12,.12,-.2),(7.4,.42,.45,-.15),(6,.60,.70,-.02),(3,.66,.85,.02),(-1,.66,.85,.05),(-5,.5,.6,.2),(-7.9,.22,.25,.3)],2)],M,mi,r); loft([ring(6.3,.12,.05,.62,8),ring(5.6,.42,.42,.8,8),ring(4.6,.45,.5,.88,8),ring(3.6,.28,.2,.8,8)],GL,None,r); tube((-.12,7.7,-.48),(-.12,8.45,-.48),.13,.13,D,r,7)
+    for sx in (1,-1):
+        _panel([(sx*.5,2.0,-.45),(sx*.5,-1.2,-.45),(sx*3.6,-1.2,-.45),(sx*3.6,2.0,-.45)],(0,0,.2),M,r,mi); _panel([(sx*3.6,2.0,-.45),(sx*3.6,-1.2,-.45),(sx*8.7,-.75,.35),(sx*8.7,1.2,.35)],(0,0,.18),M,r,mi)
+        loft([[(sx*3.0+a,y,-.75+b) for a,_,b in ring(0,q,q,0,7)] for y,q in ((3.3,.06),(2.5,.24),(-.5,.24),(-1.2,.05))],M[1],None,r)
+        loft([[(sx*1.45+a,y,1.15+b) for a,_,b in ring(0,q,q,0,10)] for y,q in ((-2.0,.66),(-2.6,.74),(-4.2,.68),(-5.4,.45))],M,mi,r); disc(r,(sx*1.45,-1.98,1.15),(0,1,0),.56,D,12); ico(.16,M[2],r,(sx*1.45,-1.95,1.15),1); disc(r,(sx*1.45,-5.42,1.15),(0,-1,0),.4,D,10); box((.9,1.6,.2),M[1],r,(sx*.8,-3.4,.85))
+        _panel([(0,-6.4,.35),(0,-8.2,.35),(sx*2.9,-8.2,.35),(sx*2.9,-6.4,.35)],(0,0,.1),M,r,mi); _panel([(sx*2.9,-6.2,-.3),(sx*2.9,-8.4,-.3),(sx*2.95,-8.8,2.6),(sx*2.95,-7.3,2.6)],(.07,0,0),M,r,mi); roundel_us(r,(sx*.62,-1.9,.1),(sx,-.05,0),.3,(0,0,1))
+    return r
+def airlifter(parent=None):
+    """generic silver four-engine transport of the 1950s"""
+    r=empty('airlifter',parent); S,W,D,B=mat('#c9cfd2'),mat('#eceae2'),mat('#3a4046'),mat('#4a6a8a')
+    loft([_rg(s,10) for s in ((13.2,.3,.3,-.3),(12.4,.95,.95,-.15),(10.5,1.4,1.45),(4,1.45,1.5),(-5,1.4,1.45),(-10,.8,.9,.4),(-13.4,.2,.3,.8))],[S,W],lambda p:1 if p.normal.z>.35 else 0,r); quads([((sx*1.455,7.5-i*1.5,.35),(0,.28,0),(0,0,.3)) for i in range(9) for sx in (1,-1)],D,r); quads([((sx*1.1,11.5,.62),(0,.5,0),(0,0,.26)) for sx in (1,-1)],D,r)
+    for sx in (1,-1):
+        wing(sx,1.0,17.5,4.6,1.7,2.0,1.4,-.9,.5,.7,.2,[S,S],r); wing(sx,0,5.6,2.4,1.3,-11.6,-11.8,.8,1.0,.25,.1,[S,S],r)
+        for x in (4.9,9.6): z=-.72+x*.055; loft([[(sx*x+a,y,z+b) for a,_,b in ring(0,q,q)] for y,q in ((6.0,.5),(5.6,.72),(4.0,.70),(1.5,.3))],[S,D],lambda p:1 if p.normal.y>.9 else 0,r); prop(r,(sx*x,6.1,z),2.0)
+        roundel_us(r,(sx*1.36,-7.4,.2),(sx,-.14,0),.6,(0,0,1))
+    _panel([(0,-9.2,1.0),(0,-13.4,.8),(0,-13.7,6.3),(0,-11.8,6.4)],(.14,0,0),[S],r); return r
+def aagun(loc,rot=0,parent=None,twin=True,firing=None,elev=.7,sweep=None,seed=1):
+    """generic light anti-aircraft gun. firing(t)->bool shows muzzle flashes. sweep(t)->(yaw,elev)"""
+    e=empty('gun',parent,loc,(0,0,rot)); G,D,S=mat('#59624a'),mat('#2c302b'),mat('#6f7358'); 
+    for a in (0,2.1,4.2): tube((0,0,.35),(1.35*math.sin(a),1.35*math.cos(a),.05),.09,.06,G,e,5); box((.3,.3,.05),G,e,(1.35*math.sin(a),1.35*math.cos(a),.03))
+    tube((0,0,.2),(0,0,.75),.2,.16,G,e,7); y=empty('yaw',e,(0,0,.75)); box((.8,.45,.16),G,y,(0,-.1,.05)); [box((.07,.4,.55),G,y,(sx*.36,0,.3)) for sx in (1,-1)]; b=empty('elev',y,(0,0,.48)); B=[]
+    for x in ((-.16,.16) if twin else (0,)):
+        box((.16,1.0,.2),D,b,(x,-.15,0)); tube((x,.3,0),(x,2.3,0),.045,.035,D,b,6); tube((x,2.2,0),(x,2.45,0),.06,.075,D,b,6); f=empty('mf',b,(x,2.5,0)); obj('flash',[(0,1.3,0),(.22,.2,0),(-.22,.2,0),(0,.2,.22),(0,.2,-.22),(0,0,0)],[(0,1,3),(0,3,2),(0,2,4),(0,4,1),(5,3,1),(5,2,3),(5,4,2),(5,1,4)],mat('#ffd878',1.25),None,f); B.append(f)
+    disc(y,(0,.25,.95),(0,1,0),.14,D,8); box((.35,.35,.06),S,y,(0,-.75,.1)); b.rotation_euler=(elev,0,0)
+    for i,f in enumerate(B): ANIM.append((f,lambda t,f=f,i=i:setattr(f,'scale',(1,)*3 if firing and firing(t) and (int(t*22)+i)%2==0 else (.0001,)*3)))
+    if sweep: ANIM.append((y,lambda t:setattr(y,'rotation_euler',(0,0,sweep(t)[0])))); ANIM.append((b,lambda t:setattr(b,'rotation_euler',(sweep(t)[1],0,0))))
+    return e,y,b
+def tracers(src,dst,n=14,rate=1.6,spread=3,seed=1,col='#c8ff9a',L=2.2,r=.05,on=None,reach_=1.35,parent=None):
+    """streams of tracer from src (list of points) toward dst(t)"""
+    rd=random.Random(seed)
+    for i in range(n):
+        o=box((r*2,L,r*2),mat(col,1.25),parent,name='tracer'); o.visible_shadow=False; o.rotation_mode='QUATERNION'; a=V(src[i%len(src)]); ph=rd.random(); q=V((rd.gauss(0,1),rd.gauss(0,1),rd.gauss(0,1)))*spread
+        def fn(t,o=o,a=a,ph=ph,q=q):
+            x=t*rate+ph; k=x%1; t0=t-k/rate; d=V(dst(max(0,t0)))+q-a; o.location=a+d*k*reach_; o.rotation_quaternion=d.to_track_quat('Y','Z'); o.scale=(1,)*3 if .02<k<.97 and (not on or on(t0)) else (.0001,)*3
+        ANIM.append((o,fn))
+def airburst(loc,t0,r=2.2,seed=1,drift=(0,0,0),parent=None,cols=('#3b3838','#4b4644','#2c2a2c')):
+    """a flak shell bursting: a blink of fire, then a dark puff that hangs"""
+    rd=random.Random(seed)
+    for i in range(12):
+        f=i<4; o=ico(1,mat('#ffc04a',1.2) if f else mat(cols[i%3]),parent,sub=1,jit=.2,seed=seed*31+i); o.visible_shadow=False; d=V((rd.gauss(0,1),rd.gauss(0,1),rd.gauss(0,1))).normalized()*rd.uniform(.4,1); s=rd.uniform(.42,.7)
+        def fn(t,o=o,f=f,d=d,s=s):
+            a=t-t0
+            if a<0 or (f and a>.13): o.scale=(.0001,)*3; return
+            k=out(a/.35); o.location=V(loc)+d*r*(.3+.7*k)+V(drift)*a+V((0,0,.3*a)); o.scale=(r*s*(1.2 if f else (.35+.65*k)*(1 if a<2.2 else max(0,1-(a-2.2)/1.2))),)*3
+        ANIM.append((o,fn))
+def c9_chute(parent=None,R=4.2,cols=('#e8e0cc','#c9793a','#c9b88e','#6f7f52')):
+    """round ejection-seat canopy in four colours, harness point at the origin"""
+    c=empty('c9',parent); n=16; H=6.2; pr=[(0,H+2.5),(.45*R,H+2.25),(.8*R,H+1.35),(R,H)]; vs=[(0,0,pr[0][1])]; fs=[];mi=[]
+    for k in range(1,4):
+        for i in range(n): a=2*pi*i/n; w=1-.06*(i%2)*(k==3); vs.append((pr[k][0]*w*math.cos(a),pr[k][0]*w*math.sin(a),pr[k][1]))
+    for i in range(n):
+        g=(i//2)%4; fs.append((0,1+i,1+(i+1)%n)); mi.append(g)
+        for k in range(2): b=1+k*n; fs.append((b+i,b+n+i,b+n+(i+1)%n,b+(i+1)%n)); mi.append(g)
+    obj('canopy',vs,fs,[mat(q) for q in cols],mi,c)
+    for i in range(0,n,2): a=2*pi*i/n; tube((.14*math.copysign(1,math.cos(a)),0,1.4),(R*math.cos(a),R*math.sin(a),H),.014,.014,mat('#d9d2be'),c,3)
+    for sx in (1,-1): tube((sx*.16,0,.45),(sx*.14,0,1.4),.02,.02,mat('#cfc6a4'),c,4)
+    return c
+def strip(f,y0,y1,step,w,z,m,parent=None):
+    """a road or river: one ribbon whose centre is x=f(y)"""
+    n=int((y1-y0)/step); vs=[]
+    for i in range(n+1): y=y0+i*step; vs+=[(f(y)-w,y,z),(f(y)+w,y,z)]
+    return obj('strip',vs,[(2*i,2*i+1,2*i+3,2*i+2) for i in range(n)],m,None,parent)
+def crop_hair(hd,col):
+    """short hair for a bare-headed bust()"""
+    H=mat(col); loft([[(x,y-.022,z) for x,y,z in ring_z(zz,w,d,12)] for zz,w,d in ((.295,.160,.176),(.36,.154,.178),(.42,.105,.125),(.445,.04,.05))],H,None,hd); box((.25,.05,.05),H,hd,(0,.142,.318),(-.25,0,0))
