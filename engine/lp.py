@@ -842,3 +842,214 @@ def peel(look,seed=1,road=7,size=700,mud='#8d7a5c',cols=('#8f8552','#9d8f58','#7
         if clear and clear[0]<x<clear[1] and clear[2]<y<clear[3]: continue
         tree((x,y,-.4),rd.uniform(5,9),seed*50+i,('#b9853f','#a56f35','#c79a4a','#8a7440'))
     return s
+# ---- added with Capers: Vietnam 1967. H-34 helicopter, field gear, M16, scout dog, jungle, elephant grass, rain, Medal of Honor (Navy pattern)
+class Batch:
+    """gathers many small shapes into one object: far cheaper than one object each"""
+    def __init__(s): s.v=[];s.f=[];s.m=[];s.c=[]
+    def col(s,c):
+        if c not in s.c: s.c.append(c)
+        return s.c.index(c)
+    def add(s,vs,fs,c): k=len(s.v); i=s.col(c); s.v+=[tuple(v) for v in vs]; s.f+=[tuple(a+k for a in f) for f in fs]; s.m+=[i]*len(fs)
+    def tube(s,a,b,r0,r1,c,n=5):
+        a,b=V(a),V(b); q=(b-a).to_track_quat('Z','Y'); s.add([p+q@V((r*math.cos(2*pi*i/n),r*math.sin(2*pi*i/n),0)) for p,r in ((a,r0),(b,r1)) for i in range(n)],[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)],c)
+    def blob(s,p,r,c,rd,flat=.75):
+        g=(1+5**.5)/2; vs=[V(q).normalized()*r*rd.uniform(.78,1.15) for q in ((-1,g,0),(1,g,0),(-1,-g,0),(1,-g,0),(0,-1,g),(0,1,g),(0,-1,-g),(0,1,-g),(g,0,-1),(g,0,1),(-g,0,-1),(-g,0,1))]
+        F=((0,11,5),(0,5,1),(0,1,7),(0,7,10),(0,10,11),(1,5,9),(5,11,4),(11,10,2),(10,7,6),(7,1,8),(3,9,4),(3,4,2),(3,2,6),(3,6,8),(3,8,9),(4,9,5),(2,4,11),(6,2,10),(8,6,7),(9,8,1)); s.add([V(p)+V((q.x,q.y,q.z*flat)) for q in vs],F,c)
+    def done(s,parent=None,name='batch'): return obj(name,s.v,s.f,[mat(c) for c in s.c],s.m,parent)
+JG=('#3f6b38','#4c7a40','#5a8748','#346032','#6d9550')
+def jungle(spots,seed=1,cols=JG,trunk='#6a5846',under=2):
+    """broad-leaved trees as one object. spots=[(x,y,z,height)]. under = big-leaf plants round each foot"""
+    rd=random.Random(seed); B=Batch()
+    for x,y,z,h in spots:
+        lx,ly=rd.uniform(-.06,.06)*h,rd.uniform(-.06,.06)*h; top=V((x+lx,y+ly,z+h*.72)); B.tube((x,y,z-.3),top,h*.028,h*.014,trunk)
+        for i in range(4): a=rd.uniform(0,6.28); q=top+V((math.cos(a)*h*.16,math.sin(a)*h*.16,rd.uniform(-.10,.16)*h)); B.tube(top-V((0,0,h*.16)),q,h*.010,h*.005,trunk,4); B.blob(q,h*rd.uniform(.13,.2),rd.choice(cols),rd,.62)
+        B.blob(top+V((0,0,h*.12)),h*.19,rd.choice(cols),rd,.7)
+        for i in range(under): leafy(B,(x+rd.uniform(-1.6,1.6),y+rd.uniform(-1.6,1.6),z),rd.uniform(.7,1.5),rd,cols)
+    return B.done(name='jungle')
+def leafy(B,p,h,rd,cols=JG,n=7):
+    """banana-like plant: long folded leaves that arch out"""
+    p=V(p); c=rd.choice(cols)
+    for i in range(n):
+        a=2*pi*i/n+rd.uniform(-.3,.3); d=V((math.cos(a),math.sin(a),0)); s=V((-d.y,d.x,0))*h*rd.uniform(.09,.15); L=h*rd.uniform(.6,.95); m=p+d*L*.45+V((0,0,h*rd.uniform(.65,.95))); e=p+d*L+V((0,0,h*rd.uniform(.3,.7))); up=V((0,0,h*.05)); B.add([p,m+s,m-up,m-s,e],[(0,1,2),(0,2,3),(1,4,2),(2,4,3)],c)
+def tallgrass(n,x0,x1,y0,y1,h=.9,seed=1,cols=('#7f9a4c','#8fa858','#6f8a44','#a3b264'),skip=None,wash=None,w=.035,z=0,parent=None):
+    """elephant grass, one triangle a blade. skip(x,y)->True leaves a gap. wash(t)->(x,y,strength): rotor wind that presses it outwards"""
+    import numpy as np
+    rd=random.Random(seed); vs=[];fs=[];mi=[]
+    while len(fs)<n:
+        x,y=rd.uniform(x0,x1),rd.uniform(y0,y1)
+        if skip and skip(x,y): n-=1; continue
+        a=rd.uniform(0,pi); q=h*rd.uniform(.55,1.2); k=len(vs); vs+=[(x-w*math.cos(a),y-w*math.sin(a),z),(x+w*math.cos(a),y+w*math.sin(a),z),(x+rd.uniform(-.25,.25)*q,y+rd.uniform(-.25,.25)*q,z+q)]; fs.append((k,k+1,k+2)); mi.append(rd.randrange(len(cols)))
+    o=obj('tallgrass',vs,fs,[mat(c) for c in cols],mi,parent); me=o.data; b=np.array(vs,'f4'); T_=b[2::3].copy(); ph=T_[:,0]*1.3+T_[:,1]*.9; H=T_[:,2]-z
+    def fn(t):
+        q=T_.copy(); s=np.sin(t*2.2+ph)*.06*H; q[:,0]+=s; q[:,1]+=s*.5
+        if wash:
+            cx,cy,k=wash(t); d=q[:,:2]-np.array([cx,cy],'f4'); r=np.sqrt((d**2).sum(1))+.4; f=k*np.exp(-r/9)*(.75+.25*np.sin(t*21+r*1.7+ph))*H; q[:,0]+=d[:,0]/r*f; q[:,1]+=d[:,1]/r*f; q[:,2]-=.55*f
+        b[2::3]=q; me.vertices.foreach_set('co',b.ravel()); me.update()
+    ANIM.append((o,fn)); return o
+def rain(c=(0,0,0),size=(8,8,7),n=420,v=11,slant=.12,col='#c3d0dc',w=.006,L=.5,seed=1,emit=.75):
+    """streaks in a box round c, as one looping object. Faces -Y or +Y."""
+    rd=random.Random(seed); X,Y,Z=size; Q=[]
+    for i in range(n):
+        x,y,z=rd.uniform(-X/2,X/2),rd.uniform(-Y/2,Y/2),rd.uniform(0,Z)
+        for k in (0,1): Q.append(((x+slant*(z+k*Z),y,z+k*Z),(w,0,0),(slant*L/2,0,L/2)))
+    o=quads(Q,mat(col,emit),None,'rain'); o.visible_shadow=False; c=V(c)-V((0,0,Z/2)); ANIM.append((o,lambda t:setattr(o,'location',c+Matrix.Rotation(o.rotation_euler.z,3,'Z')@V((-slant*((v*t)%Z),0,-((v*t)%Z)))))); return o
+def letters(s,size,m,parent=None,loc=(0,0,0),rot=(pi/2,0,0),font='/usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf'):
+    """flat painted lettering as a mesh, centred"""
+    cu=bpy.data.curves.new('txt','FONT'); cu.body=s; cu.size=size; cu.align_x='CENTER'; cu.align_y='CENTER'
+    if os.path.exists(font): cu.font=bpy.data.fonts.load(font,check_existing=True)
+    a=bpy.data.objects.new('txt',cu); bpy.context.scene.collection.objects.link(a); bpy.context.view_layer.update(); me=bpy.data.meshes.new_from_object(a.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(a)
+    me.materials.clear(); me.materials.append(m); o=bpy.data.objects.new('letters',me); bpy.context.scene.collection.objects.link(o); o.parent=parent; o.location=loc; o.rotation_euler=rot; return o
+def h34(parent=None,spin=lambda t:11*t,col='#55623c',dark='#465233'):
+    """Marine H-34, nose +Y, wheels on z=0, open cabin door on its right (+X) side, y -1.75 to .15, sill z .95.
+    Returns root, tail wheel and main wheels are part of it. Men go inside as children of the root: floor z .93"""
+    r=empty('h34',parent); G,D,K,W,GL,I=mat(col),mat(dark),mat('#24261f'),mat('#ece6d4'),mat('#9db7c4'),mat('#39402e')
+    def sec(y,w,z0,z1,c=.3): m=(z1-z0)*c; q=w*.42; return [(-w,y,z0+m),(-w,y,z1-m),(-q,y,z1),(q,y,z1),(w,y,z1-m),(w,y,z0+m),(q,y,z0),(-q,y,z0)]
+    loft([sec(4.95,.30,1.25,2.0),sec(4.72,.66,.98,2.45),sec(4.1,.88,.78,2.78),sec(3.0,.93,.74,2.95),sec(1.0,.93,.74,2.95,.16)],G,None,r,'nose')
+    for z in (1.25,1.55,1.85): box((.62,.05,.07),K,r,(0,4.93-.10*abs(z-1.55),z))   # air intake slats
+    tube((-.86,3.6,1.15),(-1.12,3.35,1.0),.14,.16,K,r,7)
+    loft([sec(-2.3,.93,.74,2.95,.16),sec(-4.3,.74,1.0,2.92),sec(-6.6,.44,1.55,2.85),sec(-9.0,.24,2.2,2.86)],G,None,r,'boom')
+    # cabin: floor, roof, left wall, right wall with the door hole
+    box((1.86,3.4,.16),G,r,(0,-.65,.84)); box((1.7,3.4,.02),I,r,(0,-.65,.93)); box((1.86,3.4,.16),G,r,(0,-.65,2.88)); box((.06,3.4,2.0),G,r,(-.90,-.65,1.88)); box((.02,3.36,1.9),I,r,(-.86,-.65,1.88))
+    box((.06,.86,2.0),G,r,(.90,.60,1.88)); box((.06,.58,2.0),G,r,(.90,-2.04,1.88)); box((.06,1.9,.24),G,r,(.90,-.80,2.72)); box((.05,1.75,1.65),D,r,(.965,-2.75,1.80)); box((.05,3.9,.05),K,r,(.985,-1.75,2.665)); box((.08,1.9,.05),K,r,(.93,-.80,.94))
+    box((.02,.45,.45),GL,r,(.995,-2.75,2.15))
+    for y in (.65,-.6,-1.8): box((.02,.42,.42),GL,r,(-.935,y,2.15))
+    # cockpit, high behind the engine
+    loft([sec(3.75,.52,2.70,2.95),sec(3.25,.78,2.8,3.55,.12),sec(2.75,.80,2.85,4.0,.12),sec(1.15,.80,2.85,4.05,.12)],[GL,G],lambda p:1 if p.normal.z>.75 or p.normal.y<-.5 else 0,r,'cockpit')
+    for x in (-.81,.81):
+        for y in (2.75,1.95,1.18): box((.04,.08,.80),G,r,(x,y,3.36))
+        box((.05,2.0,.10),G,r,(x,1.95,2.98))
+    box((.07,.06,.62),G,r,(0,3.0,3.79),(.84,0,0))
+    loft([sec(1.2,.72,2.85,3.95),sec(-.6,.70,2.85,4.0),sec(-2.4,.5,2.85,3.55),sec(-4.8,.2,2.75,2.95)],G,None,r,'hump')
+    # gear
+    for sx in (1,-1):
+        tube((sx*.8,2.75,1.35),(sx*1.78,2.6,.55),.07,.06,D,r,5); tube((sx*.85,2.9,2.3),(sx*1.78,2.62,.62),.055,.05,D,r,5); tube((sx*.8,1.3,.95),(sx*1.7,2.5,.5),.05,.05,D,r,5)
+        tube((sx*1.72,2.6,.42),(sx*1.98,2.6,.42),.42,.42,K,r,12); tube((sx*1.99,2.6,.42),(sx*2.0,2.6,.42),.2,.2,D,r,8)
+    tube((0,-6.4,1.7),(0,-6.9,.4),.06,.05,D,r,5); tube((-.09,-6.95,.24),(.09,-6.95,.24),.24,.24,K,r,9)
+    loft([[(-.14,-8.3,2.25),(.14,-8.3,2.25),(.14,-9.4,2.35),(-.14,-9.4,2.35)],[(-.09,-9.35,4.5),(.09,-9.35,4.5),(.09,-10.2,4.7),(-.09,-10.2,4.7)]],G,None,r,'fin')
+    for sx in (1,-1): box((1.5,.6,.07),G,r,(sx*.85,-8.4,2.75))
+    for sx in (1,-1): letters('MARINES',.62,W,r,(sx*.665,-5.05,2.14),(pi/2,0,sx*(pi/2-.13)))
+    # rotors
+    tube((0,-.25,3.95),(0,-.25,4.62),.12,.09,K,r,6); m=empty('rotor',r,(0,-.25,4.62)); ico(.24,K,m,sub=1,scale=(1,1,.6))
+    for i in range(4):
+        a=pi*i/2; c,s=math.cos(a),math.sin(a); d=V((c,s,0)); n_=V((-s,c,0))*.21; obj('blade',[d*.2+n_*.3,d*.2-n_*.3,d*4.5-n_+V((0,0,.16)),d*4.5+n_+V((0,0,.18)),d*8.5-n_+V((0,0,.50)),d*8.5+n_+V((0,0,.52))],[(0,1,2,3),(3,2,4,5)],K,None,m)
+    ANIM.append((m,lambda t:setattr(m,'rotation_euler',(0,0,spin(t))))); q=empty('tailrotor',r,(-.22,-9.85,4.5))
+    for i in range(4): a=pi*i/2; box((.03,.18,1.35),K,q,(0,-math.sin(a)*.7,math.cos(a)*.7),(a,0,0))
+    ANIM.append((q,lambda t:setattr(q,'rotation_euler',(spin(t)*2.3,0,0)))); return r
+def m16(parent=None,loc=(0,0,0),dirv=(0,1,0),up='Z'):
+    """rifle, origin at the grip, muzzle along dirv. 1 m long: butt at -.33, muzzle at +.66"""
+    e=empty('m16',parent,loc); K,K2=mat('#26282a'),mat('#33363a'); e.rotation_mode='QUATERNION'; e.rotation_quaternion=V(dirv).to_track_quat('Y',up)
+    box((.035,.24,.075),K2,e,(0,.06,.045)); box((.035,.26,.10),K,e,(0,-.20,.03),taper=.9); box((.045,.27,.055),K,e,(0,.32,.05)); tube((0,.44,.05),(0,.66,.05),.011,.011,K2,e,5); box((.014,.03,.07),K2,e,(0,.47,.085)); box((.018,.17,.02),K2,e,(0,.05,.125)); box((.016,.02,.05),K2,e,(0,-.02,.10)); box((.016,.02,.05),K2,e,(0,.12,.10)); box((.022,.06,.13),K2,e,(0,.09,-.05),(.15,0,0)); box((.026,.04,.10),K,e,(0,-.02,-.03),(-.35,0,0)); return e
+def bush_hat(hd,z=.06,k=.94,col='#59643e',brim=.235):
+    """soft field hat with a floppy brim"""
+    r=lambda zz,w,d,n=11,wv=0:[(x*k,y*k,z+zz*k+wv*math.sin(3*i)) for i,(x,y,_) in enumerate(ring_z(0,w,d,n))]; c=mat(col); loft([r(-.035,brim,brim*1.06,11,.010),r(-.018,brim,brim*1.06,11,.010),r(.012,.158,.178)],c,None,hd); loft([r(.0,.158,.178),r(.10,.150,.168),r(.125,.10,.115)],c,None,hd); loft([r(.012,.163,.183),r(.038,.161,.181)],mat('#454d30'),None,hd)
+FIELD=('#66714a','#5d6843')
+def marine(skin,hair='#3b2a1c',hat='#59643e',pack=True,rifle=True,bandage=(),shirt=FIELD[0],pants=FIELD[1],parent=None,loc=(0,0,0),rot=0,h=1.78):
+    """1967 field Marine: plain green utilities, webbing, soft hat. bandage: any of head armL armR legL legR. J['gun'] is the rifle if carried"""
+    J=fig(shirt,pants,skin,hair,None,None,parent,loc,rot,h); b=J['body']; Wb,Bg=mat('#434a2f'),mat('#efe7d6')
+    if hat: bush_hat(J['head'],col=hat)
+    for sx in (1,-1): box((.045,.025,.46),Wb,b,(sx*.10,.142,.25),(.05,0,0)); box((.10,.06,.13),Wb,b,(sx*.12,.15,.02))
+    box((.40,.30,.05),Wb,b,(0,0,.0))
+    if pack: box((.34,.18,.42),mat('#505a38'),b,(0,-.22,.27)); tube((-.18,-.23,.50),(.18,-.23,.50),.07,.07,mat('#5a6240'),b,6)
+    else: tube((-.17,-.15,.0),(-.17,-.15,-.17),.055,.05,mat('#505a38'),b,6)
+    J['tie']={}
+    for w in bandage:
+        if w=='head': loft([[(x,y-.015,z) for x,y,z in ring_z(zz,.150,.163,9)] for zz in (.035,.095)],Bg,None,J['head'])
+        elif w.startswith('arm'): J['tie'][w]=tube((0,0,-.10),(0,0,-.21),.077,.074,Bg,J[w],7)
+        else: J['tie'][w]=tube((0,0,-.16),(0,0,-.30),.108,.100,Bg,J[w],7)
+    if rifle: port(J)
+    return J
+def port(J,loc=(.13,.25,.13),d=(-.72,.42,-.38)):
+    """rifle held across the body, both hands on it"""
+    g=J['gun']=m16(J['body'],loc,d); q=V(d).normalized(); reach(J,'R',V(loc)+V((.02,-.02,-.04)),(.5,-.6,-.7)); reach(J,'L',V(loc)+q*.30+V((0,-.02,.01)),(-.6,-.3,-.8)); return g
+def still(J,*names):
+    for n in names or ('head','armL','armR','foreL','foreR','legL','legR','shinL','shinR','root'): ANIM.append((J[n],lambda t:None))
+def march(J,path,rate=1.05,ph=0,stride=.42,limp=0,bob=.02,head=None):
+    """walk along path(t)->(x,y,z,yaw). limp 0..1 stiffens the right leg and drops the body on it"""
+    def fn(t):
+        a=2*pi*rate*t+ph; s,c=math.sin(a),math.cos(a); x,y,z,yaw=path(t); k=1-.55*limp
+        pose(J,legL=stride*s*k,legR=-stride*s*(1-.75*limp),shinL=-.10-.75*max(0,c)*k,shinR=-.10-.75*max(0,-c)*(1-.9*limp),body=(-.07-.16*limp,.10*limp*max(0,s),.05*s))
+        J['root'].location=(x,y,z-bob*abs(s)-.035*limp*max(0,s)); J['root'].rotation_euler=(0,0,yaw)
+        if head: J['head'].rotation_euler=head(t)
+    ANIM.append((J['body'],fn)); still(J,'legL','legR','shinL','shinR','root','head')
+def kneel(J,z=0,lean=-.18): pose(J,legL=1.45,shinL=-1.45,legR=-.05,shinR=-1.50,body=lean); J['root'].location.z=z-.42
+def seat(J,z=0,lean=0,knees=1.35): pose(J,legL=knees,shinL=-1.35,legR=knees,shinR=-1.35,body=lean); J['root'].location.z=z+.40-.93*J['root'].scale[0]
+def dog(parent=None,loc=(0,0,0),rot=0,coat='#a9794a',dark='#33281f'):
+    """shepherd-type working dog, nose +Y, .62 m at the shoulder. Returns dict root head tail legs (empties)"""
+    r=empty('dog',parent,loc,(0,0,rot)); C,K=mat(coat),mat(dark); J=dict(root=r)
+    def s(y,w,z0,z1): return [(-w,y,(z0+z1)/2),(-w*.7,y,z1),(w*.7,y,z1),(w,y,(z0+z1)/2),(w*.6,y,z0),(-w*.6,y,z0)]
+    loft([s(.36,.09,.38,.60),s(.26,.125,.29,.66),s(.0,.125,.31,.64),s(-.26,.12,.38,.62),s(-.38,.08,.42,.59)],[C,K],lambda p:1 if p.normal.z>.45 else 0,r,'dog')
+    loft([s(-.04,.115,.44,.665),s(.10,.136,.30,.675),s(.17,.136,.285,.68)],mat('#4a5236'),None,r)   # harness
+    h=J['head']=empty('dhead',r,(0,.33,.55)); tube((0,-.12,-.08),(0,.06,.13),.115,.085,C,h,8); loft([[(x,.02+y,z+.17) for x,y,z in q] for q in ([(-.065,0,.01),(-.05,0,.10),(.05,0,.10),(.065,0,.01),(.04,0,-.04),(-.04,0,-.04)],[(-.075,.10,.01),(-.05,.10,.095),(.05,.10,.095),(.075,.10,.01),(.045,.10,-.045),(-.045,.10,-.045)],[(-.04,.16,.0),(-.03,.16,.045),(.03,.16,.045),(.04,.16,.0),(.03,.16,-.045),(-.03,.16,-.045)],[(-.026,.29,.0),(-.02,.29,.025),(.02,.29,.025),(.026,.29,.0),(.018,.29,-.03),(-.018,.29,-.03)])],[C,K],lambda p:1 if p.center.y>.20 else 0,h)
+    ico(.02,mat('#15110f'),h,(0,.315,.18),1)
+    for sx in (1,-1):
+        obj('ear',[(sx*.018,.03,.255),(sx*.072,.03,.24),(sx*.045,.0,.24),(sx*.060,.035,.335)],[(0,1,3),(1,2,3),(2,0,3)],K,None,h); box((.012,.016,.014),mat('#120d0a'),h,(sx*.05,.145,.215))
+        for y,n in ((.26,'F'),(-.30,'B')):
+            l=J[n+('R' if sx>0 else 'L')]=empty('leg',r,(sx*.07,y,.42)); 
+            if n=='F': tube((0,0,.06),(0,0,-.20),.066,.042,C,l,5); tube((0,0,-.20),(0,.0,-.39),.040,.034,C,l,5)
+            else: tube((0,0,.08),(0,.05,-.16),.092,.046,C,l,5); tube((0,.05,-.16),(0,-.05,-.28),.044,.034,C,l,5); tube((0,-.05,-.28),(0,-.02,-.39),.034,.033,C,l,5)
+            box((.055,.09,.035),C,l,(0,.02,-.40))
+    t=J['tail']=empty('tail',r,(0,-.37,.54)); tube((0,0,0),(0,-.17,-.16),.04,.05,K,t,5); tube((0,-.17,-.16),(0,-.30,-.18),.05,.012,K,t,5); return J
+def moh_navy(par):
+    """Medal of Honor as the Navy and Marine Corps wear it: star, one point down, hung from an anchor on a pale blue neck ribbon"""
+    G,G2,G3,B,W,K=mat('#d9a441'),mat('#f3cd72'),mat('#b27f2e'),mat('#7fb4dc'),mat('#f6f4ec'),mat('#8a5f24')
+    def st(R,q,y): return [((R if i%2==0 else R*q)*math.sin(pi*i/5+pi),y,(R if i%2==0 else R*q)*math.cos(pi*i/5+pi)) for i in range(10)]
+    loft([st(1,.52,.06),st(1,.52,-.04),st(.90,.50,-.09)],[G,G2],lambda p:1 if p.normal.y<-.3 else 0,par)
+    for i in range(5):
+        a=2*pi*i/5+pi
+        for d in (-.10,0,.10): ico(.075 if d else .09,G2,par,(math.sin(a+d)*1.02,-.01,math.cos(a+d)*1.02),1,scale=(1,.6,1))
+        for k in range(3): ico(.055,G3,par,(math.sin(a)*(.52+.12*k),-.10,math.cos(a)*(.52+.12*k)),1,scale=(1,.5,1))
+    n=20; loft([[(R*math.sin(2*pi*i/n),y,R*math.cos(2*pi*i/n)) for i in range(n)] for R,y in ((.47,-.06),(.47,-.13),(.42,-.145))],G,None,par); loft([[(R*math.sin(2*pi*i/n),y,R*math.cos(2*pi*i/n)) for i in range(n)] for R,y in ((.37,-.14),(.36,-.16))],G3,None,par)
+    for i in range(34): a=2*pi*i/34; ico(.017,G2,par,(.42*math.sin(a),-.15,.42*math.cos(a)),1)
+    # two standing figures, kept as plain relief
+    for pts in ([(-.03,-.26),(-.18,-.26),(-.15,-.04),(-.20,.06),(-.13,.13),(-.14,.21),(-.09,.27),(-.03,.22),(-.05,.13),(.02,.08),(-.02,-.02)],[(.08,-.26),(.22,-.24),(.17,-.10),(.21,.0),(.13,.07),(.05,.02),(.07,-.10)]): loft([[(x,-.155,z) for x,z in pts],[(x*.96,-.19,z*.96) for x,z in pts]],G2,None,par)
+    ico(.09,G2,par,(-.235,-.17,.03),1,scale=(.7,.4,1.2))
+    # anchor above
+    A=empty('anchor',par,(0,0,1.14)); tube((0,0,-.30),(0,0,.34),.055,.045,G,A,6); tube((-.26,0,.20),(.26,0,.20),.035,.035,G,A,5)
+    P=[V((.42*math.sin(a),0,-.02-.34*math.cos(a))) for a in [-1.35+2.7*i/8 for i in range(9)]]
+    for a,b in zip(P,P[1:]): tube(a,b,.05,.05,G,A,5)
+    for sx in (1,-1): obj('fluke',[(sx*.30,-.04,.0),(sx*.52,-.04,-.02),(sx*.44,-.04,.17),(sx*.42,.04,.02)],[(0,1,2),(0,1,3),(1,2,3),(2,0,3)],G2,None,A)
+    for i in range(12): a,b=2*pi*i/12,2*pi*(i+1)/12; tube((.10*math.cos(a),0,.43+.10*math.sin(a)),(.10*math.cos(b),0,.43+.10*math.sin(b)),.025,.025,G2,A,4)
+    # ribbon with the pad of thirteen stars
+    p=[(.23,-.30),(.42,0),(.23,.30),(-.23,.30),(-.42,0),(-.23,-.30)]; loft([[(x*1.2,y,1.96+z*1.05) for x,z in p] for y in (.05,-.09)],B,None,par)
+    S=[(0,0)]+[(.13*math.cos(pi*i/3),.13*math.sin(pi*i/3)) for i in range(6)]+[(.26*math.cos(pi*i/3+pi/6),.23*math.sin(pi*i/3+pi/6)) for i in range(6)]
+    for x,z in S: q=[((.045 if i%2==0 else .018)*math.sin(pi*i/5)+x*1.15,-.10,(.045 if i%2==0 else .018)*math.cos(pi*i/5)+1.96+z*1.05) for i in range(10)]; obj('star',[(x*1.15,-.105,1.96+z*1.05)]+q,[(0,i+1,(i+1)%10+1) for i in range(10)],W,None,par)
+    for sx in (1,-1): loft([[(sx*.12,.02,2.18),(sx*.50,.02,2.00),(sx*.50,-.05,2.00),(sx*.12,-.05,2.18)],[(sx*1.15,.15,3.9),(sx*1.62,.15,3.72),(sx*1.62,.08,3.72),(sx*1.15,.08,3.9)],[(sx*1.7,.5,6.0),(sx*2.2,.5,6.0),(sx*2.2,.43,6.0),(sx*1.7,.43,6.0)]],B,None,par)
+def lean():
+    """same picture, cheaper shaders: rebuilds every plain material as one emission that works out sun, shadow, sky light and fog itself. Call after the scene is built (story.py: LEAN=True)"""
+    for (col,emit,alpha,fog),m in MATS.items():
+        if alpha<1 or LOOK.get('rim'): continue
+        n=m.node_tree.nodes; l=m.node_tree.links; n.clear(); c=hexc(col); f=LOOK.get('fogd') if fog else 0; F=hexc(LOOK['fog'])
+        out=n.new('ShaderNodeOutputMaterial'); e=n.new('ShaderNodeEmission')
+        def vm(op,*a):
+            q=n.new('ShaderNodeVectorMath'); q.operation=op
+            for i,x in enumerate(a):
+                if isinstance(x,(tuple,list)): q.inputs[i].default_value=x
+                else: l.new(x,q.inputs[i])
+            return q.outputs[0]
+        def ma(op,*a):
+            q=n.new('ShaderNodeMath'); q.operation=op
+            for i,x in enumerate(a):
+                if isinstance(x,(int,float)): q.inputs[i].default_value=x
+                else: l.new(x,q.inputs[i])
+            return q.outputs[0]
+        if f: cam=n.new('ShaderNodeCameraData'); k=ma('EXPONENT',ma('MULTIPLY',cam.outputs['View Distance'],-1/(f*(3 if emit else 1))))
+        if emit:
+            if f: l.new(vm('MULTIPLY_ADD',k,tuple(a*emit-b for a,b in zip(c,F)),F),e.inputs[0])
+            else: e.inputs[0].default_value=(*c,1); e.inputs[1].default_value=emit
+            l.new(e.outputs[0],out.inputs[0])
+        else:
+            up,dn=[tuple(a*b for a,b in zip(hexc(LOOK[q]),c)) for q in ('amb_up','amb_dn')]; g=n.new('ShaderNodeNewGeometry'); s=n.new('ShaderNodeSeparateXYZ'); l.new(g.outputs['Normal'],s.inputs[0])
+            a_=vm('MULTIPLY_ADD',s.outputs[2],tuple((u-d)/2 for u,d in zip(up,dn)),tuple((u+d)/2 for u,d in zip(up,dn))); w=None
+            if LOOK.get('ao'):
+                ao=n.new('ShaderNodeAmbientOcclusion'); ao.samples=1; ao.inputs['Distance'].default_value=LOOK['ao']; q=LOOK.get('ao_dark',.35); w=ma('MULTIPLY_ADD',ao.outputs['AO'],1-q,q)
+            sd=V(LOOK['sun']).normalized(); E_=LOOK.get('sunp',3.2)/pi; sc=tuple(a*b*E_ for a,b in zip(hexc(LOOK['sunc']),c))   # the sun by hand: one shadow ray, no light sampling, no bounce
+            dt=n.new('ShaderNodeVectorMath'); dt.operation='DOT_PRODUCT'; l.new(g.outputs['Normal'],dt.inputs[0]); dt.inputs[1].default_value=sd; rc=n.new('ShaderNodeRaycast'); xy=n.new('ShaderNodeCombineXYZ'); [setattr(xy.inputs[i],'default_value',sd[i]) for i in range(3)]; l.new(xy.outputs[0],rc.inputs['Direction']); rc.inputs['Length'].default_value=20000
+            lit=ma('MULTIPLY',ma('MAXIMUM',dt.outputs['Value'],0),ma('SUBTRACT',1,rc.outputs['Is Hit'])); 
+            if w: a_=vm('MULTIPLY',w,a_)
+            a_=vm('MULTIPLY_ADD',lit,sc,a_)
+            if f: fo=n.new('ShaderNodeVectorMath'); fo.operation='SCALE'; fo.inputs[0].default_value=F; l.new(ma('SUBTRACT',1,k),fo.inputs['Scale']); a_=vm('MULTIPLY_ADD',k,a_,fo.outputs[0])
+            l.new(a_,e.inputs[0]); l.new(e.outputs[0],out.inputs[0])
+        m.cycles.emission_sampling='NONE'
+    for o in bpy.data.objects:
+        if o.type=='MESH': o.visible_raycast=o.visible_shadow
+    bpy.data.objects['sun'].hide_render=True
