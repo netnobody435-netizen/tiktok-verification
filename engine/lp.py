@@ -526,7 +526,7 @@ def h34(parent=None,spin=lambda t:11*t,col='#55623c',dark='#465233'):
     loft([sec(-2.3,.93,.74,2.95,.16),sec(-4.3,.74,1.0,2.92),sec(-6.6,.44,1.55,2.85),sec(-9.0,.24,2.2,2.86)],G,None,r,'boom')
     # cabin: floor, roof, left wall, right wall with the door hole
     box((1.86,3.4,.16),G,r,(0,-.65,.84)); box((1.7,3.4,.02),I,r,(0,-.65,.93)); box((1.86,3.4,.16),G,r,(0,-.65,2.88)); box((.06,3.4,2.0),G,r,(-.90,-.65,1.88)); box((.02,3.36,1.9),I,r,(-.86,-.65,1.88))
-    box((.06,.86,2.0),G,r,(.90,.60,1.88)); box((.06,.58,2.0),G,r,(.90,-2.04,1.88)); box((.06,1.9,.24),G,r,(.90,-.80,2.72)); box((.05,1.75,1.65),D,r,(.965,-2.75,1.80)); box((.05,3.9,.05),K,r,(.95,-1.75,2.64)); box((.08,1.9,.05),K,r,(.93,-.80,.94))
+    box((.06,.86,2.0),G,r,(.90,.60,1.88)); box((.06,.58,2.0),G,r,(.90,-2.04,1.88)); box((.06,1.9,.24),G,r,(.90,-.80,2.72)); box((.05,1.75,1.65),D,r,(.965,-2.75,1.80)); box((.05,3.9,.05),K,r,(.985,-1.75,2.665)); box((.08,1.9,.05),K,r,(.93,-.80,.94))
     box((.02,.45,.45),GL,r,(.995,-2.75,2.15))
     for y in (.65,-.6,-1.8): box((.02,.42,.42),GL,r,(-.935,y,2.15))
     # cockpit, high behind the engine
@@ -588,14 +588,14 @@ def march(J,path,rate=1.05,ph=0,stride=.42,limp=0,bob=.02,head=None):
         if head: J['head'].rotation_euler=head(t)
     ANIM.append((J['body'],fn)); still(J,'legL','legR','shinL','shinR','root','head')
 def kneel(J,z=0,lean=-.18): pose(J,legL=1.45,shinL=-1.45,legR=-.05,shinR=-1.50,body=lean); J['root'].location.z=z-.42
-def seat(J,z=0,lean=0,knees=1.35): pose(J,legL=knees,shinL=-1.35,legR=knees,shinR=-1.35,body=lean); J['root'].location.z=z-.80+.12
+def seat(J,z=0,lean=0,knees=1.35): pose(J,legL=knees,shinL=-1.35,legR=knees,shinR=-1.35,body=lean); J['root'].location.z=z+.40-.93*J['root'].scale[0]
 def dog(parent=None,loc=(0,0,0),rot=0,coat='#a9794a',dark='#33281f'):
     """shepherd-type working dog, nose +Y, .62 m at the shoulder. Returns dict root head tail legs (empties)"""
     r=empty('dog',parent,loc,(0,0,rot)); C,K=mat(coat),mat(dark); J=dict(root=r)
     def s(y,w,z0,z1): return [(-w,y,(z0+z1)/2),(-w*.7,y,z1),(w*.7,y,z1),(w,y,(z0+z1)/2),(w*.6,y,z0),(-w*.6,y,z0)]
-    loft([s(.36,.09,.38,.60),s(.26,.15,.29,.66),s(.0,.145,.30,.64),s(-.26,.12,.38,.62),s(-.38,.08,.42,.59)],[C,K],lambda p:1 if p.normal.z>.45 else 0,r,'dog')
-    loft([s(-.04,.13,.44,.665),s(.10,.158,.29,.675),s(.17,.158,.285,.68)],mat('#4a5236'),None,r)   # harness
-    h=J['head']=empty('dhead',r,(0,.33,.55)); tube((0,-.12,-.08),(0,.06,.13),.135,.095,C,h,8); loft([[(x,.02+y,z+.17) for x,y,z in q] for q in ([(-.065,0,.01),(-.05,0,.10),(.05,0,.10),(.065,0,.01),(.04,0,-.04),(-.04,0,-.04)],[(-.075,.10,.01),(-.05,.10,.095),(.05,.10,.095),(.075,.10,.01),(.045,.10,-.045),(-.045,.10,-.045)],[(-.04,.16,.0),(-.03,.16,.045),(.03,.16,.045),(.04,.16,.0),(.03,.16,-.045),(-.03,.16,-.045)],[(-.026,.29,.0),(-.02,.29,.025),(.02,.29,.025),(.026,.29,.0),(.018,.29,-.03),(-.018,.29,-.03)])],[C,K],lambda p:1 if p.center.y>.20 else 0,h)
+    loft([s(.36,.09,.38,.60),s(.26,.125,.29,.66),s(.0,.125,.31,.64),s(-.26,.12,.38,.62),s(-.38,.08,.42,.59)],[C,K],lambda p:1 if p.normal.z>.45 else 0,r,'dog')
+    loft([s(-.04,.115,.44,.665),s(.10,.136,.30,.675),s(.17,.136,.285,.68)],mat('#4a5236'),None,r)   # harness
+    h=J['head']=empty('dhead',r,(0,.33,.55)); tube((0,-.12,-.08),(0,.06,.13),.115,.085,C,h,8); loft([[(x,.02+y,z+.17) for x,y,z in q] for q in ([(-.065,0,.01),(-.05,0,.10),(.05,0,.10),(.065,0,.01),(.04,0,-.04),(-.04,0,-.04)],[(-.075,.10,.01),(-.05,.10,.095),(.05,.10,.095),(.075,.10,.01),(.045,.10,-.045),(-.045,.10,-.045)],[(-.04,.16,.0),(-.03,.16,.045),(.03,.16,.045),(.04,.16,.0),(.03,.16,-.045),(-.03,.16,-.045)],[(-.026,.29,.0),(-.02,.29,.025),(.02,.29,.025),(.026,.29,.0),(.018,.29,-.03),(-.018,.29,-.03)])],[C,K],lambda p:1 if p.center.y>.20 else 0,h)
     ico(.02,mat('#15110f'),h,(0,.315,.18),1)
     for sx in (1,-1):
         obj('ear',[(sx*.018,.03,.255),(sx*.072,.03,.24),(sx*.045,.0,.24),(sx*.060,.035,.335)],[(0,1,3),(1,2,3),(2,0,3)],K,None,h); box((.012,.016,.014),mat('#120d0a'),h,(sx*.05,.145,.215))
@@ -630,3 +630,42 @@ def moh_navy(par):
     S=[(0,0)]+[(.13*math.cos(pi*i/3),.13*math.sin(pi*i/3)) for i in range(6)]+[(.26*math.cos(pi*i/3+pi/6),.23*math.sin(pi*i/3+pi/6)) for i in range(6)]
     for x,z in S: q=[((.045 if i%2==0 else .018)*math.sin(pi*i/5)+x*1.15,-.10,(.045 if i%2==0 else .018)*math.cos(pi*i/5)+1.96+z*1.05) for i in range(10)]; obj('star',[(x*1.15,-.105,1.96+z*1.05)]+q,[(0,i+1,(i+1)%10+1) for i in range(10)],W,None,par)
     for sx in (1,-1): loft([[(sx*.12,.02,2.18),(sx*.50,.02,2.00),(sx*.50,-.05,2.00),(sx*.12,-.05,2.18)],[(sx*1.15,.15,3.9),(sx*1.62,.15,3.72),(sx*1.62,.08,3.72),(sx*1.15,.08,3.9)],[(sx*1.7,.5,6.0),(sx*2.2,.5,6.0),(sx*2.2,.43,6.0),(sx*1.7,.43,6.0)]],B,None,par)
+def lean():
+    """same picture, cheaper shaders: rebuilds every plain material as one emission that works out sun, shadow, sky light and fog itself. Call after the scene is built (story.py: LEAN=True)"""
+    for (col,emit,alpha,fog),m in MATS.items():
+        if alpha<1 or LOOK.get('rim'): continue
+        n=m.node_tree.nodes; l=m.node_tree.links; n.clear(); c=hexc(col); f=LOOK.get('fogd') if fog else 0; F=hexc(LOOK['fog'])
+        out=n.new('ShaderNodeOutputMaterial'); e=n.new('ShaderNodeEmission')
+        def vm(op,*a):
+            q=n.new('ShaderNodeVectorMath'); q.operation=op
+            for i,x in enumerate(a):
+                if isinstance(x,(tuple,list)): q.inputs[i].default_value=x
+                else: l.new(x,q.inputs[i])
+            return q.outputs[0]
+        def ma(op,*a):
+            q=n.new('ShaderNodeMath'); q.operation=op
+            for i,x in enumerate(a):
+                if isinstance(x,(int,float)): q.inputs[i].default_value=x
+                else: l.new(x,q.inputs[i])
+            return q.outputs[0]
+        if f: cam=n.new('ShaderNodeCameraData'); k=ma('EXPONENT',ma('MULTIPLY',cam.outputs['View Distance'],-1/(f*(3 if emit else 1))))
+        if emit:
+            if f: l.new(vm('MULTIPLY_ADD',k,tuple(a*emit-b for a,b in zip(c,F)),F),e.inputs[0])
+            else: e.inputs[0].default_value=(*c,1); e.inputs[1].default_value=emit
+            l.new(e.outputs[0],out.inputs[0])
+        else:
+            up,dn=[tuple(a*b for a,b in zip(hexc(LOOK[q]),c)) for q in ('amb_up','amb_dn')]; g=n.new('ShaderNodeNewGeometry'); s=n.new('ShaderNodeSeparateXYZ'); l.new(g.outputs['Normal'],s.inputs[0])
+            a_=vm('MULTIPLY_ADD',s.outputs[2],tuple((u-d)/2 for u,d in zip(up,dn)),tuple((u+d)/2 for u,d in zip(up,dn))); w=None
+            if LOOK.get('ao'):
+                ao=n.new('ShaderNodeAmbientOcclusion'); ao.samples=1; ao.inputs['Distance'].default_value=LOOK['ao']; q=LOOK.get('ao_dark',.35); w=ma('MULTIPLY_ADD',ao.outputs['AO'],1-q,q)
+            sd=V(LOOK['sun']).normalized(); E_=LOOK.get('sunp',3.2)/pi; sc=tuple(a*b*E_ for a,b in zip(hexc(LOOK['sunc']),c))   # the sun by hand: one shadow ray, no light sampling, no bounce
+            dt=n.new('ShaderNodeVectorMath'); dt.operation='DOT_PRODUCT'; l.new(g.outputs['Normal'],dt.inputs[0]); dt.inputs[1].default_value=sd; rc=n.new('ShaderNodeRaycast'); xy=n.new('ShaderNodeCombineXYZ'); [setattr(xy.inputs[i],'default_value',sd[i]) for i in range(3)]; l.new(xy.outputs[0],rc.inputs['Direction']); rc.inputs['Length'].default_value=20000
+            lit=ma('MULTIPLY',ma('MAXIMUM',dt.outputs['Value'],0),ma('SUBTRACT',1,rc.outputs['Is Hit'])); 
+            if w: a_=vm('MULTIPLY',w,a_)
+            a_=vm('MULTIPLY_ADD',lit,sc,a_)
+            if f: fo=n.new('ShaderNodeVectorMath'); fo.operation='SCALE'; fo.inputs[0].default_value=F; l.new(ma('SUBTRACT',1,k),fo.inputs['Scale']); a_=vm('MULTIPLY_ADD',k,a_,fo.outputs[0])
+            l.new(a_,e.inputs[0]); l.new(e.outputs[0],out.inputs[0])
+        m.cycles.emission_sampling='NONE'
+    for o in bpy.data.objects:
+        if o.type=='MESH': o.visible_raycast=o.visible_shadow
+    bpy.data.objects['sun'].hide_render=True

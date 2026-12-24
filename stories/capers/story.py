@@ -100,7 +100,7 @@ def cabin(look,H=None,tilt=lambda t:0):
 def outside(z=lambda t:0,roll=lambda t:0):
     """what the door shows: tree line and hills that sink and tilt as the aircraft moves"""
     w=empty('world'); B=wall(0,-40,40,16,7,(8,13),rows=2,dy=6); j=jungle([(38+y,x,-1.2,h) for x,y,_,h in B],7,('#4c7350','#577f58','#406648'),under=0); j.parent=w
-    g=terrain(160,24,.5,12,('#66804e','#718b58','#5b7446'),(84,0,-1.2),3,parent=w); tallgrass(1500,3,16,-7,7,.8,5,('#6d8852','#7b9660','#93a874'),z=-1.2,wash=lambda t:(0,0,1.4),parent=w)
+    g=terrain(160,24,.4,12,('#66804e','#718b58','#5b7446'),(81,0,-1.25),3,parent=w); tallgrass(1900,1.6,15,-7,7,.8,5,('#6d8852','#7b9660','#93a874'),z=-1.2,wash=lambda t:(0,0,1.4),parent=w)
     r=ridge(0,60,'#7b93a0',5,520,60,z=-6); r.parent=w; r.rotation_euler=(0,0,-pi/2); r.location=(200,0,0)
     ANIM.append((w,lambda t:(setattr(w,'location',(0,0,-z(t))),setattr(w,'rotation_euler',(roll(t),0,0))))); return w
 IN=dict(RAIN,sun=(.80,-.32,.42),sunp=3.0,ao=.4,amb_up='#bccbe2',amb_dn='#8d9698')
@@ -129,7 +129,7 @@ def forest(o,n,x0,x1,y0,y1,r,cols,seed=4,flat=.8,lift=.4):
 def s03():
     s=reset({**MORN,'fogd':620,'fog':'#d6e4d4','sky_bot':'#d6e4d4','ao':3}); c=('#4c7a40','#58874a','#437038','#649352'); o=terrain(1100,80,75,150,c,(0,470,-62),5); forest(o,3800,-170,170,-40,430,(3.2,6.2),('#4c7a40','#5b8a4b','#3f6b38','#6b9a55','#477540'))
     ridge(1500,300,'#7fa0a8',4,3600,300,z=-40); ridge(1050,190,'#6f957f',9,3000,260,z=-40); rd=random.Random(2)
-    for i in range(5): cloud(34+5*(i%3),i,None,(-210+i*100,330+50*(i%2),6+9*(i%3)),mat('#eef2e4'),6,.16)
+    for i in range(5): cloud(34+5*(i%3),i,None,(-210+i*100,330+50*(i%2),6+9*(i%3)),mat('#dfe9da'),6,.12)
     for i in range(4): cloud(70,20+i,None,(-420+i*300,1300,330+30*(i%2)),n=5)
     H=h34(); H.scale=(1.5,)*3; ANIM.append((H,lambda t:(setattr(H,'location',(21-7.0*t,40+12*t,14+.6*t)),setattr(H,'rotation_euler',(-.08,-.06,.56)))))
     return lambda t:aim(s.camera,V((-6+3.0*t,-46+5*t,40-2.2*t)),V((2-1*t,130,2+3.0*t)),30,-.02+.008*t)
@@ -191,10 +191,10 @@ def s07():   # high in the canopy, looking down on the trail
         x=rd.choice((-1,1))*rd.uniform(1.5,3.6); leafy(B,(x+.5,rd.uniform(-4,20),0),rd.uniform(.6,1.3),rd)
     B.done(); return lambda t:aim(s.camera,V((2.4-.5*t,-9.0+1.0*t,8.6-.75*t)),V((.1,6.2+.55*t,.3)),30,-.10+.03*t)
 def s08():
-    s=reset({**MORN,'fogd':40,'ao':.3,'sun':(-.65,.35,.55)}); ground(100,('#80764e','#6b8b45','#5f7f3e')); D=dog(loc=(.08,0,0),rot=pi+.25); H_=D['head']
+    s=reset({**MORN,'fogd':40,'ao':.3,'sun':(-.65,.35,.55)}); ground(100,('#80764e','#6b8b45','#5f7f3e')); D=dog(loc=(.22,.1,0),rot=pi/2+.42); H_=D['head']
     def k(t): return ease((t-.55)/.22)
-    ANIM.append((H_,lambda t:setattr(H_,'rotation_euler',(-.12+.30*k(t),0,-.55+.95*k(t)+.02*math.sin(t*23)*k(t))))); ANIM.append((D['root'],lambda t:setattr(D['root'],'location',(.08,0,-.02*k(t))))); ANIM.append((D['tail'],lambda t:setattr(D['tail'],'rotation_euler',(-.55*k(t),0,.3*math.sin(t*9)*(1-k(t)))))); D['FL'].rotation_euler=(.12,0,0)
-    J=marine(SK[2],HR[1],loc=(-.55,1.15,0),rot=pi+.1); kneel(J); still(J,'head'); L=mat('#5b4a33'); tube((-.50,.80,.95),(.02,.10,.64),.011,.011,L,None,4)
+    ANIM.append((H_,lambda t:setattr(H_,'rotation_euler',(-.10+.26*k(t),0,-.25+.95*k(t)+.02*math.sin(t*23)*k(t))))); ANIM.append((D['root'],lambda t:setattr(D['root'],'location',(.22,.1,-.02*k(t))))); ANIM.append((D['tail'],lambda t:setattr(D['tail'],'rotation_euler',(-.55*k(t),0,.3*math.sin(t*9)*(1-k(t)))))); D['FL'].rotation_euler=(.12,0,0)
+    J=marine(SK[2],HR[1],loc=(-.55,1.15,0),rot=pi+.1); kneel(J); still(J,'head'); L=mat('#5b4a33'); tube((-.50,.80,.95),(.18,.10,.66),.011,.011,L,None,4)
     C=capers('#59643e',loc=(.95,2.9,0),rot=pi-.12); ANIM.append((C['foreL'],lambda t:reach(C,'L',V((-.17,.36,.05)).lerp(V((-.42,.14,.86)),ease((t-1.35)/.35)),(-1,.1,-.3)))); still(C,'armL'); C['gun'].location=(.16,.24,.10); C['gun'].rotation_quaternion=V((-.25,.6,-.75)).to_track_quat('Y','Z')
     M=marine(SK[1],HR[2],loc=(-1.25,4.2,0),rot=pi+.1); jungle(wall(8,-9,9,8,6,(6,9),rows=2,dy=3),6); B=Batch(); rd=random.Random(6)
     for x,y in ((-2.3,.8),(2.3,1.2),(-2.7,3),(2.7,3.4),(-2,5.4),(1.9,5.8),(-3.5,-.3),(3.4,0)): leafy(B,(x,y,0),rd.uniform(.9,1.6),rd)
@@ -210,7 +210,7 @@ def s09():   # the mines, seen from inside the grass
         def dn(t,J=J,i=i,x=x):   # they drop to the ground as the ground goes up
             k=ease((t-h-.04)/.28); kneel(J,0,-.15-1.0*k); q=.35*(1-k); pose(J,legL=.25+1.2*k,shinL=-.3-1.2*k,legR=-.25+.2*k,shinR=-.2-1.3*k); J['root'].location=(x-.25*k,.8,-.52*k)
         ANIM.append((J['body'],dn)); still(J,'legL','legR','shinL','shinR','root')
-    pixel_fx('explosions/big-explosion',(-3.6,3.2,.3),.40,t0=h,face=(0,-1),speed=1.5,cell=12,heat=170); mine((.3,3.8,.2),h+.10,.40); mine((3.9,3.3,.2),h+.20,.36); puffs((0,4.6,.2),h+.12,60,4.6,2.6,('#c9b78f','#b5a27c','#a08e6c'),4,(1.6,3.0),(.35,.95))
+    pixel_fx('explosions/big-explosion',(-3.6,3.2,.3),.40,t0=h,face=(0,-1),speed=1.5,cell=12,heat=170); mine((.3,3.8,.2),h+.10,.40); mine((3.9,3.3,.2),h+.20,.36); puffs((0,4.8,.2),h+.10,100,5.2,3.2,('#c9b78f','#b5a27c','#a08e6c'),4,(1.6,3.0),(.22,.58))
     tallgrass(1900,-6,6,-4.4,0,.7,6,skip=lambda x,y:abs(x)<1.6 and y<-2.5)
     return lambda t:aim(s.camera,V((.2,-6.2,.95))+shake(t,(.75*math.exp(-(t-h)*3)) if t>h else .02,14),V((0,3,1.75)),27,.02+(.05*math.exp(-(t-h)*3) if t>h else 0))
 def smoky(seed=8,n=8,y=8):
@@ -251,7 +251,7 @@ def s13():   # the radio, and his own shells close by
     r=empty('radio',o['body'],(0,-.24,.28)); box((.36,.16,.44),mat('#4f5836'),r); box((.34,.10,.08),mat('#3b422a'),r,(0,0,.26)); tube((.12,0,.28),(.20,-.05,1.35),.012,.006,mat('#24261f'),r,4)
     hs=empty('hs',J['head'],(.155,.05,-.03)); box((.035,.06,.20),mat('#24261f'),hs,(0,0,0),(.35,0,0)); box((.04,.07,.05),mat('#24261f'),hs,(0,.03,.10)); box((.04,.07,.05),mat('#24261f'),hs,(0,-.03,-.10)); reach(J,'R',(.185,.10,.64),(1,-.1,-.5)); reach(J,'L',(-.24,.34,.10)); reach(o,'L',(-.2,.3,.1)); reach(o,'R',(.2,.32,.1)); C_=mat('#24261f'); tube((-.02,.12,1.02),(.28,-.10,.80),.010,.010,C_,None,4); tube((.28,-.10,.80),(.55,-.45,.95),.010,.010,C_,None,4)
     for x,y,t0,z_ in ((-4.2,14,.35,.62),(4.4,16,1.05,.62),(.4,13,1.85,.70),(-2.6,17,2.5,.6)): pixel_fx('explosions/dirt-explosion',(x,y,.1),z_,t0=t0,face=(0,-1),speed=1.1,cell=11); 
-    puffs((0,14,.2),.45,70,8,3.0,('#c9b78f','#b5a27c','#a08e6c'),4,(2,3.6),(.4,1.05)); ANIM.append((J['head'],lambda t:setattr(J['head'],'rotation_euler',(.05,0,.30*math.sin(t*1.2)))))
+    puffs((0,14,.2),.45,100,8,3.4,('#c9b78f','#b5a27c','#a08e6c'),4,(2,3.6),(.3,.72)); ANIM.append((J['head'],lambda t:setattr(J['head'],'rotation_euler',(.05,0,.30*math.sin(t*1.2)))))
     def duck(t): d=sum(math.exp(-(t-a)*5)*(t>a) for a in (.38,1.08,1.88,2.53)); J['body'].rotation_euler=(-.12-.16*d,0,0); o['body'].rotation_euler=(-.30-.16*d,0,0)
     ANIM.append((J['body'],duck)); ANIM.append((o['body'],lambda t:None)); tallgrass(1400,-6,6,3,9,.7,4,('#8d9a5c','#9aa668','#7d8a50'))
     return lambda t:aim(s.camera,V((-.75+.12*t,-4.3+.35*t,1.55))+shake(t,.05+.35*sum(math.exp(-(t-a)*4)*(t>a) for a in (.38,1.08,1.88,2.53)),12),V((.12,2.5,1.42)),30,.015)
@@ -321,13 +321,13 @@ def doorway(t0,hands=1,z=lambda t:0,men=3,seed=4,again=False):
     else: crew(H,2,2,-.45)
     return s,H,J
 def s18b():
-    s,H,J=doorway(.55); rain((2.3,-1,2.4),(1.8,6,6),240,w=.004).rotation_euler=(0,0,pi/2); return lambda t:aim(s.camera,V((5.0-.35*t,-1.95+.2*t,1.75))+shake(t,.05,8),V((.75,-.68,1.80)),41,-.02)
+    s,H,J=doorway(.55); rain((1.75,-1,2.4),(.9,6,6),190,w=.004).rotation_euler=(0,0,pi/2); return lambda t:aim(s.camera,V((5.0-.35*t,-1.95+.2*t,1.75))+shake(t,.05,8),V((.75,-.68,1.80)),41,-.02)
 def s19():   # second try, wide and low
     h=HIT3-T['s19'][0]; s=lz(seed=9); H=h34(); z=lambda t:heave(t,h,.95,1.9,.12,.30); crew(H,4); ANIM.append((H,lambda t:(setattr(H,'location',(0,0,z(t))),setattr(H,'rotation_euler',(-.05*min(1,max(0,z(t))),.07*math.sin(t*4.4)*min(1,max(0,z(t))),2.35+.03*math.sin(t*2)))))) 
     tallgrass(4200,-12,12,-14,10,.8,2,('#6d8852','#7b9660','#5d7848','#93a874'),skip=lambda x,y:(x+1)**2+(y+15)**2<10,wash=lambda t:(0,0,1.6)); [splash((x,y,.1),h,26,i,3.6) for i,(x,y) in enumerate(((-3.1,-.6),(-.4,-3.0)))]; rain((0,-9,3.5),(12,6,9),420)
     return lambda t:aim(s.camera,V((-1.2+.5*t,-14.6,1.0))+shake(t,(.60*math.exp(-(t-h)*3.6)) if t>h else .06,12),V((0,0,2.75+.25*max(0,z(t)))),28,.03)
 def s20():
-    s,H,J=doorway(1.25,2,seed=6); rain((2.3,-1,2.4),(1.8,6,6),240,w=.004,seed=5).rotation_euler=(0,0,pi/2); return lambda t:aim(s.camera,V((4.5-.42*t,-.25-.16*t,1.45+.06*t))+shake(t,.04,8),V((.72,-.68,1.86)),36,.03)
+    s,H,J=doorway(1.25,2,seed=6); rain((1.75,-1,2.4),(.9,6,6),190,w=.004,seed=5).rotation_euler=(0,0,pi/2); return lambda t:aim(s.camera,V((4.5-.42*t,-.25-.16*t,1.45+.06*t))+shake(t,.04,8),V((.72,-.68,1.86)),36,.03)
 def s21():   # the wheel again. This time it goes
     s=lz(seed=4); H=h34(); z=lambda t:.30*ease((t-.35)/.8)+1.15*max(0,t-1.0)**2.0; ANIM.append((H,lambda t:(setattr(H,'location',(0,.55*max(0,t-1.4)**2,z(t))),setattr(H,'rotation_euler',(-.05*ease((t-1.2)/1),.02*math.sin(t*3),0))))); crew(H,3)
     tallgrass(3600,-3,6,-4,8,.55,2,('#6d8852','#7b9660','#5d7848','#93a874'),skip=lambda x,y:(x-1.85)**2+(y-2.6)**2<.35 or (x>2.6 and -1.5<y<2.2),wash=lambda t:(0,0,1.25*(1-.6*ease((t-1.4)/1.4)))); disc(None,(1.85,2.6,.09),(0,0,1),.62,mat('#6f8296'),9); rain((4,1.5,2.4),(3,6,8),300,w=.005).rotation_euler=(0,0,pi/2)
@@ -336,8 +336,8 @@ def s21():   # the wheel again. This time it goes
         o=ico(.022,mat('#c3d0dc'),None,sub=1); a,ph=rd.uniform(0,6.28),rd.random()*.6; ANIM.append((o,lambda t,o=o,a=a,ph=ph:(lambda u:(setattr(o,'location',(1.85+.35*math.cos(a),2.6+.35*math.sin(a),z(t-u)+.05-4.9*u*u)),setattr(o,'scale',(1,)*3 if z(t-u)+.05-4.9*u*u>.05 and t>.5 else (.0001,)*3)))((t+ph)%.6)))
     return lambda t:aim(s.camera,V((5.7+.25*t,.10+.10*t,.62))+shake(t,.02,9),V((1.6,2.05,1.15+.90*max(0,z(t)))),30,.02)
 def away(look=None):
-    s=reset({**RAIN,'sun':(.80,.10,.34),'sunc':'#ffc68c','sunp':3.0,'fogd':520,'fog':'#e2b596','sky_top':'#4d6488','sky_hor':'#ffcf96','sky_bot':'#c9a79c','amb_up':'#b4bcdc','amb_dn':'#9a8c94','ao':1.0}); o=terrain(1100,70,55,150,('#4d6f52','#587b5a','#446349','#64866a'),(0,490,-66),5)
-    forest(o,2600,-170,170,-30,420,(3.5,6.5),('#5b7a56','#688862','#4e6c4c'),6)
+    s=reset({**RAIN,'sun':(.80,.10,.34),'sunc':'#ffc68c','sunp':3.0,'fogd':1100,'fog':'#e2b596','sky_top':'#4d6488','sky_hor':'#ffcf96','sky_bot':'#c9a79c','amb_up':'#b4bcdc','amb_dn':'#9a8c94','ao':1.0}); o=terrain(1100,70,55,150,('#4d6f52','#587b5a','#446349','#64866a'),(0,490,-66),5)
+    forest(o,2600,-170,170,-30,420,(3.5,6.5),('#4f7650','#5c855b','#426545'),6)
     ridge(1200,190,'#8a8fae',4,3200,260,z=-40); ridge(820,120,'#74869a',9,2600,220,z=-40); 
     for i in range(6): cloud(34,i,None,(-190+i*75,330+40*(i%3),44+13*(i%3)),mat('#f6cda8'),5,.25)
     return s
@@ -370,7 +370,7 @@ def s24():   # a white room, a standing crowd, and he is in it
             c=rd.choice(('#3c4a6a','#5a4a52','#6d6a5e','#7a4a48','#2f3440','#8a7a62')); p=fig(c,'#2f3038',rd.choice(SK+(CAP,)),rd.choice(HR+('#b9b2a8',)),None,c,loc=(x,2.5-r*1.1,0),rot=0,h=rd.uniform(1.62,1.82))
             def cl(t,p=p,q=rd.uniform(0,6),z_=rd.uniform(.30,.40)): w=.055+.055*math.sin(t*21+q); reach(p,'R',(w,.36,z_),(.8,-.2,-.6)); reach(p,'L',(-w,.36,z_),(-.8,-.2,-.6))
             ANIM.append((p['body'],cl)); still(p,'armL','armR','foreL','foreR')
-    return lambda t:aim(s.camera,V((-.30+.18*t,-2.7+.50*t,2.30-.02*t)),V((0,4.6,1.50)),38,0)
+    return lambda t:aim(s.camera,V((-.30+.18*t,-2.7+.50*t,2.30-.02*t)),V((0,4.6,1.55)),43,0)
 def s25():   # the same grass, the same weight, from the place he would have stood
     s=lz(); H=h34(); crew(H,4); z=lambda t:.35+.16*math.sin(t*1.9)+.10*t; ANIM.append((H,lambda t:(setattr(H,'location',(0,0,z(t))),setattr(H,'rotation_euler',(.05*math.sin(t*2.2),.02,-pi/2+.03*math.sin(t*1.7))))))
     J=capers(pack=False,rifle=False,bandage=('armL','legR'),parent=H,loc=(.52,-.55,0),rot=-pi/2,h=1.6); kneel(J,.93,-.15); reach(J,'R',(.30,.28,.15)); reach(J,'L',(-.26,.28,.10))
@@ -389,3 +389,7 @@ SOURCE=(70.6,'SOURCE: NATIONAL PURPLE HEART HONOR MISSION')
 HITS=[(HIT1,3),(HIT2,2),(HIT3,2)]
 FLASHES=[(HIT1,.12)]
 INSERTS=[(60.7,62.98,'years',dict(points=[[1967,''],[2010,''],[2026,'59 YEARS']],at=2))]
+def _lean(f):   # same picture, about 40% less render time
+    def g(): c=f(); lean(); return c
+    return g
+for _n in T: globals()[_n]=_lean(globals()[_n])
