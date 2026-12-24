@@ -42,7 +42,7 @@ HIM='#74492f'; SKB=('#6b432c','#7d5236','#5c3925','#8a5c3d'); SKW=('#dca57e','#c
 OD,OD2,VEST='#66704a','#5f6a40','#4d5538'
 GR=('#5f8b3c','#4f7a35','#739b45','#3f6a33'); PL={}
 def rs(look):
-    PL.clear(); s=reset(look); s.cycles.samples=3; s.cycles.use_light_tree=False; return s   # 3 clean samples: a fifth faster
+    PL.clear(); s=reset(look); s.cycles.samples=2; s.cycles.use_light_tree=False; return s   # 2 clean samples are enough in busy shots; FINE shots take 3
 def sun_disc(r,dist,el,az=0,col='#fff0c8',halo='#ffd39c'):
     q=V((math.sin(az)*math.cos(el),math.cos(az)*math.cos(el),math.sin(el)))*dist; n=-q; disc(None,q*1.01,n,r*1.35,mat(halo,1,1,False),32); disc(None,q,n,r,mat(col,1.05,1,False),32)
 def sky_wall(col,y): return quads([((0,y,20),(200,0,0),(0,0,80))],mat(col,1,1,False))
@@ -210,7 +210,7 @@ def s01():   # ground level: it lands between them
     for i,(x,y) in enumerate(((-3.4,8),(2.6,9.5),(5,7),(-6,11))): jtree(x,y,9,.3,i)
     for i in range(4): tracer((-1.5+i,-3,1.5),(-1.5+i*1.1,14,1.3),.1*i,.5,i,50)
     falling(14,((-3,3),(1,6),(0,4)),2)
-    return lambda t:aim(s.camera,V((.05,-.98+.10*t,.36))+shake(t,.012+.05*math.exp(-abs(t-HIT1)*9),9),V((.06,1.2,.34-.12*ease(t/1.2))),30,.03)
+    return lambda t:aim(s.camera,V((.05,-.98+.10*t,.36))+shake(t,.012+.05*math.exp(-abs(t-HIT1)*9),9),V((.06,1.2,.12-.26*ease(t/.9))),30,.03)
 def huddle(look):
     """the group on the ground, facing the guns (+Y), bunched together. He is the third"""
     s=rs(look); floor(40,40,amp=.10); H=[]
@@ -393,7 +393,7 @@ def s15():
     prone(-.62,1.55,pi-.5,HIM,3,rifle=False,look=.9); prone(.75,2.3,pi+.2,SKW[0],2,look=.9)
     for i in range(4): put('litter',i,(-.5+i*.45,.1+.35*(i%2),0),.8,i,('#8a7a45','#6f7a3c','#9c8a4e'))
     scatter(4,40,(-6,6),(3.4,10),sc=(.8,1.8)); scatter(12,8,(-1.6,1.6),(-.1,1.2),lambda x,y:abs(x)>.55,('fern',),(.25,.4))
-    return lambda t:aim(s.camera,V((.02,-.80+.07*t,.21))+shake(t,.05*math.exp(-abs(t-h)*8),9),V((.0,.6,.20)),30,.04)
+    return lambda t:aim(s.camera,V((.02,-.80+.07*t,.21))+shake(t,.05*math.exp(-abs(t-h)*8),9),V((.0,.6,.075)),30,.04)
 def hand(parent=None):
     """an open right hand and forearm along +Z, thumb toward +X; fingers curl about X. Returns (root, finger empties)"""
     e=empty('hand',parent); S,S2=mat(HIM),mat('#8d6146'); tube((0,0,-.85),(0,0,-.15),.075,.050,mat(OD),e,8); tube((0,0,-.17),(0,0,-.145),.054,.053,mat('#4f5838'),e,8); tube((0,0,-.25),(0,0,-.05),.034,.03,S,e,8); box((.088,.034,.10),S,e,(0,0,0)); F=[]
@@ -527,3 +527,8 @@ SOURCE=(71.6,'SOURCE: NATIONAL PURPLE HEART HONOR MISSION')
 HITS=[(HIT1,2),(HIT2,2),(HIT3,1)]
 FLASHES=[(48.35,.35)]   # light only, over the cut away from him
 INSERTS=[(59.85,62.25,'years',dict(points=[[1942,''],[1968,'26 YEARS LATER']],at=1))]
+FINE=('s03','s14','s20b','s22','s23','s25')
+def fine(f):
+    def g(): c=f(); bpy.context.scene.cycles.samples=3; return c
+    return g
+for _n in FINE: globals()[_n]=fine(globals()[_n])
