@@ -56,7 +56,7 @@ def main(st,SD,WD,ROOT,preview=None):
     import cards as insert_cards; CARDS=insert_cards.bake(st,WD); HITS=getattr(st,'HITS',[]); assert len(HITS)<=3,'at most 3 full-picture hits in a film'
     GL=getattr(st,'GLOW',.55)
     def glow(img):   # light spilling off fire, lamps and the sun: strong red, little blue
-        s=cv2.resize(img,(W//4,H//4),interpolation=cv2.INTER_AREA); m=((s[:,:,2]>=249)&(s[:,:,0]<176)).astype(np.uint8)
+        s=cv2.resize(img,(W//4,H//4),interpolation=cv2.INTER_AREA); m=((s[:,:,2]>=249)&(s[:,:,0]<176)&~((s[:,:,0]>=92)&(s[:,:,1]<218))).astype(np.uint8)   # second test: a sunset horizon is not a lamp
         if not GL or m.sum()<20: return img
         s=cv2.multiply(s,cv2.merge([m]*3)); b=cv2.addWeighted(cv2.GaussianBlur(s,(0,0),7),.6,cv2.GaussianBlur(s,(0,0),26),.7,0); return cv2.addWeighted(img,1,cv2.resize(b,(W,H)),GL,0)
     def held(i):     # hit-stop: the picture freezes 2 to 4 frames on contact, then catches up; sound keeps running
