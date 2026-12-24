@@ -43,7 +43,7 @@ HIT1=42.87; GUN1,GUN2=40.05,40.75
 DAWN=dict(sun=(-.62,.55,.26),sunc='#ffd2a0',sunp=2.7,amb_up='#a3a9c6',amb_dn='#7d6a72',fog='#f2cfae',fogd=130,sky_top='#7f9cc4',sky_hor='#ffdcb0',sky_bot='#f2cfae',ao=.8)
 NOON=dict(sun=(-.55,-.5,.62),sunc='#ffe8c4',sunp=2.7,amb_up='#a9bbd4',amb_dn='#857468',fog='#ead7b8',fogd=210,sky_top='#6f9ac2',sky_hor='#f6e2c0',sky_bot='#ead7b8',ao=.8)
 FIRE=dict(sun=(-.6,-.5,.40),sunc='#ffbf86',sunp=2.7,amb_up='#9a93b4',amb_dn='#80595c',fog='#d99a78',fogd=170,sky_top='#565b86',sky_hor='#f2a678',sky_bot='#d99a78',ao=.8)
-NIGHT=dict(sun=(.45,.55,.55),sunc='#a9c0ff',sunp=1.15,amb_up='#5a6a9c',amb_dn='#3a3a56',fog='#3b4066',fogd=150,sky_top='#141a3a',sky_hor='#4d4a72',sky_bot='#3b4066',ao=.8)
+NIGHT=dict(sun=(.45,.55,.55),sunc='#a9c0ff',sunp=2.0,amb_up='#7787ba',amb_dn='#4c4c6e',fog='#3b4066',fogd=150,sky_top='#141a3a',sky_hor='#4d4a72',sky_bot='#3b4066',ao=.8)
 SEA=dict(sun=(-.55,-.5,.55),sunc='#fff0d2',sunp=2.7,amb_up='#a9c2e8',amb_dn='#7f8696',fog='#f0d9c0',fogd=3600,sky_top='#3f86cf',sky_hor='#fbdfc0',sky_bot='#f0d9c0')
 DUSK=dict(sun=(.55,.6,.20),sunc='#ffb37a',sunp=2.7,amb_up='#8c86c0',amb_dn='#8a5468',fog='#f3a77e',fogd=3000,sky_top='#3a3f7e',sky_hor='#ffbf86',sky_bot='#f3a77e')
 OD,PT=('#77714a','#6a6442'),('#6a5f42','#5f563c'); SK=('#dca57e','#c98f68','#e0ae88','#b87f5a'); HR=('#4a321f','#2b2018','#6b4426')
@@ -67,11 +67,11 @@ def march(J,path,rate=4.6,ph=0,arms=True,amp=.40):
         if arms: pose(J,armL=-.35*a,armR=.35*a,foreL=.2,foreR=.2)
     ANIM.append((J['root'],w)); [ANIM.append((J[n],lambda t:None)) for n in ('legL','legR','shinL','shinR','body')+(('armL','armR','foreL','foreR') if arms else ())]
 def flames(loc,w,h,n=34,seed=1,t0=-9,parent=None,grow=1.2):
-    rd=random.Random(seed); F=[mat('#fff0a0',1.15),mat('#ffb52e',1.1),mat('#ff7a1a',1.05),mat('#e2401a',1.0)]
+    rd=random.Random(seed); F=[mat('#ffe58a',1.15),mat('#ffb52e',1.1),mat('#ff7a1a',1.05),mat('#e2401a',1.0)]; n=int(n*1.7)
     for i in range(n):
         o=ico(1,F[min(3,int(i*4/n))],parent,sub=1,jit=.2,seed=seed*70+i); o.visible_shadow=False; L=rd.uniform(.35,.7); ph=rd.random(); ox,oy=rd.gauss(0,.45),rd.gauss(0,.45); q=rd.uniform(.7,1.2)
         def fn(t,o=o,L=L,ph=ph,ox=ox,oy=oy,q=q):
-            g=ease((t-t0)/grow) if t>t0 else 0; k=(t/L+ph)%1; s=w*.42*q*math.sin(pi*min(1,k*.85+.15))*g; o.location=V(loc)+V((ox*w*(1-.6*k)+.12*w*math.sin(t*7+ph*9),oy*w*(1-.6*k),h*k*q*g)); o.scale=(max(.0001,s*.8),max(.0001,s*.8),max(.0001,s*1.25)); o.rotation_euler=(k*2,ox,k*3)
+            g=ease((t-t0)/grow) if t>t0 else 0; k=(t/L+ph)%1; s=w*.33*q*math.sin(pi*min(1,k*.85+.15))*g; o.location=V(loc)+V((ox*w*(1-.6*k)+.12*w*math.sin(t*7+ph*9),oy*w*(1-.6*k),h*k*q*g)); o.scale=(max(.0001,s*.8),max(.0001,s*.8),max(.0001,s*1.25)); o.rotation_euler=(k*2,ox,k*3)
         ANIM.append((o,fn))
 def dirt(loc,t0,size=.32,face=(0,-1)): pixel_fx('explosions/dirt-explosion',loc,size,t0=t0,face=face,speed=1.2)
 def skyline(y,seed=3,n=46,cols=('#8a8fa6','#7c839c','#989bb0'),x0=-560,w=1120,tall=1.0,tower=0):
@@ -97,7 +97,7 @@ def gulls(c,n=5,seed=1,sp=(3,0,0)):
 # ---- the match cut: one framing, dawn then fire
 def road_cam(s,t): aim(s.camera,V((-3.9+.10*t,-10.2+.30*t,1.55)),V((-.15,0,1.95)),33,.0)
 def s01():
-    s=peel(DAWN,3,clear=(-4,4,0,60)); sun_disc(7,140,.10,-.42); tank(0,9.55,pi,4.4); puffs((0,16,.0),.0,10,2.5,.5,seed=4,size=(.4,.9),cols=('#c9ab84','#b89a74')); return lambda t:road_cam(s,t)
+    s=peel(DAWN,3,clear=(-4,4,0,60)); sun_disc(7,140,.10,-.42); tank(0,7.0,pi,3.23); puffs((0,16,.0),.0,10,2.5,.5,seed=4,size=(.4,.9),cols=('#c9ab84','#b89a74')); return lambda t:road_cam(s,t)
 def wreck_fire(s,k=1.0,t0=-9):
     flames((.35,-.05,2.6),1.0*k,2.6*k,40,2,t0); flames((0,1.9,1.9),1.5*k,2.4*k,44,3,t0+.1); flames((-.9,-1.6,1.3),.6*k,1.3*k,16,5,t0+.3)
 def s02():
@@ -116,31 +116,31 @@ def s04():
     s=reset({**NOON,'sun':(-.5,.45,.55),'fogd':240,'ao':.35,'sky_top':'#6f9fd0'}); terrain(400,30,.1,20,('#a59a62','#b0a56c','#9b8f58'),(0,0,-.08),2); wood_barracks((-3,-17,0),pi,30)
     for i,(x,y) in enumerate(((-17,-12),(15,-20),(20,-14),(-22,-24))): tree((x,y,0),12+i,i+2,('#4c6b3a','#587843','#43603a'),cone=True)
     C=(('#6d5a48','#4a4540'),('#5b7288','#4a4a52'),('#8a7a5a','#54483c'),('#7a4f45','#45413f'))
-    for i,(x,y) in enumerate(((-1.45,-.7),(0.02,0),(1.25,-.8),(-.72,-1.9),(.78,-2.0))):
+    for i,(x,y) in enumerate(((-1.45,-.7),(0.02,0),(1.25,-.8),(-.72,-1.9),(-2.1,-2.6))):
         a,b=C[(i+1)%4 if i else 1]; J=fig(a,b,SK[0] if i==1 else SK[(i+1)%4],HR[0] if i==1 else HR[i%3],loc=(x,y,0),hatcol=a,h=1.72+.03*(i%3)); J['armL'].rotation_euler=(0,.05,0)
-        def up(t,J=J,i=i): reach(J,'R',V((.30,.06,-.12)).lerp(V((.36,.20,.60)),ease((t-.15-.06*i)/.45)),(1,-.2,-.6)); J['body'].location=(0,0,.95+.004*math.sin(t*2+i))
+        def up(t,J=J,i=i): reach(J,'R',V((.30,.06,-.12)).lerp(V((.37,.20,.74)),ease((t-.15-.06*i)/.45)),(.7,.0,-1)); J['body'].location=(0,0,.95+.004*math.sin(t*2+i))
         ANIM.append((J['armR'],up)); ANIM.append((J['foreR'],lambda t:None)); ANIM.append((J['body'],lambda t:None))
     tube((2.5,-4,0),(2.5,-4,8),.05,.035,mat('#e8e4da'),None,6); flag_us(None,(2.5,-4,3.0),2.0,1.1,rot=pi)
     return lambda t:aim(s.camera,V((-1.0+.30*t,5.0-.25*t,1.25)),V((.05,0,1.42)),36,.0)
 def s04b():
     s=reset({**NOON,'sun':(-.6,-.5,.45),'fogd':200,'ao':.4}); terrain(400,30,.15,20,('#a08a5e','#ac966a','#967f55'),(0,0,-.1),2)
     for i in range(16): tree((-34+i*4.6+(i%3),26+(i*7%11),0),11+i%4,i,('#4c6b3a','#587843','#43603a'),cone=True)
-    wood_barracks((14,17,0),0,20); tank(-9+0,8.5,-pi/2,3.4)
+    wood_barracks((14,17,0),0,20); tank(-5.5,8.5,-pi/2,3.0)
     for i in range(6):
         J=soldier((0,0,0),-pi/2,i,gun=False); x=-4.2+i*1.35; march(J,lambda t,x=x:V((x+1.25*t,1.2,0)),5.2,0)
     return lambda t:aim(s.camera,V((-1.2+1.0*t,-6.2,1.15)),V((-.2+1.15*t,3,1.75)),32,.015)
 def s05():   # the ship leaves Manhattan
-    s=reset({**SEA,'fogd':1500,'sun':(-.7,-.35,.45),'sky_hor':'#ffe0b8'}); sea(2600,80,.9,16,loc=(0,700,-1)); skyline(900,3,cols=('#a9a6b4','#9d9bad','#b6b1ba'),tower=-60)
-    ship(-240,330,-pi/2,34,700); gulls((-10,40,14),5)
-    e=empty('tug',None,(0,0,0)); box((7,20,4),mat('#4a3f3c'),e,(0,0,1)); box((5,8,4),mat('#d9c7a2'),e,(0,2,5)); tube((0,-3,5),(0,-3.6,12),1.3,1.2,mat('#a8452f'),e,8); ANIM.append((e,lambda t:(setattr(e,'location',(70+14*t,215,0)),setattr(e,'rotation_euler',(0,.02*math.sin(t*2),-pi/2)))))
-    return lambda t:aim(s.camera,V((-20+4*t,-20,6+.8*t)),V((-58+26*t,330,50)),30,.01)
-def sail_cam(s,t,m=1): aim(s.camera,V((m*(150-8*t),-330+16*t,95-5*t)),V((m*(6+5*t),40,38)),34,.0)
+    s=reset({**SEA,'fogd':1150,'sun':(-.7,-.35,.45),'sky_hor':'#ffe0b8'}); sea(2600,80,.9,16,loc=(0,700,-1)); skyline(900,3,cols=('#a9a6b4','#9d9bad','#b6b1ba'),tower=-60)
+    ship(40,560,pi+.62,34,700); gulls((-10,40,14),5)
+    e=empty('tug',None,(0,0,0)); box((7,20,4),mat('#4a3f3c'),e,(0,0,1)); box((5,8,4),mat('#d9c7a2'),e,(0,2,5)); tube((0,-3,5),(0,-3.6,12),1.3,1.2,mat('#a8452f'),e,8); ANIM.append((e,lambda t:(setattr(e,'location',(4+14*t,190,0)),setattr(e,'rotation_euler',(0,.02*math.sin(t*2),-pi/2)))))
+    return lambda t:aim(s.camera,V((-20+4*t,-20,9+1.2*t)),V((30+25*t,400,52)),41,.01)
+def sail_cam(s,t,m=1): aim(s.camera,V((-40+14*t,-420+16*t,170-7*t)),V((2+4*t,40,34)),33.5,.0)
 def s06():
-    s=reset(SEA); sea(); ship(-60,60,-pi/2+.30,18,700)
+    s=reset(SEA); sea(); ship(-6,20,-.80,18,700)
     for i in range(6): cloud(120+i*22,i,None,(-1500+i*620,3000+150*(i%2),330+70*(i%3)),n=5)
     return lambda t:sail_cam(s,t)
 def s06b():
-    s=reset({**SEA,'sun':(-.5,-.6,.5)}); sea(3200,110,1.8,24,loc=(0,700,-1)); e=ship(6,330,pi-.10,30,500); return lambda t:aim(s.camera,V((-34,-10,5.5+.8*t))+shake(t,.5,1.2),V((-2,150,38+3*t)),27,-.02)
+    s=reset({**SEA,'sun':(-.5,-.6,.5)}); sea(3200,110,1.8,24,loc=(0,700,-1)); e=ship(6,420,pi-.16,34,500); return lambda t:aim(s.camera,V((-34,-10,5.5+.8*t))+shake(t,.5,1.2),V((2,300,27+2*t)),58,-.02)
 def house(loc,rot,sz=(8,7,4.6),wall='#e3d3b2',roof='#a65a3e',seed=0):
     e=empty('house',None,loc,(0,0,rot)); w,d,h=sz; box(sz,mat(wall),e,(0,0,h/2)); loft([[(-w/2-.3,-d/2-.4,h),(-w/2-.3,d/2+.4,h),(-w/2-.3,0,h+d*.48)],[(w/2+.3,-d/2-.4,h),(w/2+.3,d/2+.4,h),(w/2+.3,0,h+d*.48)]],mat(roof),None,e); box((.8,.8,2),mat('#9a6a52'),e,(w*.3,0,h+d*.42)); quads([((x,s_*(d/2+.03),h*.55),(.45,0,0),(0,0,.65)) for x in (-w*.3,w*.3) for s_ in (1,-1)]+[((s_*(w/2+.03),y,h*.55),(0,.45,0),(0,0,.65)) for y in (-d*.25,d*.25) for s_ in (1,-1)],mat('#4a5a60'),e); quads([((0,s_*(d/2+.03),1.1),(.5,0,0),(0,0,1.1)) for s_ in (1,-1)],mat('#5a7a6a'),e); return e
 def s07():   # through a French village
@@ -148,14 +148,14 @@ def s07():   # through a French village
     for i,(x,y,r) in enumerate(((-11,10,.05),(-11.5,21,-.05),(11,14,.1),(12,27,0),(-12,34,.1),(11.5,41,-.1),(-11,47,0),(12,55,0))): house((x,y,0),pi/2+r,(8+i%3,7,4.6+(i%2)*1.6),('#e3d3b2','#d8c4a0','#ebdec2')[i%3],('#a65a3e','#8f4f3c','#6f6a66')[i%3])
     e=empty('church',None,(-15,72,0)); box((9,22,10),mat('#d9cbae'),e,(0,8,5)); box((7,7,20),mat('#e3d6ba'),e,(0,-5,10)); loft([[(-4,-9,20),(4,-9,20),(4,-1,20),(-4,-1,20)],[(-.1,-5.1,33),(.1,-5.1,33),(.1,-4.9,33),(-.1,-4.9,33)]],mat('#5f6470'),None,e); loft([[(-5,-2,10),(5,-2,10),(0,-2,15)],[(-5,19,10),(5,19,10),(0,19,15)]],mat('#6f6a66'),None,e); quads([((0,-8.55,15.5),(1,0,0),(0,0,1.8))],mat('#3d3a3c'),e)
     for i in range(4): tank(0,17+i*13,pi,5.2,i,stow=i%2==0)
-    puffs((0,24,.1),-.6,26,3.4,.8,seed=2,size=(.5,1.2),cols=('#d9c6a2','#cbb68f')); puffs((0,14,.1),.7,20,3.4,.8,seed=5,size=(.5,1.2),cols=('#d9c6a2','#cbb68f'))
+    puffs((0,24,.1),-.6,30,3.4,.6,seed=2,size=(.25,.6),cols=('#d9c6a2','#cbb68f')); puffs((0,14,.1),.7,30,3.4,.6,seed=5,size=(.25,.6),cols=('#d9c6a2','#cbb68f'))
     return lambda t:aim(s.camera,V((3.9,-11.5+.4*t,1.5+1.35*t)),V((-.9,14,3.4)),30,.015)
 def s08():   # straight down: water both sides, one strip that will hold a tank
     s=peel({**DAWN,'sun':(-.6,.4,.55),'fogd':900,'fog':'#e6cfae'},7,trees=34,pools=60); [tank(0,y,0,4.0,i) for i,y in enumerate((26,40,54))]
     def c(t): p=V((6-1.6*t,30+2.2*t,30+5.5*t)); aim(s.camera,p,V((1.5-.6*t,47+3.2*t,0)),30,.20-.06*t)
     return c
 def s09():   # the canal, and the German bridge
-    s=reset({**DAWN,'fogd':46,'sun':(.45,.72,.24),'fog':'#d9c3b4','sky_hor':'#efd0b2','sky_bot':'#d9c3b4','sky_top':'#7f90b4'}); W=mat('#7f98a8'); quads([((0,16,-1.2),(200,0,0),(0,9.5,0))],W); quads([((x*3.1-40,16+((x*37)%15-7),-1.17),(1.5,0,0),(0,.05,0)) for x in range(27)],mat('#c3cdd0'))
+    s=reset({**DAWN,'fogd':105,'sun':(-.6,-.35,.36),'fog':'#ecd2b8','sky_hor':'#f7dcbc','sky_bot':'#ecd2b8','sky_top':'#8c9fc4'}); W=mat('#7f98a8'); quads([((0,16,-1.2),(200,0,0),(0,9.5,0))],W); quads([((x*3.1-40,16+((x*37)%15-7),-1.17),(1.5,0,0),(0,.05,0)) for x in range(27)],mat('#c3cdd0'))
     G=mat('#8a8052'); G2=mat('#776c48')
     for y0,y1,a,b in ((-40,6,0,.0),(26,120,0,0)): box((400,y1-y0,1),G,None,(0,(y0+y1)/2,-.55)); 
     for sg,y in ((1,6.6),(-1,25.4)): obj('bank',[(-200,y-sg*.6,-.05),(200,y-sg*.6,-.05),(200,y+sg*1.6,-1.4),(-200,y+sg*1.6,-1.4)],[(0,1,2,3)],G2)
@@ -163,14 +163,14 @@ def s09():   # the canal, and the German bridge
     for i in range(40): box((4.4,.46,.14),D,None,(0,5.6+i*.54,.06),(0,.0,.02*math.sin(i*3)))
     for y in (8.6,12.6,16.6,20.6,24): loft([[(-3.6,y-.8,-1.3),(-3.6,y+.8,-1.3),(-3.6,y+.6,-.1),(-3.6,y-.6,-.1)],[(3.6,y-.8,-1.3),(3.6,y+.8,-1.3),(3.6,y+.6,-.1),(3.6,y-.6,-.1)]],B)
     for x in (-2.1,2.1): box((.14,22,.16),D,None,(x,16,.22))
-    P=panther(lambda t:2.6*t); put(P,0,20,pi,2.6); 
-    for i,(x,y) in enumerate(((-3.0,3.4),(3.1,1.6),(-3.7,.2),(3.9,5.2))):
+    P=panther(lambda t:2.6*t); put(P,0,17.5,pi,2.6); 
+    for i,(x,y) in enumerate(((4.6,8.0),(3.6,4.6),(-4.8,9.5),(5.8,5.6))):
         J=fig('#5e6358','#565a50',SK[i%4],HR[i%3],loc=(x,y,0),rot=pi,hatcol='#5e6358'); helmet(J['head'],'stahl'); rifle(J['body'],(.02,.24,.22),(.1,-.5,1.1)); reach(J,'R',(.16,.2,.14)); reach(J,'L',(-.12,.24,.30),wrist=.29); march(J,lambda t,x=x,y=y:V((x,y-1.25*t,.0)),5.0,i*1.7,False)
     P2=panther(lambda t:2.6*t); put(P2,0,33,pi,2.6)
     for i,(x,y,h) in enumerate(((-12,30,9),(-17,36,8),(13,31,10),(19,38,8),(-24,29,7),(9,44,9),(-7,46,9))): tree((x,y,0),h,i,('#8f7d5a','#7f7252','#9a8558'))
-    return lambda t:aim(s.camera,V((-5.2+.55*t,-10.5+.35*t,1.35+.12*t)),V((.2,10,2.3)),31,-.015)
+    return lambda t:aim(s.camera,V((-5.0+.45*t,-7.5+.25*t,2.5+.15*t)),V((.5,10,1.9)),30,-.015)
 def s10():   # Company C mounts up
-    s=peel({**DAWN,'fogd':80,'sun':(.6,.5,.26)},9,road=60,trees=0,mud='#91805c'); 
+    s=peel({**DAWN,'fogd':150,'sun':(-.6,-.42,.34)},9,road=60,trees=0,mud='#91805c'); 
     for i in range(12): tree((-44+i*8+(i%3),44+(i*5%13),0),8+i%4,i,('#b9853f','#a56f35','#8a7440'))
     for i in range(4):
         J=tank(-1.5+i*5.2,8+i*1.6,pi-.28,0,i,stow=i!=2,hatch=i%2==0); J['turret'].rotation_euler=(0,0,0); tr=J['turret']; ANIM.append((tr,lambda t,tr=tr,i=i:setattr(tr,'rotation_euler',(0,0,(-.22+.22*ease((t-.6-.2*i)/1.6))*(1 if i%2 else -1))))); puffs((-1.5+i*5.2-.9,12.4+i*1.6,.9),.3+.25*i,9,1.6,1.1,seed=i,size=(.3,.75),cols=('#9a9288','#857d76'),life=(1.2,2.2))
@@ -179,7 +179,7 @@ def s10():   # Company C mounts up
     return lambda t:aim(s.camera,V((-5.4+1.25*t,-7.6,1.55+.1*t)),V((-1.2+1.35*t,8,1.75)),31,.0)
 def s11():   # over the gun, down the only road
     s=peel({**DAWN,'fogd':85,'sun':(-.45,.7,.26)},3,clear=(-5,5,-10,400),trees=44); sun_disc(6,150,.12,-.10); J=tank(0,-8,0,4.6); J2=tank(0,18,0,4.6,3)
-    return lambda t:aim(s.camera,V((1.35,-8+4.6*t-4.9,3.55+.35*t))+shake(t,.05,5),V((-.1,16+4.6*t,2.3)),29,.01)
+    return lambda t:aim(s.camera,V((.95,-8+4.6*t-5.2,3.95+.3*t))+shake(t,.05,5),V((-.1,16+4.6*t,2.3)),29,.01)
 def s12():
     s=peel({**NOON,'fogd':120},4,clear=(-5,5,0,80)); tank(.1,17,pi,5.0,1); tank(-.1,31,pi,5.0,2)
     for i,(x,y,t1) in enumerate(((-2.75,7.5,.55),(2.75,9.6,.62),(-2.8,12.5,.72),(2.8,15.5,.95),(-2.75,19,1.0),(2.8,4.6,.95))):
@@ -191,22 +191,22 @@ def s12():
     dirt((-8.5,14,-.4),.50,.42); dirt((9.5,22,-.4),1.05,.46); dirt((-10.5,30,-.4),1.75,.46); dirt((8.0,9,-.4),2.35,.36)
     return lambda t:aim(s.camera,V((1.7,-7.2-.35*t,1.35+.1*t))+shake(t,.05+.35*sum(math.exp(-(t-a)*4) for a in (.5,1.05,1.75,2.35) if t>a),11),V((-.2,10,2.2)),30,.0)
 def s13():   # the gap: infantry pinned near, tanks far up the road
-    s=peel({**NOON,'fogd':300},6,clear=(-6,6,0,140),trees=40,pools=44); [tank(0,y,0,4.6,i) for i,y in enumerate((60,75,91))]
+    s=peel({**NOON,'fogd':300},6,clear=(-6,6,0,140),trees=40,pools=44); [tank(0,y,0,4.6,i) for i,y in enumerate((33,45,58))]
     for i,(x,y) in enumerate(((-3.4,4),(3.5,6.5),(-3.6,9),(3.4,12),(-3.5,14.5),(3.6,1.5))): J=soldier((x,y,.16),0,i); J['root'].rotation_euler=(-1.42,0,.1*(i%3-1)); pose(J,legL=.1,legR=.3,shinR=-.7,head=.6)
-    return lambda t:aim(s.camera,V((-1.2,-9+.5*t,8.5+3.4*t)),V((0,40,2-1.0*t)),32,.0)
+    return lambda t:aim(s.camera,V((-1.6,-10+.5*t,8.5+3.4*t)),V((0,30,2.5-1.0*t)),32,.0)
 def muzzle(par,loc,t0,k=1.0):
     o=loft([[(.05,0,.05),(-.05,0,.05),(-.05,0,-.05),(.05,0,-.05)],[(.55,1.0,.5),(-.5,.9,.6),(-.55,1.1,-.5),(.5,.95,-.55)],[(.06,2.9,.0),(-.06,2.9,.06),(-.05,2.9,-.06),(.05,2.9,-.05)]],mat('#ffe9a0',1.25),None,par,loc=loc); p=ico(.8,mat('#ff9a2e',1.1),par,loc,1,.3,(1.1,.8,.9)); 
     for q in (o,p): q.visible_shadow=False; ANIM.append((q,lambda t,q=q:setattr(q,'scale',(k*(1+3*(t-t0)),)*3 if 0<=t-t0<.10 else (.0001,)*3)))
 def s14():   # the guns at the edge of the trees
     a0=T['s14'][0]; g1,g2=GUN1-a0,GUN2-a0; s=peel({**NOON,'fogd':170},8,road=6,trees=0,pools=20,clear=None); 
     G=mat('#8a7f4e')
-    for i,(x,y,r,tt) in enumerate(((-7.4,2,-.17,g1),(-14.5,9,-.24,g2))):
-        box((5.4,1.0,.8),mat('#7a6a4a'),None,(x+.25,y+1.9,-.1),(.0,0,r),.7); e,g=at_gun(); e.location=(x,y,-.15); e.rotation_euler=(0,0,r); ANIM.append((g,lambda t,g=g,tt=tt:setattr(g,'location',(0,.2-(.55*math.exp(-(t-tt)*7) if t>tt else 0),.98)))); muzzle(g,(0,3.05,0),tt); puffs((x+.55,y+3.4,.6),tt,16,2.6,.6,seed=i+3,size=(.4,1.0),cols=('#d8cbb2','#c6b799'),life=(1.0,2.2))
+    for i,(x,y,r,tt) in enumerate(((-7.4,2,-.17,g1),(-3.6,8.5,-.10,g2))):
+        box((5.4,1.0,.8),mat('#7a6a4a'),None,(x+.25,y+1.9,-.1),(.0,0,r),.7); e,g=at_gun(); e.location=(x,y,-.15); e.rotation_euler=(0,0,r); ANIM.append((g,lambda t,g=g,tt=tt:setattr(g,'location',(0,.2-(.55*math.exp(-(t-tt)*7) if t>tt else 0),.98)))); muzzle(g,(0,3.05,0),tt); puffs((x+.55,y+3.4,.6),tt,26,2.4,.5,seed=i+3,size=(.18,.5),cols=('#d8cbb2','#c6b799'),life=(1.0,2.2))
         for k,(dx,dy) in enumerate(((-.9,-.9),(.85,-1.15))):
             J=fig('#5e6358','#565a50',SK[k],HR[k],loc=(x+dx,y+dy,-.62),rot=r,hatcol='#5e6358'); helmet(J['head'],'stahl'); pose(J,legL=1.25,shinL=-1.5,legR=.1,shinR=-1.5,body=-.30,armL=1.0,armR=1.1,foreL=.7,foreR=.6)
-    for i in range(9): tree((-17+i*4.4+(i%2),-1.5+(i*3%5)*1.2-(3 if i in (3,4) else 0),-.4),6.5+i%3,i,('#a56f35','#8a7440','#b9853f')) if i not in (2,3,4) else None
+    for i in range(9): tree((-17+i*4.4+(i%2),-1.5+(i*3%5)*1.2-(3 if i in (3,4) else 0),-.4),6.5+i%3,i,('#a56f35','#8a7440','#b9853f')) if i not in (0,1,2,3,4) else None
     [tank(0,y,pi,3.0,i) for i,y in enumerate((62,78,95))]
-    return lambda t:aim(s.camera,V((-9.3+.18*t,-6.2+.2*t,2.5))+shake(t,.05+sum(.45*math.exp(-(t-a)*6) for a in (g1,g2) if t>a),13),V((-4.6,24,2.2)),30,.01)
+    return lambda t:aim(s.camera,V((-12.6+.25*t,-4.6+.2*t,2.3))+shake(t,.05+sum(.45*math.exp(-(t-a)*6) for a in (g1,g2) if t>a),13),V((-6.4,6,1.75)),28,.01)
 def hit_cam(t): return V((-6.6+.25*t,-8.6+.15*t,1.75))
 def s15():
     h=HIT1-T['s15'][0]; s=peel({**NOON,'fogd':150},3,clear=(-4,4,0,60)); J=tank(0,0,pi,0,stow=False); J['turret'].rotation_euler=(0,0,0); tr=J['turret']; ANIM.append((tr,lambda t:setattr(tr,'rotation_euler',(0,0,.30-.62*ease(t/1.3))))); hu=J['hull']; ANIM.append((hu,lambda t:setattr(hu,'rotation_euler',(0,(.10*math.exp(-(t-h)*5)*math.cos((t-h)*16)) if t>h else 0,0)))); B=[]; rd=random.Random(3)
@@ -216,8 +216,8 @@ def s15():
     fl=box((5.2,8.0,.3),mat('#5c5b35'),None,(0,0,1.78)); fl.hide_render=True; B.append(rigid(fl,(1.28,2.7,.12),fixed=True))
     simulate(B,2.2,-.0,[dict(t=h,pos=(-.55,.3,1.0),radius=4.2,speed=13)])
     pixel_fx('explosions/small-explosion',(-1.6,-.2,1.2),.34,t0=h,face=(-.6,-1),speed=1.25); 
-    f=ico(1.2,mat('#fff0a0',1.3),None,(-1.5,-.2,1.5),1,.3); f.visible_shadow=False; ANIM.append((f,lambda t:setattr(f,'scale',(1+5*(t-h),)*3 if 0<=t-h<.09 else (.0001,)*3))); puffs((-1.4,0,.6),h+.05,24,3.6,1.8,seed=8,size=(.4,1.1),cols=('#5a5048','#776a5c','#8f8068'),life=(1.2,2.4))
-    return lambda t:aim(s.camera,hit_cam(t)+shake(t,.7*math.exp(-(t-h)*3.2) if t>h else .03,14),V((0,.2,1.85)),33,.02)
+    f=ico(1.2,mat('#fff0a0',1.3),None,(-1.5,-.2,1.5),1,.3); f.visible_shadow=False; ANIM.append((f,lambda t:setattr(f,'scale',(.8+3*(t-h),)*3 if 0<=t-h<.07 else (.0001,)*3))); puffs((-1.4,0,.6),h+.05,24,3.6,1.8,seed=8,size=(.4,1.1),cols=('#5a5048','#776a5c','#8f8068'),life=(1.2,2.4))
+    return lambda t:aim(s.camera,hit_cam(t)+shake(t,.7*math.exp(-(t-h)*3.2) if t>h else .03,14),V((-.55,.2,1.95)),32,.02)
 def s15b():  # it takes hold. Nobody speaks for a while
     s=peel({**FIRE,'fogd':150,'sky_top':'#6a7698','sky_hor':'#efb48a'},3,clear=(-4,4,0,60)); J=tank(0,0,pi,0,stow=False,hatch=True,col='#5c5a38'); J['turret'].rotation_euler=(0,0,-.32)
     flames((.34,-.02,2.55),.85,2.3,40,2,.0,grow=1.5); flames((0,1.9,1.9),1.4,2.2,44,3,-.6,grow=1.8); flames((-1.35,-.2,1.2),.6,1.2,18,5,-.8,grow=.8)
@@ -252,7 +252,7 @@ def s18():
     puffs((-.3,24,.1),.3,18,2.4,.8,seed=2,size=(.4,1.0),cols=('#c9a98a','#b89878')); puffs((-.3,17,.1),1.5,18,2.4,.8,seed=6,size=(.4,1.0),cols=('#c9a98a','#b89878'))
     return lambda t:aim(s.camera,V((-3.5,-3.2,1.3+.15*t)),V((.1,16-1.2*t,2.7)),31,.0)
 def s19():
-    s=peel(NIGHT,5,clear=(-6,6,0,120),trees=34); disc(None,(-34,190,64),(.18,-1,-.33),6.2,mat('#f3efdc',1.0,1,False),28)
+    s=peel(NIGHT,5,clear=(-6,6,0,120),trees=34); disc(None,(-22,190,60),(.18,-1,-.33),6.2,mat('#f3efdc',1.0,1,False),28)
     for i,(x,h) in enumerate(((-28,34),(9,44),(34,30))): column((x,150,-2),h,7,16,i+3,cols=('#2a2a44','#34324e','#3f3854'),lean=(.2,0),fire=True)
     for i in range(3): J=tank((-.1,.15,0)[i],14+i*14,pi,3.2,i); J['turret'].rotation_euler=(0,0,pi-.12*(i-1))
     for i,(x,t0) in enumerate(((-40,.35),(22,1.1),(-12,1.9),(44,2.6))): o=ico(9,mat('#ffb45c',1.0),None,(x,175,3),1,.2); o.visible_shadow=False; ANIM.append((o,lambda t,o=o,t0=t0:setattr(o,'scale',(1,1,.7) if 0<=t-t0<.10 or .16<t-t0<.20 else (.0001,)*3)))
@@ -328,17 +328,17 @@ def s22():   # up the gangway
     gulls((-34,60,24),4,sp=(-1.5,2,0)); return lambda t:aim(s.camera,V((-36.5+.35*t,9.5+.9*t,4.6+.25*t)),V((-23.5,40,10.6+.5*t)),30,.0)
 def s23():   # tilt up the side: three funnels
     s=reset({**DUSK,'sun':(-.75,.10,.40),'fogd':1500,'ao':1.2,'sunp':2.9,'amb_up':'#a7a2c8','sky_hor':'#ffcf9c'}); sea(2600,40,.8,30,loc=(0,900,-3)); liner(men=600); pier(s); gulls((-30,66,34),5,sp=(2,1,.4)); k=lambda t:ease((t+.1)/1.45)
-    for i in range(7): J=boarder(i); J['root'].location=(-52+i*2.3+(i%2),36+(i*5%7),3); J['root'].rotation_euler=(0,0,-1.2+.2*(i%3)); pose(J,head=.35)
-    return lambda t:aim(s.camera,V((-68,8-2*k(t),5+6*k(t))),V((-18,64,9)).lerp(V((-6,56,36)),k(t)),29-3*k(t),.0)
-def s24(): s=reset(SEA); sea(); ship(-60,60,-pi/2+.30,18,700); [cloud(120+i*22,i,None,(-1500+i*620,3000+150*(i%2),330+70*(i%3)),n=5) for i in range(6)]; return lambda t:sail_cam(s,t+.4)
+    for i in range(7): J=boarder(i); J['root'].location=(-47+i*2.6+(i%2),128+(i*5%7),3); J['root'].rotation_euler=(0,0,-2.2+.2*(i%3)); pose(J,head=.35)
+    return lambda t:aim(s.camera,V((-60,158-3*t,5+3*k(t))),V((-34,80,2)).lerp(V((-6,30,40)),k(t)),25,.0)
+def s24(): s=reset(SEA); sea(); ship(-6,20,-.80,18,700); [cloud(120+i*22,i,None,(-1500+i*620,3000+150*(i%2),330+70*(i%3)),n=5) for i in range(6)]; return lambda t:sail_cam(s,t+.4)
 def s24b():  # same framing, turned round
-    s=reset(DUSK); sea(cols=('#6f6f92','#7f7a9a','#656889')); sun_disc(210,4200,.085,.16); ship(60,60,pi/2-.30,18,1100); [cloud(120+i*22,i,None,(-1500+i*620,3200+150*(i%2),430+70*(i%3)),mat('#f2a184'),n=5) for i in range(6)]; return lambda t:sail_cam(s,t+.4,-1)
+    s=reset({**DUSK,'sun':(.55,-.35,.34),'amb_up':'#b0a4cc','sky_top':'#5a5a96','fogd':5200}); sea(cols=('#7a7aa0','#8a85a8','#706f98')); sun_disc(210,4200,.085,.16); ship(16,44,pi-.80,18,1100); [cloud(120+i*22,i,None,(-1500+i*620,3200+150*(i%2),430+70*(i%3)),mat('#f2a184'),n=5) for i in range(6)]; return lambda t:sail_cam(s,t+.4)
 def s25():
-    s=peel({**DAWN,'fogd':170,'sun':(.6,.6,.24),'sky_top':'#8a93bd','sky_hor':'#ffd3a6'},3,clear=(-4,4,0,60)); J=sherman(burnt=True,stow=False,hatch=True); put(J,0,0,pi); J['turret'].rotation_euler=(0,0,-.32); J['gun'].rotation_euler=(-.10,0,0); quads([((0,0,.015),(2.1,0,0),(0,3.6,0))],mat('#3f3833')); column((.2,.6,2.6),16,.55,16,6,cols=('#8f8580','#a0958c'),lean=(.4,.1),speed=.08,fire=False)
+    s=peel({**DAWN,'fogd':170,'sun':(-.55,-.45,.34),'sky_top':'#8a93bd','sky_hor':'#ffd3a6'},3,clear=(-4,4,0,60)); J=sherman(burnt=True,stow=False,hatch=True); put(J,0,0,pi); J['turret'].rotation_euler=(0,0,-.32); J['gun'].rotation_euler=(-.10,0,0); quads([((0,0,.015),(2.1,0,0),(0,3.6,0))],mat('#3f3833'));
     return lambda t:aim(s.camera,V((-3.9-.35*t,-10.2-1.1*t,1.55+.4*t)),V((-.15,0,1.95)),33,.0)
 def s26():
     s=reset({**SEA,'sun':(.55,.62,.42),'sunc':'#ffd9a2','fogd':1900,'ao':.35,'sky_top':'#5f93cc','sky_hor':'#ffd9ac','fog':'#f6cfa6'}); sea(2600,60,1.0,18,loc=(0,-900,-24)); sk=skyline(0,3,cols=('#b0a3ae','#a599a8','#bcadb2'),tower=70); sk.location=(0,-760,-24); sk.rotation_euler=(0,0,pi); ANIM.append((sk,lambda t:setattr(sk,'location',(-6*t,-760+22*t,-24))))
-    e=empty('him',None,(.10,0,1.12)); b,h=bust(e,shirt='#a89868',tie='#5a5236',coat='#6d6540',hat='garrison',hatcol='#6d6540',chev=0,skin=SK[0],hair=HR[0]); ANIM.append((h,lambda t:setattr(h,'rotation_euler',(.02,0,.95-.95*ease((t-.15)/1.0))))); ANIM.append((b,lambda t:setattr(b,'location',(0,0,.006*math.sin(t*2)))))
+    e=empty('him',None,(.10,0,1.12)); b,h=bust(e,shirt='#a89868',tie='#5a5236',coat='#6d6540',hat=None,chev=0,skin=SK[0],hair=HR[0]); helmet(h,'overseas',.285,1.12,'#6d6540'); ANIM.append((h,lambda t:setattr(h,'rotation_euler',(.02,0,.95-.95*ease((t-.15)/1.0))))); ANIM.append((b,lambda t:setattr(b,'location',(0,0,.006*math.sin(t*2)))))
     for z,r in ((.98,.05),(.62,.025),(.3,.025)): tube((-6,-.75,z),(6,-.75,z),r,r,mat('#8a5a34') if z>.9 else mat('#d9d4c8'),None,6)
     for x in range(-5,6): tube((x*1.3+.4,-.75,0),(x*1.3+.4,-.75,.98),.035,.035,mat('#d9d4c8'),None,5)
     gulls((-4,-22,3.2),4,sp=(1.6,0,.1)); return lambda t:aim(s.camera,V((.42-.10*t,2.75-.10*t,1.45)),(0,0,1.37),42,-.01)

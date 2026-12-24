@@ -460,9 +460,10 @@ def ridge(y,h,col,seed=1,w=3400,depth=260,x=0,z=-8,n=26):
 
 # ---- added with Davis: 1944 medium tank, German tank and gun, ocean liner, bogland road, 1944 helmets
 def helmet(hd,kind='m1',z=.06,k=.94,col=None):
-    """kind: m1 (US steel helmet, 1941 on), tanker (US leather-and-fibre crash helmet), stahl (German). hd = head empty"""
+    """kind: m1 (US steel helmet, 1941 on), overseas (US soft cap), tanker (US leather-and-fibre crash helmet), stahl (German). hd = head empty"""
     r=lambda zz,w,d,oy=0,n=12:[(x*k,y*k+oy,z+zz*k) for x,y,_ in ring_z(0,w,d,n)]
     if kind=='m1': c=mat(col or '#5b5f3b'); loft([r(-.035,.185,.215),r(-.01,.178,.205),r(.07,.172,.192),r(.14,.135,.15),r(.175,.06,.07)],c,None,hd); tube((-.13*k,.06,z-.03),(-.07,.10,z-.17),.008,.008,mat('#b3a16c'),hd,4); tube((.13*k,.06,z-.03),(.07,.10,z-.17),.008,.008,mat('#b3a16c'),hd,4)
+    if kind=='overseas': c=mat(col or '#6d6540'); loft([r(-.01,.160,.190),r(.07,.140,.186),r(.135,.022,.165)],c,None,hd); loft([r(-.02,.170,.200),r(.062,.158,.196)],c,None,hd)   # soft folding cap
     if kind=='stahl': c=mat(col or '#4c5148'); loft([r(-.085,.20,.215,-.012),r(-.03,.185,.20),r(.06,.168,.185),r(.135,.13,.145),r(.165,.06,.07)],c,None,hd)
     if kind=='tanker':
         c=mat(col or '#5a5138'); d=mat('#2f2822'); loft([r(.0,.166,.19),r(.06,.166,.186),r(.13,.13,.146),r(.17,.06,.07)],c,None,hd); loft([r(-.012,.171,.196),r(.018,.171,.196)],d,None,hd)
@@ -569,7 +570,7 @@ def liner(grey=True,men=0,seed=1,parent=None):
         for i in range(men):
             q=rd.random(); 
             if q<.45: x,y,z=rd.uniform(-9,9)*(1),rd.uniform(92,134),18.4; x*=(150-y)/60
-            elif q<.7: x,y,z=rd.choice((-1,1))*rd.uniform(13.2,14.2),rd.uniform(-94,78),28.2
+            elif q<.7: x,y,z=rd.choice((-1,1))*14.0,rd.uniform(-84,70),25.0
             else: x,y,z=rd.uniform(-12,12),rd.uniform(-126,-106),19.2
             Q+=[((x,y,z),(.42,0,0),(0,0,1.0)),((x,y,z),(0,.42,0),(0,0,1.0))]
         quads(Q[:len(Q)//2//2*2],mat('#77734a'),e); quads(Q[len(Q)//2//2*2:],mat('#8d8558'),e)
