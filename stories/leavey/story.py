@@ -40,6 +40,9 @@ T={'s01':(0,1.6),'s01b':(1.6,5.4),'s02':(5.4,6.8),'s03':(6.8,9.75),'s04':(9.75,1
    's11':(25.6,28.7),'s12':(28.7,31.35),'s13':(31.35,35.5),'s14':(35.5,39.1),'s15':(39.1,42.3),'s16':(42.3,44.85),'s17':(44.85,47.05),'s17b':(47.05,49.45),'s18':(49.45,51.2),'s18b':(51.2,52.25),'s19':(52.25,54.0),
    's20':(54.0,57.55),'s21':(57.55,61.5),'s22':(61.5,64.0),'s23':(64.0,65.45),'s24':(65.45,68.4),'s25':(68.4,70.0),'s26':(70.0,74.8)}
 HIT1=27.85; HIT2=50.62; CLICK=63.45
+_reset=reset
+def reset(look):   # contact shadow only in the two wide shots: at small render size it is grain on faces and fur, and a third of the time
+    return _reset({**look,'ao':look.get('ao',0) if look.get('ao',0)>.5 else 0})
 # ---------------------------------------------------------------- the dog
 BK,TN,LT,MZ='#2e2724','#b9854c','#d6ae7a','#221d1c'
 def _th(d): return math.atan2(d[0],-d[1])   # angle about X that turns local -Z to (dy,dz)
@@ -157,7 +160,6 @@ def trooper(cols=DES,vest=COY,skin=SKN,hair=HAIR,h=1.75,loc=(0,0,0),rot=0,seed=1
         C=mat(vest); loft([ring_z(.0,.212,.168),ring_z(.28,.235,.185),ring_z(.44,.2,.155)],C,None,b,'vest'); box((.12,.05,.1),C,b,(0,.0,.5))
         for x in (-.14,0,.14): box((.115,.06,.15),mat('#7b6643'),b,(x,.175,.10)); box((.12,.065,.03),C,b,(x,.178,.175))
         box((.2,.03,.09),mat('#7b6643'),b,(0,.17,.33)); box((.3,.07,.26),mat('#7b6643'),b,(0,-.185,.2)); helmet(hd,(cols[0],cols[1],cols[2]),.95,.078,seed)
-        for sx in (1,-1): tube((sx*.115,.03,.02),(sx*.03,.115,-.125),.009,.009,mat('#6a5636'),hd,4)
     if bun: ico(.062,mat(hair),hd,(0,-.155,-.045),1,scale=(1.1,.8,.9))
     if arms=='rifle': rifle(b,(.02,.27,.17),(-.35,0,.55)); reach(J,'R',(.12,.2,.10),(1,-.3,-.6)); reach(J,'L',(-.10,.37,.17),(-1,-.2,-.6))
     J['clip']=empty('clip',b,(-.12,.225,.20)); return J
@@ -276,7 +278,7 @@ def megahand(t0,t1,pull=.10,glove='#8a734c',sleeve=DES,z=.055,y=.62):
     def fn(t): k=ease((t-t0)/(t1-t0)); e.location=L(t)+V((.03,-.012,.028+.02*(1-k))); e.rotation_euler=(-.10+.10*k,.12,1.15); grip(fs,.12+.85*k)
     ANIM.append((e,fn)); [ANIM.append((j,lambda t:None)) for f in fs for j in f if j]; return L
 def s01b():
-    s=ground_pov(); L=megahand(1.0,1.55,.12)
+    s=ground_pov({**FOGY,'fogd':4.2}); L=megahand(1.0,1.55,.12)
     leash(lambda t:(.32,.12,.02),L,.60,.0085,n=14,floor=.0,wig=.6); leash(L,lambda t:(-.06,6.3,.05),lambda t:5.95-.12*ease((t-1.55)/.35),.0085,n=46,floor=.0,wig=.55*1)
     dust(60,((-.8,.8),(.3,3),(.02,1.3)),2)
     return lambda t:aim(s.camera,V((.02+.02*t,-.30+.13*t,.40-.012*t))+shake(t,.012,3),V((.05,1.7+.15*t,.17)),31,.05-.02*t)
@@ -297,7 +299,7 @@ def megan_bust(cap=True,shirt=DES,civil=False):
     for o in h.children:
         if o.type=='MESH' and o.data.materials[0]==mat(HAIR) and abs(o.location.z-.23)<.004: o.rotation_euler=(0,.01 if o.location.x>0 else -.01,o.rotation_euler.z); o.scale=(1,.9,.7)
     obj('tee',[(-.07,.2,.235),(.07,.2,.235),(.0,.215,.10)],[(0,1,2)],mat('#6d7046'),None,b); H=mat(HAIR)
-    for sx in (1,-1): loft([[(sx*.148,.055,.29),(sx*.165,-.02,.29),(sx*.160,-.02,.29),(sx*.13,.075,.29)],[(sx*.155,.035,.10),(sx*.168,-.05,.10),(sx*.15,-.05,.10),(sx*.14,.04,.10)]],H,None,h); box((.056,.006,.007),mat('#3d2718'),h,(sx*.060,.165,.2055),(0,sx*.10,-sx*.25))
+    for sx in (1,-1): loft([[(sx*.148,.055,.29),(sx*.165,-.02,.29),(sx*.160,-.02,.29),(sx*.13,.075,.29)],[(sx*.155,.035,.10),(sx*.168,-.05,.10),(sx*.15,-.05,.10),(sx*.14,.04,.10)]],H,None,h); box((.056,.006,.007),mat('#3d2718'),h,(sx*.060,.165,.2055),(0,-sx*.06,-sx*.25))
     ico(.085,H,h,(0,-.19,.16),1,scale=(1.1,.8,1)); box((.066,.013,.018),mat('#b5655a'),h,(0,.154,.078)); 
     if cap: cover8(h,shirt)
     return b,h
@@ -316,7 +318,7 @@ def s04():
     dog_anim(D,df); leash(lambda t:(x(t)-1.9,-.1,1.35),lambda t:wp(D['ring']),2.5,.011)
     for i in range(22):
         rd=random.Random(i); o=ico(.012,mat('#ffb04a',1),None,sub=1); q=rd.random(); ANIM.append((o,lambda t,o=o,q=q,i=i:(setattr(o,'location',(1.75-1.9*((q+t*.45)%1)+.05*math.sin(i),.68-.35*((q+t*.45)%1),.32-.2*((q+t*.45)%1)+.05*math.sin(t*4+i))),setattr(o,'scale',(math.sin(pi*((q+t*.45)%1)),)*3))))
-    return lambda t:aim(s.camera,V((x(t)*.9+.85,-2.9,.66)),V((x(t)*.9+.55,.5,.60)),36,.0)
+    return lambda t:aim(s.camera,V((x(t)*.95+.55,-3.1,.68)),V((x(t)*.95+.30,.5,.62)),36,.0)
 def s05():
     s=farm({**IRAQ,'sun':(-.5,-.6,.6)},70,dense=.8); v=1.15; handler(lambda t:(.35,9-v*t,0),pi,v,side=-.62,ahead=1.35,neck=.1); 
     for i,(x,y) in enumerate(((-1.5,13.5),(1.7,15),(-1.7,18))): J=trooper(ACU,'#7f8577',('#c98f68','#e0ae88','#a86f4a')[i],'#2b2018',1.8,seed=i+3); pjoin(J,lambda t,J=J,x=x,y=y,i=i:(setattr(J['root'],'location',(x,y-v*t,0)),setattr(J['root'],'rotation_euler',(0,0,pi)),pwalk(J,t,v,i*1.7,arms=False)))
@@ -379,23 +381,23 @@ def s12():
         o=ico(rd.uniform(.02,.17)*(1 if i%5 else 1.7),mat(rd.choice(('#7d6242','#a4865c','#5e4830','#c5a678'))),None,sub=1,jit=.28,seed=i); p=V((rd.uniform(-2.2,2.2),rd.uniform(.6,7),rd.uniform(-2.4,3.4))); d=V((rd.uniform(-.25,.25),rd.uniform(-.2,.2),rd.uniform(.05,.55)))*1.3; w=rd.uniform(-1.4,1.4)
         ANIM.append((o,lambda t,o=o,p=p,d=d,w=w:(setattr(o,'location',p+d*t*1.0-V((0,0,.12))*t*t),setattr(o,'rotation_euler',(w*t,w*.7*t+1,w)))))
     # the leash, thrown: a slow curl with a loose clip at one end and her glove strap at the other
-    n=54; m=4; o=obj('fly',[(0,i*.01,j*.001) for i in range(n+1) for j in range(m)],[(i*m+j,i*m+(j+1)%m,(i+1)*m+(j+1)%m,(i+1)*m+j) for i in range(n) for j in range(m)],mat('#e88f34')); me=o.data; tip=empty('tip'); tube((0,0,0),(0,0,.10),.022,.018,mat('#d9d3c4'),tip,6); a=empty('hook',tip,(0,0,.12)); [tube((.035*math.cos(q),0,.045*math.sin(q)),(.035*math.cos(q+.7),0,.045*math.sin(q+.7)),.009,.009,mat('#d9d3c4'),a,5) for q in [i*.7-1.2 for i in range(8)]]
+    n=54; m=4; o=obj('fly',[(0,i*.01,j*.001) for i in range(n+1) for j in range(m)],[(i*m+j,i*m+(j+1)%m,(i+1)*m+(j+1)%m,(i+1)*m+j) for i in range(n) for j in range(m)],mat('#f59a35',.55)); me=o.data; tip=empty('tip'); tube((0,0,0),(0,0,.10),.022,.018,mat('#d9d3c4'),tip,6); a=empty('hook',tip,(0,0,.12)); [tube((.035*math.cos(q),0,.045*math.sin(q)),(.035*math.cos(q+.7),0,.045*math.sin(q+.7)),.009,.009,mat('#d9d3c4'),a,5) for q in [i*.7-1.2 for i in range(8)]]
     P=lambda u,t:V((-.95+1.9*u+.22*math.sin(3.0*u*2+t*1.1),2.3+.45*math.cos(5*u+t*.7),.05+.75*math.sin(4.6*u+.4+t*.85)*(1-.25*u)+.22*t-.05*t*t))
     def fn(t):
         for i in range(n+1):
             u=i/n; p=P(u,t); q=(P(min(1,u+.01),t)-P(max(0,u-.01),t)).to_track_quat('Z','Y')
-            for j in range(m): me.vertices[i*m+j].co=p+q@V((.021*math.cos(pi/2*j+.785),.021*math.sin(pi/2*j+.785),0))
+            for j in range(m): me.vertices[i*m+j].co=p+q@V((.030*math.cos(pi/2*j+.785),.030*math.sin(pi/2*j+.785),0))
         me.update(); tip.rotation_mode='QUATERNION'; tip.location=P(1,t); tip.rotation_quaternion=(P(1,t)-P(.98,t)).to_track_quat('Z','Y')
     ANIM.append((o,fn)); ANIM.append((tip,lambda t:None))
     return lambda t:aim(s.camera,V((.05*t,-1.3+.12*t,.25)),V((0,3,.42)),33,-.22+.13*t)
 def s13():
-    s=ground_pov(); D=dog(loc=(-.35,4.55,0),rot=pi+.55); L=megahand(.25,.75,.10); g0=1.55; Y=lambda t:2.55*ease((t-g0)/1.35)
+    s=ground_pov({**FOGY,'fogd':3.9}); D=dog(loc=(-.35,5.75,0),rot=pi+.55); L=megahand(.25,.75,.10); g0=1.55; Y=lambda t:3.72*ease((t-g0)/1.35)
     def df(t):
         k=ease((t-2.35)/.75); a=ease((t-1.75)/.55); w=math.sin(t*34)*.35*max(0,1-abs(t-3.45)/.32); lo=dict(hz=.17,neck=-.35,head=-.2,hock=1.35); F=dict(LF=(.78-.26*k,0,-1.2*(1-k)),RF=(.78-.26*k,0,-1.2*(1-k)),LH=(.22-.27*k,0,0),RH=(.22-.27*k,0,0))
         dpose(D,hz=.17+.335*k,feet=F,neck=-.35+.75*a+.30*k,head=(-.2-.38*a-.1*k,w*1.2,.15*a),yaw=w*.6,roll=w*.25,hock=1.35-.99*k,ears=-.5*(1-a),tail=(-.35-.7*k,.2-.3*k,.1,.2),wag=.5*math.sin(t*9)*ease((t-3.2)/.4))
-    dog_anim(D,df); leash(lambda t:(.32,.12,.02),L,.60,.0085,n=14,floor=.0,wig=.6); leash(L,lambda t:wp(D['ring']),lambda t:4.45-.42*ease((t-.8)/.45),.0095,n=46,floor=.0,wig=.5)
+    dog_anim(D,df); leash(lambda t:(.32,.12,.02),L,.60,.0085,n=14,floor=.0,wig=.6); leash(L,lambda t:wp(D['ring']),lambda t:5.65-.42*ease((t-.8)/.45),.0095,n=46,floor=.0,wig=.5)
     dust(60,((-1,.9),(.3,5),(.02,1.4)),2)
-    return lambda t:aim(s.camera,V((.0+.36*ease((t-g0)/1.5),-.26+Y(t)*1.04,.36+.18*ease((t-g0)/1.4)))+shake(t,.010,3),V((-.02-.30*ease((t-2.0)/.9),1.75+Y(t)*1.08,.10+.36*ease((t-2.1)/.9))),30,.03)
+    return lambda t:aim(s.camera,V((.0+.36*ease((t-g0)/1.5),-.26+Y(t)*1.04,.36+.18*ease((t-g0)/1.4)))+shake(t,.010,3),V((-.02-.30*ease((t-2.0)/.9),1.75+Y(t)*1.06,.10+.36*ease((t-2.1)/.9))),30,.03)
 def s14():
     s=farm({**IRAQ,'sun':(.55,.35,.55),'fogd':95,'sky_top':'#8c9aa0','sunc':'#ffd9a0'},24,dense=.9); v=1.2; handler(lambda t:(.5,v*t,0),0,v,side=.75,ahead=1.35,neck=.0,lr=.014); column((-13,40,1),22,3,16,4,('#6a5a4c','#7f6c58','#98836a'),(.3,0),.10,fire=False)
     for i,(x,y) in enumerate(((-1.9,1.6),(2.2,.6),(-2.0,-1.8))): J=trooper(ACU,'#7f8577','#c98f68','#2b2018',1.8,seed=i+3); pjoin(J,lambda t,J=J,x=x,y=y,i=i:(setattr(J['root'],'location',(x,y+v*t,0)),pwalk(J,t,v,i*1.7,arms=False,lean=-.12)))
@@ -414,7 +416,7 @@ def s15():
     leash(lambda t:wp(J['foreL'],(0,0,-.31)),lambda t:wp(D['ring']),.95,.013); dust(40,((-4,4),(3,14),(.05,2.6)),7,(.012,.05),('#d9b080','#b98c62'),(-1.8,-1.4,.1))
     return lambda t:aim(s.camera,V((-.05,-1.5-.28*t,1.02+.10*t))+shake(t,.015,5),V((.25,8,1.75+.50*t)),30,.0)
 def s16():
-    s=reset({**CALI,'sun':(.45,-.6,.5),'fogd':620,'sky_hor':'#fdeccb'}); terrain(1600,50,.8,16,('#3f87a6','#4a93b0','#3a7c9c'),(0,840,-7),9); terrain(500,40,.5,22,('#c2ae79','#b6a46f','#a9a565'),(0,-235,-.4),2); box((400,3.2,.06),mat('#e3d2a8'),None,(0,.1,.03)); ridge(900,60,'#8fa3b2',4,1500,160,420,-8); rd=random.Random(3)
+    s=reset({**CALI,'sun':(.45,-.6,.5),'fogd':620,'sky_hor':'#fdeccb'}); terrain(1600,50,.8,16,('#3f87a6','#4a93b0','#3a7c9c'),(0,840,-7),9); terrain(500,40,.10,22,('#c2ae79','#b6a46f','#a9a565'),(0,-235,-.07),2); box((400,3.2,.06),mat('#e3d2a8'),None,(0,.1,.03)); ridge(900,60,'#8fa3b2',4,1500,160,420,-8); rd=random.Random(3)
     for i in range(18): ico(rd.uniform(.25,.7),mat(rd.choice(('#7f8f52','#94995c','#6d7f4a'))),None,(-9+i*1.7,rd.uniform(3,9),.1),1,.18,(1.2,1,.8),i)
     v=.95; J=trooper(DES,bun=True,gear=False,arms=None,h=1.68); cover8(J['head'],DES,.045,.9); handler(lambda t:(-1.9+v*t,.3,0),-pi/2,v,side=-.02,ahead=.95,neck=.45,sniff=False,person=J,lr=.013,slack=.25,jaw=.2)
     return lambda t:aim(s.camera,V((-.75+v*t*.85,-4.3,1.15)),V((-1.05+v*t*.95,.3,1.12)),35,.0)
@@ -435,13 +437,13 @@ def form(par=None):
 def s17b():
     s=desk(); e=form(); f,fs=hand(None,(0,0,0),(0,0,-.35),SKN,'#8c3b44',2.0); box((.5,.34,.05),mat('#3f5a70'),None,(-1.0,.55,.025),(0,0,.3)); tube((.95,.55,0),(.95,.55,.24),.11,.12,mat('#e8e0d0'),None,10); disc(None,(.95,.55,.235),(0,0,1),.10,mat('#4a2f20'),10)
     k=lambda t:out(t/1.5)
-    def fn(t): e.location=(.25-.25*k(t),-1.35+1.30*k(t),.006); e.rotation_euler=(0,0,.28-.22*k(t)); q=ease((t-1.55)/.5); f.location=V((.52-.22*k(t),-1.70+1.2*k(t)-1.1*q,.075+.12*q)); grip(fs,.10)
+    def fn(t): e.location=(.25-.25*k(t),-1.35+1.30*k(t),.006); e.rotation_euler=(0,0,.28-.22*k(t)); q=ease((t-1.55)/.5); f.location=V((.52-.22*k(t),-1.70+1.2*k(t)-1.7*q,.075+.12*q)); grip(fs,.10)
     ANIM.append((e,fn)); ANIM.append((f,lambda t:None)); return lambda t:aim(s.camera,V((.15-.05*t,-1.75,2.35)),V((0,-.02,0)),36,-.03)
 def s18():
     h=HIT2-T['s18'][0]; s=desk(); e=form(); e.location=(0,-.05,.006); e.rotation_euler=(0,0,.06); st=empty('stamp'); box((.62,.24,.10),mat('#3c2a20'),st,(0,0,.06)); tube((0,0,.1),(0,0,.42),.07,.055,mat('#6b4327'),st,8); ico(.10,mat('#6b4327'),st,(0,0,.46),2); f,fs=hand(st,(.02,-.06,.46),(.25,0,.15),SKN,'#8b9a86',2.0); grip(fs,.55)
     ink=empty('ink',e,(-.12,-.12,.008),(0,0,.22)); R_=mat('#c02a24'); [box(q,R_,ink,l) for q,l in (((.74,.02,.003),(0,.115,0)),((.74,.02,.003),(0,-.115,0)),((.02,.25,.003),(.36,0,0)),((.02,.25,.003),(-.36,0,0)))]; text3('DENIED',.215,R_,ink,(0,-.004,.002)); every=[o for o in ink.children]
     def fn(t):
-        a=ease((t-h+.42)/.26); d=ease((t-h+.12)/.12); u=ease((t-h-.10)/.38); z=.95-.12*a*0+.25*a*(1-d)-.95*d+1.3*u; st.location=(-.12+.9*u,-.17-.2*u,.012+max(0,z)); st.rotation_euler=(0,0,.28)
+        a=ease((t-h+.42)/.26); d=ease((t-h+.12)/.12); u=ease((t-h-.10)/.38); z=2.0-1.0*a-1.0*d+1.3*u; st.location=(-.12+.9*u,-.17-.2*u,.012+max(0,z)); st.rotation_euler=(0,0,.28)
         for o in every: o.hide_render=t<h
     ANIM.append((st,fn)); return lambda t:aim(s.camera,V((.05,-1.45+.05*t,2.05-.10*t))+shake(t,.05*math.exp(-(t-h)*5) if t>h else 0,14),V((-.02,-.08,.05)),36,-.03+.015*t)
 def s18b():
@@ -500,7 +502,7 @@ def s23():
     s=pendleton({**CALI,'sun':(.5,-.5,.42),'sunc':'#ffe0b0','fogd':300}); kennels(8,1); D=dog(loc=(-.62,.05,0),rot=-pi/2+.25,old=True); J=civ((.55,.12,0),pi/2+.15)
     def pf(t): pose(J,body=(-.42,0,0),head=(-.05,0,.12),legL=1.35,shinL=-1.45,legR=.05,shinR=-1.62); J['root'].location=(.62,.10,-.40); reach(J,'L',(-.20,.44,.22),(-1,-.2,-.5)); reach(J,'R',(.20,.50,.12),(1,-.2,-.6))
     pjoin(J,pf); dog_anim(D,lambda t:(dpose(D,neck=.95,head=(-.75,.25,.0),yaw=-.12,wag=.75*math.sin(t*15),tail=(-.55,.1,.15,.2),jaw=.25,roll=.03*math.sin(t*15),ears=-.45),setattr(D['root'],'location',(-.62+.10*ease(t/.5),.05,0)))); leash(lambda t:wp(J['foreR'],(0,0,-.31)),lambda t:wp(D['ring']),.95,.012,floor=0)
-    return lambda t:aim(s.camera,V((-.25+.12*t,-3.1+.18*t,1.0)),V((-.02,.1,.82)),36,.01)
+    return lambda t:aim(s.camera,V((-.30+.12*t,-3.35+.18*t,1.0)),V((-.12,.1,.84)),36,.01)
 def home(look):
     s=reset(look); terrain(300,40,.35,14,('#eef3fb','#e3ebf7','#f7fafe'),(0,0,-.3),3); W,R_,T_=mat('#c9d3cf'),mat('#f4f8fd'),mat('#8a5f49'); h=empty('home',None,(-3.0,13,0),(0,0,.12)); box((9,6,3.4),W,h,(0,0,1.6)); loft([[(-5,-3.6,3.3),(5,-3.6,3.3),(5,3.6,3.3),(-5,3.6,3.3)],[(-5,-.05,5.9),(5,-.05,5.9),(5,.05,5.9),(-5,.05,5.9)]],R_,None,h); box((.8,.8,2),T_,h,(2.6,.8,5.6)); quads([((x,-3.03,1.9),(.62,0,0),(0,0,.62)) for x in (-3,2.8)],mat('#ffc766',1.05),h); quads([((0,-3.04,1.2),(.55,0,0),(0,0,1.15))],T_,h); quads([((x,-3.05,1.9),(.03,0,0),(0,0,.62)) for x in (-3,2.8)]+[((x,-3.05,1.9),(.62,0,0),(0,0,.03)) for x in (-3,2.8)],mat('#f4f8fd'),h); box((2.2,1.5,.35),mat('#dfe7f0'),h,(0,-3.7,.15))
     for i,(x,y,q) in enumerate(((-11,17,8),(6.5,16,9),(10,20,10),(-15,25,10),(3.5,24,11),(15,28,11))): tree((x,y,-.2),q,i,('#4f6f62','#6d8a80','#e9f1f8'),None,True)
@@ -515,7 +517,7 @@ def bound(D,t,v=3.4,ph=0,**k):
     dpose(D,**{**dict(hz=.50+up,pitch=.20*math.sin(a+.9),feet=F,neck=.55-.15*s,head=(-.62,0,0),tail=(-.35-.3*s,.1,.1,.1),wag=.2*s,jaw=.5,ears=-.45),**k})
 def snowfall(n,bx,seed=1): dust(n,bx,seed,(.010,.028),('#ffffff','#f1f6ff'),(-.25,.05,0),1.1)
 def s24():
-    s=home(SNOW); D=dog(old=True); v=3.1; path=lambda t:V((-1.5+.75*t,6.6-2.0*t*.95,0)); d=path(1)-path(0); yaw=math.atan2(-d.x,d.y); vv=d.length
+    s=home(SNOW); D=dog(old=True); v=3.1; path=lambda t:V((-1.4+.62*t,6.6-2.0*t*.95,0)); d=path(1)-path(0); yaw=math.atan2(-d.x,d.y); vv=d.length
     dog_anim(D,lambda t:(setattr(D['root'],'location',path(t)),setattr(D['root'],'rotation_euler',(0,0,yaw)),bound(D,t,2.9)))
     for i,(x,y,k,rt) in enumerate(((1.55,5.6,.72,2.3),(-1.7,7.2,.60,-2.2))):
         C=dog(k=k,collar=('#4f7fae','#a8485a')[i],loc=(x,y,0),rot=rt); dog_anim(C,lambda t,C=C,i=i,y=y:(dpose(C,hz=.40+.10*abs(math.sin(t*5+i)),pitch=-.18+.1*math.sin(t*5+i),neck=.9,head=(-.55,0,.2*math.sin(t*3)),wag=.7*math.sin(t*14),tail=(.3,.2,.1,.1),jaw=.35,feet=dict(LF=(.6,0,0),RF=(.56,0,0),LH=(-.05,0,0),RH=(-.05,0,0)))))
