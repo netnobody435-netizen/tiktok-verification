@@ -345,7 +345,7 @@ def s22():
 def s23():
     s=reset(dict(sun=(-.45,-.75,.5),sunc='#ffe2b0',sunp=2.9,amb_up='#6d82a6',amb_dn='#3c4560',fog='#1f2b48',fogd=0,sky_top='#1d2b52',sky_hor='#39517e',sky_bot='#1f2b48',ao=.3)); e=empty('medal'); moh_navy(e); ANIM.append((e,lambda t:setattr(e,'rotation_euler',(.02*math.sin(t*1.6),0,-.50+.36*t)))); 
     for i in range(26): rd=random.Random(i); o=ico(.016,mat('#ffe2a4',1),None,sub=1); a,b,c=rd.uniform(-2,2),rd.uniform(-1,2),rd.uniform(-2,3); ANIM.append((o,lambda t,o=o,a=a,b=b,c=c:setattr(o,'location',(a+.1*math.sin(t+c),b,c+.12*t))))
-    return lambda t:aim(s.camera,V((0,-8.0+.45*t,.7)),(0,0,.98),43)
+    return lambda t:aim(s.camera,V((0,-8.0+.45*t,.35)),(0,0,.32),38)
 def s24():   # a white room, a standing crowd, and he is in it
     s=reset(dict(sun=(-.45,-.35,.8),sunc='#ffe6c0',sunp=1.9,amb_up='#c9c4cc',amb_dn='#a08c84',fog='#fff0d8',fogd=90,sky_top='#f2ead8',sky_hor='#f2ead8',sky_bot='#f2ead8',ao=.4)); W,G,F=mat('#f4efe2'),mat('#dcb04e'),mat('#a9774e'); box((16,14,.1),F,None,(0,2,-.05)); box((16,.2,7),W,None,(0,6.6,3.5))
     for x in (-3.1,3.1):
