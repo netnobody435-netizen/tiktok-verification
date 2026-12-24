@@ -128,8 +128,7 @@ def forest(o,n,x0,x1,y0,y1,r,cols,seed=4,flat=.8,lift=.4):
     return B.done(name='forest')
 def s03():
     s=reset({**MORN,'fogd':620,'fog':'#d6e4d4','sky_bot':'#d6e4d4','ao':3}); c=('#4c7a40','#58874a','#437038','#649352'); o=terrain(1100,80,75,150,c,(0,470,-62),5); forest(o,3800,-170,170,-40,430,(3.2,6.2),('#4c7a40','#5b8a4b','#3f6b38','#6b9a55','#477540'))
-    ridge(1500,300,'#7fa0a8',4,3600,300,z=-40); ridge(1050,190,'#6f957f',9,3000,260,z=-40); rd=random.Random(2)
-    for i in range(5): cloud(34+5*(i%3),i,None,(-210+i*100,330+50*(i%2),6+9*(i%3)),mat('#dfe9da'),6,.12)
+    ridge(1500,300,'#7fa0a8',4,3600,300,z=-130); ridge(1050,250,'#6f957f',9,3000,260,z=-130)
     for i in range(4): cloud(70,20+i,None,(-420+i*300,1300,330+30*(i%2)),n=5)
     H=h34(); H.scale=(1.5,)*3; ANIM.append((H,lambda t:(setattr(H,'location',(21-7.0*t,40+12*t,14+.6*t)),setattr(H,'rotation_euler',(-.08,-.06,.56)))))
     return lambda t:aim(s.camera,V((-6+3.0*t,-46+5*t,40-2.2*t)),V((2-1*t,130,2+3.0*t)),30,-.02+.008*t)
@@ -338,7 +337,7 @@ def s21():   # the wheel again. This time it goes
 def away(look=None):
     s=reset({**RAIN,'sun':(.80,.10,.34),'sunc':'#ffc68c','sunp':3.0,'fogd':1100,'fog':'#e2b596','sky_top':'#4d6488','sky_hor':'#ffcf96','sky_bot':'#c9a79c','amb_up':'#b4bcdc','amb_dn':'#9a8c94','ao':1.0}); o=terrain(1100,70,55,150,('#4d6f52','#587b5a','#446349','#64866a'),(0,490,-66),5)
     forest(o,2600,-170,170,-30,420,(3.5,6.5),('#4f7650','#5c855b','#426545'),6)
-    ridge(1200,190,'#8a8fae',4,3200,260,z=-40); ridge(820,120,'#74869a',9,2600,220,z=-40); 
+    ridge(1200,190,'#8a8fae',4,3200,260,z=-130); ridge(820,120,'#74869a',9,2600,220,z=-130); 
     for i in range(6): cloud(34,i,None,(-190+i*75,330+40*(i%3),44+13*(i%3)),mat('#f6cda8'),5,.25)
     return s
 def s22():
