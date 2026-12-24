@@ -82,7 +82,7 @@ def s01():
     J=capers(pack=False,rifle=False,bandage=('armL','legR'),parent=H,loc=(.62,-.62,0),rot=-pi/2,h=1.6); kneel(J,.93,-.45); reach(J,'R',(.55,.24,.50),(1,-.2,-.5)); reach(J,'L',(-.50,.24,.50),(-1,-.2,-.5)); ANIM.append((J['head'],lambda t:setattr(J['head'],'rotation_euler',(.30,0,.35*math.sin(t*1.8)))))
     ANIM.append((H,lambda t:(setattr(H,'location',(0,0,z(t))),setattr(H,'rotation_euler',(.05*math.sin(t*3.1+1),.04*math.sin(t*4.2),-pi/2-.10+.03*math.sin(t*2.3))))))
     tallgrass(4200,-13,13,-12,13,.8,2,('#6d8852','#7b9660','#5d7848','#93a874'),skip=lambda x,y:(x-3)**2+(y+10)**2<7,wash=lambda t:(0,0,1.5)); rain((1,-3.6,3.5),(13,5,9),420); splash((2.6,-1.85,.1),.12,20,1); splash((2.6,-1.85,.1),2.05,30,2); lightning(.55)
-    return lambda t:aim(s.camera,V((3.9-.30*t,-10.2+.35*t,1.15))+shake(t,.10,8),V((.35,0,2.55+.1*t)),27,-.03+.015*t)
+    return lambda t:aim(s.camera,V((3.9-.30*t,-10.2+.35*t,1.15))+shake(t,.10,8),V((.25,0,2.5+.1*t)),29,-.03+.015*t)
 def lightning(t0,d=.10):
     """far lightning: the sky and the fill light jump for three frames"""
     w=bpy.data.worlds['sky'].node_tree.nodes; bg=[n for n in w if n.type=='BACKGROUND'][0].inputs[1]; ANIM.append((bg,lambda t:setattr(bg,'default_value',1.0+(.55*(1-(t-t0)/d) if 0<=t-t0<d else 0))))
@@ -113,7 +113,7 @@ def lunge(J,t0,pulls,x0=-.15,x1=.42,z=0):
         reach(J,'R',V((.34,.22,.25)).lerp(V((.52,.62,.50)),max(0,k)),(1,0,-.6)); reach(J,'L',V((-.30,.22,.15)).lerp(V((-.50,.60,.42)),max(0,k)),(-1,0,-.6))
     ANIM.append((J['body'],fn)); still(J)
 def s02():
-    z=lambda t:.35+.3*math.sin(t*1.7); s,e=cabin(IN); outside(z,lambda t:.05*math.sin(t*2.2)); rain((4.2,0,.6),(3,7,7),220,slant=.1).rotation_euler=(0,0,pi/2)
+    z=lambda t:.35+.3*math.sin(t*1.7); s,e=cabin(IN); outside(z,lambda t:.05*math.sin(t*2.2)); rain((3.0,0,.6),(7,2.6,7),260,slant=.1).rotation_euler=(0,0,pi/2)
     J=capers(pack=False,rifle=False,bandage=('armL','legR'),h=1.72); lunge(J,.5,(),-.25,.52)
     m=marine(SK[1],HR[1],None,False,False,('head',),loc=(.42,1.12,0),rot=2.5,h=1.7); seat(m,0); reach(m,'L',(-.2,.35,.3)); ANIM.append((m['head'],lambda t:setattr(m['head'],'rotation_euler',(.05,0,.5*ease((t-.9)/.5))))) 
     q=marine(SK[0],HR[0],'#59643e',False,False,('legL',),loc=(.42,-1.12,0),rot=.65,h=1.7); seat(q,0); reach(q,'R',(.2,.32,.1)); ANIM.append((q['armL'],lambda t:reach(q,'L',V((-.25,.25,.1)).lerp(V((-.2,.52,.42)),ease((t-1.4)/.6))))); still(q,'foreL')
@@ -194,9 +194,9 @@ def s08():
     s=reset({**MORN,'fogd':40,'ao':.3,'sun':(-.65,.35,.55)}); ground(100,('#80764e','#6b8b45','#5f7f3e')); D=dog(loc=(.22,.1,0),rot=pi/2+.42); H_=D['head']
     def k(t): return ease((t-.55)/.22)
     ANIM.append((H_,lambda t:setattr(H_,'rotation_euler',(-.10+.26*k(t),0,-.25+.95*k(t)+.02*math.sin(t*23)*k(t))))); ANIM.append((D['root'],lambda t:setattr(D['root'],'location',(.22,.1,-.02*k(t))))); ANIM.append((D['tail'],lambda t:setattr(D['tail'],'rotation_euler',(-.55*k(t),0,.3*math.sin(t*9)*(1-k(t)))))); D['FL'].rotation_euler=(.12,0,0)
-    J=marine(SK[2],HR[1],loc=(-.55,1.15,0),rot=pi+.1); kneel(J); still(J,'head'); L=mat('#5b4a33'); tube((-.50,.80,.95),(.18,.10,.66),.011,.011,L,None,4)
-    C=capers('#59643e',loc=(.95,2.9,0),rot=pi-.12); ANIM.append((C['foreL'],lambda t:reach(C,'L',V((-.17,.36,.05)).lerp(V((-.42,.14,.86)),ease((t-1.35)/.35)),(-1,.1,-.3)))); still(C,'armL'); C['gun'].location=(.16,.24,.10); C['gun'].rotation_quaternion=V((-.25,.6,-.75)).to_track_quat('Y','Z')
-    M=marine(SK[1],HR[2],loc=(-1.25,4.2,0),rot=pi+.1); jungle(wall(8,-9,9,8,6,(6,9),rows=2,dy=3),6); B=Batch(); rd=random.Random(6)
+    J=marine(SK[2],HR[1],loc=(.62,1.25,0),rot=pi-.05); kneel(J); still(J,'head'); L=mat('#5b4a33'); tube((.50,.88,.95),(.24,.12,.66),.011,.011,L,None,4)
+    C=capers('#59643e',loc=(-.72,2.5,0),rot=pi+.12); ANIM.append((C['foreL'],lambda t:reach(C,'L',V((-.17,.36,.05)).lerp(V((-.42,.14,.86)),ease((t-1.35)/.35)),(-1,.1,-.3)))); still(C,'armL'); C['gun'].location=(.16,.24,.10); C['gun'].rotation_quaternion=V((-.25,.6,-.75)).to_track_quat('Y','Z')
+    M=marine(SK[1],HR[2],loc=(1.55,4.4,0),rot=pi-.1); jungle(wall(8,-9,9,8,6,(6,9),rows=2,dy=3),6); B=Batch(); rd=random.Random(6)
     for x,y in ((-2.3,.8),(2.3,1.2),(-2.7,3),(2.7,3.4),(-2,5.4),(1.9,5.8),(-3.5,-.3),(3.4,0)): leafy(B,(x,y,0),rd.uniform(.9,1.6),rd)
     B.done(); tallgrass(1300,-4,4,-1.4,6,.35,3,('#6f9a4a','#7faa55','#5f8a40'),skip=lambda x,y:abs(x)<.9)
     return lambda t:aim(s.camera,V((.62-.10*t,-2.55+.20*t,.72)),V((.02,.6,.88)),31,.01)
@@ -290,14 +290,14 @@ def s16():   # he stands by the door until the others are in
     for K_,y,ph in ((a,-.98,0),(b,-.48,2.2)): march(K_,lambda t,y=y:(4.9-1.05*t,y-.35,0,pi/2),1.0,ph,.3)
     reach(a,'L',(-.20,.26,.10)); reach(a,'R',(.52,.10,.32),(.5,-.6,-.6)); reach(b,'L',(-.50,-.02,.50),(-.2,-.8,-.4)); reach(b,'R',(.2,.26,.0))
     c=marine(SK[2],HR[2],None,False,False,(),parent=H,loc=(.55,-.35,0),rot=-pi/2,h=1.6); bush=ico(.165,mat('#5b6648'),c['head'],(0,-.01,.045),2,scale=(1,1.06,.95)); kneel(c,.93,-.45); ANIM.append((c['body'],lambda t:(reach(c,'R',(.22,.50+.05*math.sin(t*3),.20)),reach(c,'L',(-.22,.50+.05*math.sin(t*3+1),.20))))); still(c,'armL','armR','foreL','foreR')
-    H.rotation_euler=(0,0,0); ANIM.append((H,lambda t:setattr(H,'location',(0,0,.012*math.sin(t*41))))); rain((3.4,-.5,2.6),(3,8,7),330).rotation_euler=(0,0,pi/2)
+    H.rotation_euler=(0,0,0); ANIM.append((H,lambda t:setattr(H,'location',(0,0,.012*math.sin(t*41))))); rain((3.6,-.5,2.6),(8,4,7),330).rotation_euler=(0,0,pi/2)
     return lambda t:aim(s.camera,V((7.9-.25*t,-3.1+.32*t,1.65))+shake(t,.05,8),V((1.2,-.35,1.62)),29,.0)
 def s17():   # the wheel, first try
     h=HIT2-T['s17'][0]; s=lz(); H=h34(); z=lambda t:heave(t,h,.75,1.05,.25,.20); ANIM.append((H,lambda t:(setattr(H,'location',(0,0,z(t))),setattr(H,'rotation_euler',(.0,.03*math.sin(t*3)*min(1,z(t)*3),0))))); crew(H,3)
-    tallgrass(3600,-3,6,-4,8,.55,2,('#6d8852','#7b9660','#5d7848','#93a874'),skip=lambda x,y:(x-1.85)**2+(y-2.6)**2<.35 or (x>2.6 and -1.5<y<2.2),wash=lambda t:(0,0,1.25)); disc(None,(1.85,2.6,.09),(0,0,1),.62,mat('#6f8296'),9); splash((1.85,2.55,.08),h,40,3,3.4); rain((4,1.5,1.6),(3,6,6),300,w=.005).rotation_euler=(0,0,pi/2)
+    tallgrass(3600,-3,6,-4,8,.55,2,('#6d8852','#7b9660','#5d7848','#93a874'),skip=lambda x,y:(x-1.85)**2+(y-2.6)**2<.35 or (x>2.6 and -1.5<y<2.2),wash=lambda t:(0,0,1.25)); disc(None,(1.85,2.6,.09),(0,0,1),.62,mat('#6f8296'),9); splash((1.85,2.55,.08),h,40,3,3.4); rain((2.9,1.5,1.6),(6,2.4,6),300,w=.005).rotation_euler=(0,0,pi/2)
     return lambda t:aim(s.camera,V((5.7,.10+.10*t,.62))+shake(t,(.30*math.exp(-(t-h)*5)) if t>h else .035,13),V((1.6,2.05,1.15+.30*max(0,z(t)))),30,.02)
 def s18():
-    z=lambda t:-.0; s,e=cabin(IN); outside(z,lambda t:.02*math.sin(t*2.6)); rain((4.2,0,.6),(3,7,7),220,slant=.1).rotation_euler=(0,0,pi/2); J=capers(pack=False,rifle=False,bandage=('armL','legR'),h=1.72); lunge(J,.05,(),-.05,.72)
+    z=lambda t:-.0; s,e=cabin(IN); outside(z,lambda t:.02*math.sin(t*2.6)); rain((3.0,0,.6),(7,2.6,7),260,slant=.1).rotation_euler=(0,0,pi/2); J=capers(pack=False,rifle=False,bandage=('armL','legR'),h=1.72); lunge(J,.05,(),-.05,.72)
     m=marine(SK[1],HR[1],None,False,False,('head',),loc=(.50,1.22,0),rot=2.6,h=1.7); seat(m,0); ANIM.append((m['armR'],lambda t:reach(m,'R',V((.25,.25,.1)).lerp(V((.05,.55,.45)),ease((t-.8)/.5))))); still(m,'foreR'); reach(m,'L',(-.2,.3,.05)); m['head'].rotation_euler=(0,0,-.2)
     return lambda t:aim(s.camera,V((-1.05+.20*t,-1.05+.10*t,1.42))+shake(t,.03,7),V((1.05,.20,.92)),22,-.05)
 def doorway(t0,hands=1,z=lambda t:0,men=3,seed=4,again=False):
@@ -321,16 +321,16 @@ def doorway(t0,hands=1,z=lambda t:0,men=3,seed=4,again=False):
     else: crew(H,2,2,-.45)
     return s,H,J
 def s18b():
-    s,H,J=doorway(.55); rain((1.75,-1,2.4),(.9,6,6),190,w=.004).rotation_euler=(0,0,pi/2); return lambda t:aim(s.camera,V((5.0-.35*t,-1.95+.2*t,1.75))+shake(t,.05,8),V((.75,-.68,1.80)),41,-.02)
+    s,H,J=doorway(.55); rain((1.7,-1,2.4),(6,1.1,6),190,w=.004).rotation_euler=(0,0,pi/2); return lambda t:aim(s.camera,V((5.0-.35*t,-1.95+.2*t,1.75))+shake(t,.05,8),V((.75,-.68,1.80)),41,-.02)
 def s19():   # second try, wide and low
     h=HIT3-T['s19'][0]; s=lz(seed=9); H=h34(); z=lambda t:heave(t,h,.95,1.9,.12,.30); crew(H,4); ANIM.append((H,lambda t:(setattr(H,'location',(0,0,z(t))),setattr(H,'rotation_euler',(-.05*min(1,max(0,z(t))),.07*math.sin(t*4.4)*min(1,max(0,z(t))),2.35+.03*math.sin(t*2)))))) 
     tallgrass(4200,-12,12,-14,10,.8,2,('#6d8852','#7b9660','#5d7848','#93a874'),skip=lambda x,y:(x+1)**2+(y+15)**2<10,wash=lambda t:(0,0,1.6)); [splash((x,y,.1),h,26,i,3.6) for i,(x,y) in enumerate(((-3.1,-.6),(-.4,-3.0)))]; rain((0,-9,3.5),(12,6,9),420)
     return lambda t:aim(s.camera,V((-1.2+.5*t,-14.6,1.0))+shake(t,(.60*math.exp(-(t-h)*3.6)) if t>h else .06,12),V((0,0,2.75+.25*max(0,z(t)))),28,.03)
 def s20():
-    s,H,J=doorway(1.25,2,seed=6); rain((1.75,-1,2.4),(.9,6,6),190,w=.004,seed=5).rotation_euler=(0,0,pi/2); return lambda t:aim(s.camera,V((4.5-.42*t,-.25-.16*t,1.45+.06*t))+shake(t,.04,8),V((.72,-.68,1.86)),36,.03)
+    s,H,J=doorway(1.25,2,seed=6); rain((1.7,-1,2.4),(6,1.1,6),190,w=.004,seed=5).rotation_euler=(0,0,pi/2); return lambda t:aim(s.camera,V((4.5-.42*t,-.25-.16*t,1.45+.06*t))+shake(t,.04,8),V((.72,-.68,1.86)),36,.03)
 def s21():   # the wheel again. This time it goes
     s=lz(seed=4); H=h34(); z=lambda t:.30*ease((t-.35)/.8)+1.15*max(0,t-1.0)**2.0; ANIM.append((H,lambda t:(setattr(H,'location',(0,.55*max(0,t-1.4)**2,z(t))),setattr(H,'rotation_euler',(-.05*ease((t-1.2)/1),.02*math.sin(t*3),0))))); crew(H,3)
-    tallgrass(3600,-3,6,-4,8,.55,2,('#6d8852','#7b9660','#5d7848','#93a874'),skip=lambda x,y:(x-1.85)**2+(y-2.6)**2<.35 or (x>2.6 and -1.5<y<2.2),wash=lambda t:(0,0,1.25*(1-.6*ease((t-1.4)/1.4)))); disc(None,(1.85,2.6,.09),(0,0,1),.62,mat('#6f8296'),9); rain((4,1.5,2.4),(3,6,8),300,w=.005).rotation_euler=(0,0,pi/2)
+    tallgrass(3600,-3,6,-4,8,.55,2,('#6d8852','#7b9660','#5d7848','#93a874'),skip=lambda x,y:(x-1.85)**2+(y-2.6)**2<.35 or (x>2.6 and -1.5<y<2.2),wash=lambda t:(0,0,1.25*(1-.6*ease((t-1.4)/1.4)))); disc(None,(1.85,2.6,.09),(0,0,1),.62,mat('#6f8296'),9); rain((2.9,1.5,2.4),(7,2.4,8),300,w=.005).rotation_euler=(0,0,pi/2)
     rd=random.Random(2)
     for i in range(9):
         o=ico(.022,mat('#c3d0dc'),None,sub=1); a,ph=rd.uniform(0,6.28),rd.random()*.6; ANIM.append((o,lambda t,o=o,a=a,ph=ph:(lambda u:(setattr(o,'location',(1.85+.35*math.cos(a),2.6+.35*math.sin(a),z(t-u)+.05-4.9*u*u)),setattr(o,'scale',(1,)*3 if z(t-u)+.05-4.9*u*u>.05 and t>.5 else (.0001,)*3)))((t+ph)%.6)))
@@ -377,7 +377,7 @@ def s25():   # the same grass, the same weight, from the place he would have sto
     for i,(y,r,sd,tx) in enumerate(((.12,-pi/2-.9,'R',-.24),(-1.25,-pi/2+.9,'L',.24))):
         m=marine(SK[(i*3)%4],HR[i+1],None if i else '#59643e',False,False,(('armR',),('head',))[i],parent=H,loc=(.34,y,0),rot=r,h=1.55); kneel(m,.93,-.2); bpy.context.view_layer.update(); M=m['body'].matrix_world.inverted()@J['body'].matrix_world; reach(m,sd,M@V((tx,.0,.46)),(1 if sd=='R' else -1,0,-.5)); reach(m,'L' if sd=='R' else 'R',((-.2 if sd=='R' else .2),.28,.1))
     tallgrass(4600,-11,12,-13,12,.8,2,('#6d8852','#7b9660','#5d7848','#93a874'),skip=lambda x,y:abs(x+.6)<.8+.12*(-y) and y<-3.2,wash=lambda t:(0,0,1.4)); rain((0,-3.0,3),(10,2.6,9),420)
-    return lambda t:aim(s.camera,V((-1.5+.20*t,-5.2-1.15*t,1.75-.05*t))+shake(t,.05,7),V((-.62+.10*t,0,1.98+.16*t)),33,.015)
+    return lambda t:aim(s.camera,V((-1.5+.20*t,-5.2-.80*t,1.75-.05*t))+shake(t,.05,7),V((-.62+.10*t,0,1.98+.16*t)),33,.015)
 def s26():
     s=away(); sun_disc(46,1100,.10,.22); H=h34(); crew(H,3); J=capers(pack=False,rifle=False,bandage=('armL','legR'),parent=H,loc=(.62,-.75,0),rot=-pi/2,h=1.6); seat(J,.80); J['root'].location.z=.93-.80; pose(J,legL=1.5,shinL=-1.35,legR=1.45,shinR=-.9,body=.05); reach(J,'R',(.22,.30,.02)); reach(J,'L',(-.22,.30,.02))
     m=marine(SK[0],HR[1],'#59643e',False,False,('head',),parent=H,loc=(.36,-.22,0),rot=-pi/2-.5,h=1.58); kneel(m,.93,-.1); bpy.context.view_layer.update(); M=m['body'].matrix_world.inverted()@J['body'].matrix_world; reach(m,'R',M@V((-.24,-.03,.47)),(1,0,-.5)); reach(m,'L',(-.2,.28,.1))

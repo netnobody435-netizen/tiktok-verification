@@ -508,7 +508,7 @@ def rain(c=(0,0,0),size=(8,8,7),n=420,v=11,slant=.12,col='#c3d0dc',w=.006,L=.5,s
     for i in range(n):
         x,y,z=rd.uniform(-X/2,X/2),rd.uniform(-Y/2,Y/2),rd.uniform(0,Z)
         for k in (0,1): Q.append(((x+slant*(z+k*Z),y,z+k*Z),(w,0,0),(slant*L/2,0,L/2)))
-    o=quads(Q,mat(col,emit),None,'rain'); o.visible_shadow=False; c=V(c)-V((0,0,Z/2)); ANIM.append((o,lambda t:setattr(o,'location',c+V((-slant*((v*t)%Z),0,-((v*t)%Z)))))); return o
+    o=quads(Q,mat(col,emit),None,'rain'); o.visible_shadow=False; c=V(c)-V((0,0,Z/2)); ANIM.append((o,lambda t:setattr(o,'location',c+Matrix.Rotation(o.rotation_euler.z,3,'Z')@V((-slant*((v*t)%Z),0,-((v*t)%Z)))))); return o
 def letters(s,size,m,parent=None,loc=(0,0,0),rot=(pi/2,0,0),font='/usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf'):
     """flat painted lettering as a mesh, centred"""
     cu=bpy.data.curves.new('txt','FONT'); cu.body=s; cu.size=size; cu.align_x='CENTER'; cu.align_y='CENTER'
