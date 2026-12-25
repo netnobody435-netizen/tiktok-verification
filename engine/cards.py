@@ -21,7 +21,10 @@ if 'CARD' in os.environ:
     GOLD='#FFCC38'   # manim has its own GOLD
     config.frame_width=9; config.frame_height=16
     kind,kw,D=json.loads(os.environ['CARD'])
-    def T(s,size,c=WHITE_): return Text(s,font='Anton',font_size=size,color=c,stroke_width=0).set_stroke(INK,width=size/9,background=True)
+    def T(s,size,c=WHITE_):
+        t=Text(s,font='Anton',font_size=size,color=c,stroke_width=0).set_stroke(INK,width=size/9,background=True)
+        for m in t.family_members_with_points(): m.joint_type=LineJointType.ROUND   # no spikes on a 4 or an M
+        return t
     class Card(Scene):
         def construct(self): self.left=D; getattr(self,kind)(**kw); self.hold(.3); self.play(*[FadeOut(m) for m in self.mobjects],run_time=.3)
         def play(self,*a,**k): super().play(*a,**k); self.left-=k.get('run_time',1)
