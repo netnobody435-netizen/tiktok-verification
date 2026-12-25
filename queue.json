@@ -107,10 +107,15 @@
    "war": "WWII",
    "url": "https://www.purpleheartmission.org/stories-of-valor/world-war-ii-us-navy-seaman-first-class-luther-isom",
    "hook": "Killed aboard USS Arizona",
-   "status": "making",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": ""
+   "status": "scheduled",
+   "scheduled_for": "2027-01-01T18:00:00-05:00",
+   "post_ids": {
+    "metricool_tiktok": 485460519,
+    "uuid_tiktok": "4763785063341182512",
+    "metricool_youtube": 485460537,
+    "uuid_youtube": "2485411943778242027"
+   },
+   "notes": "73.4 s. December was at its 20 posts (18 published, 2 waiting), so first free January slot. The next free slot is 2 January 10:00 ET."
   },
   {
    "slug": "capers",

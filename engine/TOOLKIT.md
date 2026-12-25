@@ -53,3 +53,10 @@ This branch is public. Do not commit any file from the seven repos to it.
 - Changing how a name is spoken moves every later line. Adjust that line's gap by the same amount and the finished frames still fit.
 - The whole film rendered in about an hour (2 to 3 s a frame).
 - 2026-12-25: Metricool had no view counts yet for the 24 December posts.
+
+## Learned while making Isom (2026-12-25)
+- New models in stories/isom/story.py, call with `lib('isom')`: `porch` (one house, seasons, day or night), `arizona` (1941 battleship), `launch`, `sailor`, `luke` bust with `gob` hat, `engine_` and `car` (steam train), `envelope`, calendar `leafp`, `headstone`, `section`, `mourner`, `bicycle`.
+- Research, script, scenes, render and checks took about 75 minutes in all; the render about 45 (1 to 1.5 s a frame).
+- `captions.py` now gives a number the time it takes to say it, when it is in `SAY`.
+- A sound hit in the middle of a line masks the voice: keep it under half strength there.
+- 2026-12-25 06:20 ET: Metricool still had no view counts for the 23 to 25 December posts.
