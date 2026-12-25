@@ -204,8 +204,8 @@
    "name": "Carl Pio Parlatore",
    "war": "Vietnam",
    "url": "https://www.purpleheartmission.org/stories-of-valor/us-air-force-carl-pio-parlatore-vietnam",
-   "hook": "F-4 backseat pilot at Cam Ranh Bay, September 1968",
-   "status": "todo",
+   "hook": "Hung in a tree under fire, used as bait; the helicopter that came for him crashed",
+   "status": "making",
    "scheduled_for": null,
    "post_ids": {},
    "notes": "Hook from the list page only; read the story first."
@@ -216,10 +216,10 @@
    "war": "WWII",
    "url": "https://www.purpleheartmission.org/stories-of-valor/army-pfc-denzil-biles",
    "hook": "Anzio, February 1944",
-   "status": "todo",
+   "status": "skipped",
    "scheduled_for": null,
    "post_ids": {},
-   "notes": "Hook from the list page only; read the story first."
+   "notes": "Too thin: the page gives no unit, date, place or injury, only \"wounded at Anzio\" (2026-12-25)."
   },
   {
    "slug": "loren-anderson",
