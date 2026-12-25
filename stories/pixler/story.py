@@ -181,7 +181,7 @@ def hesco(x,y,n,rot=0,h=1.9):
 def lamp(x,y,h=7,face=(0,-1),size=.34):
     tube((x,y,0),(x,y,h),.09,.06,mat('#4a4a50'),None,6); d=V((face[0],face[1],-.45)); q=box((1.1,.18,size*1.5),mat('#4a4a50'),None,(x,y,h)); [disc(None,(x+a,y+face[1]*.12,h),d,size*.55,mat('#fff3c4',1.25,1,False),9) for a in (-.32,.32)]
 def iraqi(i,loc=(0,0,0),rot=0,arms='rifle'):
-    J=L_().trooper(('#b49a70','#8f7350','#c9b48c'),'#6f6a4c',('#b98258','#a8734c','#c48f64')[i%3],'#1d1612',(1.74,1.78,1.70)[i%3],loc,rot,i+9,False,True,arms); box((.05,.012,.011),mat('#1d1612'),J['head'],(0,.136,-.043)); return J
+    J=L_().trooper(('#b49a70','#8f7350','#c9b48c'),'#6f6a4c',('#b98258','#a8734c','#c48f64')[i%3],'#1d1612',(1.74,1.78,1.70)[i%3],loc,rot,i+9,False,True,arms); return J
 def point(J,rot=0):   # rifle levelled
     for o in list(J['body'].children):
         if o.name.startswith('rifle'): o.location=(.08,.36,.40); o.rotation_euler=(0,0,.02)
@@ -259,8 +259,8 @@ def convoy(v,y0=0,n=4,dust_=True,parent=None):
         else: r=L.humvee(parent=parent)
         moves(r,lambda t,i=i:(0,y0-i*13+v*t,.01*math.sin(t*15+i))); R.append(r)
         if dust_:
-            for k in range(7):
-                o=ico(1,mat(('#e2c99c','#d6ba8a')[k%2]),parent,sub=1,jit=.2,seed=k+i*9); ph=k/7; on(o,lambda t,o=o,i=i,ph=ph:(lambda a:(setattr(o,'location',(math.sin(ph*30)*1.3,y0-i*13-3.4+v*t-a*7,.4+1.0*a)),setattr(o,'scale',((.25+1.3*a)*(1-a)**.6,)*3)))((t*.8+ph)%1))
+            for k in range(11):
+                o=ico(1,mat(('#e2c99c','#d6ba8a')[k%2]),parent,sub=1,jit=.2,seed=k+i*9); ph=k/11; on(o,lambda t,o=o,i=i,ph=ph:(lambda a:(setattr(o,'location',(math.sin(ph*30)*1.3,y0-i*13-3.4+v*t-a*7,.15+.45*a)),setattr(o,'scale',((.12+.55*a)*(1-a)**.6,)*3)))((t*.8+ph)%1))
     return R
 def s08():
     L=L_(); s=L.farm({**IRAQ,'ao':1.0,'fogd':330},62); L.poles(7.5,-30,8); convoy(6.5,8); box((900,46,.3),mat('#8fb0ac'),None,(0,210,.1)); [palm((x*9-60,182+(x%3)*4,0),8+x%3,x,sway=.03) for x in range(14)]
@@ -297,7 +297,7 @@ def s12b():   # the gunship comes in low over him
     return lambda t:aim(s.camera,V((0,1.0,1.5))+shake(t,.03,6),V((-.2+1.6*ease(t/2),30,7.6-3.4*ease(t/2.1))),27,.0)
 def s13():   # loaded into another one
     L=L_(); s=L.farm({**EVE,'fogd':170},50,dense=.8); v=4.4; B=bradley(lambda t:v*t); moves(B['root'],lambda t:(0,5+v*t,.012*math.sin(t*16)))
-    for k in range(12): o=ico(1,mat(('#c9a692','#b8937f')[k%2]),None,sub=1,jit=.2,seed=k); ph=k/12; on(o,lambda t,o=o,ph=ph:(lambda a:(setattr(o,'location',(math.sin(ph*40)*1.4,1.6+v*t-a*4.2,.25+.5*a)),setattr(o,'scale',((.08+.26*a)*(1-a)**.6,)*3)))((t*.7+ph)%1))
+    for k in range(0): o=ico(1,mat(('#c9a692','#b8937f')[k%2]),None,sub=1,jit=.2,seed=k); ph=k/12; on(o,lambda t,o=o,ph=ph:(lambda a:(setattr(o,'location',(math.sin(ph*40)*1.4,1.6+v*t-a*4.2,.25+.5*a)),setattr(o,'scale',((.08+.26*a)*(1-a)**.6,)*3)))((t*.7+ph)%1))
     disc(None,(-60,420,45),(0,-1,0),22,mat('#fff0c4',1.05,1,False),28).visible_shadow=False; smoke_(-34,150,60,8)
     return lambda t:aim(s.camera,V((-3.4+.35*t,-4.2+v*t*.92,1.7))+shake(t,.02,6),V((.2,8+v*t,1.75)),32,.0)
 def s13b():   # the ground opens under its side
