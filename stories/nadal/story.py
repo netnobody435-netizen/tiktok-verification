@@ -295,7 +295,7 @@ def wall(t0,x=(-16,16),y=(8,12),n=70,h=9,seed=2,grow=1.1,r=(1.6,3.2),start=0):
         ANIM.append((o,fn))
 def fire_smoke(pts,seed=1,col=('#cdb692','#bda684','#d8c4a0')):
     """thin battle smoke far off, opaque facets"""
-    for i,p in enumerate(pts): column(p,9,1.5,9,seed+i,col,lean=(.6,0),speed=.10,fire=False)
+    for i,p in enumerate(pts): column(p,13,2.1,30,seed+i,col,lean=(.45,0),speed=.07,fire=False)
 def field(look,far=60,trees=16,n=2300,fl=True,seed=2,keep=(),r=1.0,flash_on=lambda t:1,h=1.2,mtn=True,clear=()):
     """open elephant grass in front of the tree line. keep = spots where the grass is trodden down"""
     s=reset(look); ground(170,lambda x,y:-.02,n=46); rd=random.Random(seed); sk=lambda x,y:rd.random()<(max(0,y)/far)**.6*.7 or any((x-a)**2+(y-b)**2<r*r for a,b in keep) or lane(clear)(x,y); low(clear)
@@ -392,7 +392,7 @@ def s08():
     tracers([(-5,60,1.8),(3,60,1.4),(10,61,1.8)],(0,-3,1.0),10,.34,.14,3,spread=3)
     for i,(x,y,q) in enumerate(((-.8,1.0,.3),(.9,1.5,.85),(-.3,1.9,1.3),(1.2,.2,1.75),(-1.0,.2,2.1))): dirt((x,y,cz(x,y)),q,i,12,1.5)
     sway([(-1.7,2.7),(1.6,2.8),(.4,3.0),(-.6,2.9),(2.5,2.6)],1.3,z=cz)
-    return lambda t:aim(s.camera,V((-.75+.10*t,-1.75+.22*t,-.18-.10*t))+shake(t,.03,6),V((.15,1.7,-.62)),30,-.03)
+    return lambda t:aim(s.camera,V((-.75+.10*t,-1.75+.22*t,-.05-.10*t))+shake(t,.03,6),V((.12,1.7,-1.55)),31,-.03)
 def crawl(J,x0,y0,yaw,sp=.75,ph=0,rate=1.5):
     d=V((-math.sin(yaw),math.cos(yaw),0))
     def fn(t):
@@ -410,14 +410,14 @@ def s09():
     tracers([(-18,60,1.8),(-3,60,1.4),(10,61,1.8)],(-2,-3,.55),12,.34,.12,3,spread=3.5)
     for i,(x,y,q) in enumerate(((-2.4,1.7,.4),(-.6,1.9,1.1),(-3.0,1.5,1.7),(.2,1.7,2.4),(-1.0,1.5,3.1),(.6,1.6,3.7))): dirt((x,y,cz(x,y)),q,i,12,1.4)
     sway([(-1.0,2.7),(.6,2.8),(-2.6,2.7),(1.6,2.6)],1.25,z=cz)
-    return lambda t:aim(s.camera,V((2.6+.62*t,-.85,-.42+.03*t))+shake(t,.03,6),V((-1.6+.72*t,.25,-.42)),32,.03)
+    return lambda t:aim(s.camera,V((2.6+.62*t,-.85,-.42+.03*t))+shake(t,.03,6),V((-1.6+.72*t,.25,-1.12)),32,.03)
 def s10():
     h=HIT1-T['s10'][0]; s=creek(FIGHT,seed=6,near=False); N,G=crawlers(.9,.22); fire_smoke([(-12,46,0)])
     pixel_fx('explosions/dirt-explosion',(-.7,2.9,-.05),.20,h,(-.4,-1),speed=1.5); chunks((-.7,2.8,0),h,3,18,7,.13); puffs((-.7,2.7,0),h,18,2.2,.9,('#c9a878','#b8946a','#a37f58'),2,(.9,1.6),(.15,.42))
     pixel_fx('explosions/dirt-explosion',(-4.6,1.9,-.4),.17,h+.72,(-.2,-1),speed=1.5); chunks((-4.6,1.9,-.3),h+.72,5,14,6,.12); puffs((-4.6,1.8,-.3),h+.72,12,2,1,('#c9a878','#b8946a','#a37f58'),4,(.9,1.5),(.15,.38))
     g=empty('grenade'); tube((0,0,-.05),(0,0,.05),.035,.035,mat('#4a4f3a'),g,6); tube((0,0,-.05),(0,0,-.2),.016,.016,mat('#a98a5a'),g,5); g.scale=(1.6,)*3; a,c=V((-3.5,10.5,.8)),V((-.7,2.9,-.05)); spin(g,lambda t:(setattr(g,'location',a.lerp(c,min(1,(t+.25)/(h+.25)))+V((0,0,2.4*math.sin(pi*min(1,(t+.25)/(h+.25)))))),setattr(g,'rotation_euler',(t*14,t*5,0)),setattr(g,'scale',(1.6,)*3 if t<h else (.0001,)*3)))
     k=lambda t:(.35*math.exp(-(t-h)*3.2) if t>h else 0)+(.25*math.exp(-(t-h-.72)*3.2) if t>h+.72 else 0)
-    return lambda t:aim(s.camera,V((4.3+.1*t,-1.05,-.10))+shake(t,.02+k(t),14),V((-.7,1.1,-.12)),29,-.03)
+    return lambda t:aim(s.camera,V((4.3+.1*t,-1.05,-.10))+shake(t,.02+k(t),14),V((-.7,1.1,-.95)),29,-.03)
 def chunks(loc,t0,seed,n=14,sp=8,sz=.15,cols=('#98683f','#a9774a','#7e5434')):
     rd=random.Random(seed)
     for i in range(n):
@@ -523,7 +523,7 @@ def s17b():
     s=reset({**FIGHT,'sun':(-.8,.5,.28),'sunp':3.1,'ao':.25}); ground(60,lambda x,y:-.02,n=40); blades(scatter(420,-4,4,.9,9,3),GR,1.1,.035,3); blades(scatter(90,-3,3,-.9,.8,4,lambda x,y:abs(x)<.95),GR,.8,.03,4); treeline(36,-24,24,12,4,(8,12))
     e=prc25(None,(-.12,.25,.13),.95); e.rotation_euler=(-pi/2+.12,0,.55); e.scale=(1.15,)*3; h=handset(None,(.42,-.12,.05),(pi/2,.3,1.0),1.25); cord([(.0,.55,.16),(.22,.62,.05),(.40,.40,.03),(.30,.14,.03),(.48,.0,.05)],None,.010); lone_helmet((.52,.72,.14),1.0)
     sway([(.85,.55),(-.98,.15),(1.05,1.1),(-.3,1.25),(.35,1.3),(-1.2,.95),(.75,-.35)],.95,w=.035,amt=.10)
-    return lambda t:aim(s.camera,V((.10+.05*t,-1.62-.10*t,.80+.02*t)),V((.08,.38,.05)),36,0)
+    return lambda t:aim(s.camera,V((.10+.05*t,-1.62-.10*t,.80+.02*t)),V((.08,.38,-.10)),36,0)
 def s18():
     s=field({**FIGHT,'fogd':95},seed=11,far=52,clear=((-1.2,-4.5,.1,.3,1.25),(.4,-4,.1,0,1.0)),keep=((0,0),(-1.6,1.2),(1.7,.8),(2.9,2.2),(-3,2.6)),r=.9); fire_smoke([(-12,30,0),(10,34,0)])
     N=gi((0,0,0),pi-.35,1,bay=True,skin=NAD); kneel(N,-.22); N['rifle'].location=(.16,.26,.05); N['rifle'].rotation_euler=(.9,0,.3); M=Matrix.LocRotScale(V((.16,.26,.05)),Euler((.9,0,.3)),None); reach(N,'R',M@V((0,-.01,-.02)),(1,-.2,-1))
@@ -642,3 +642,7 @@ SOURCE=(73.8,'SOURCE: NATIONAL PURPLE HEART HONOR MISSION')
 HITS=[(HIT1,2),(HIT2,3)]
 FLASHES=[(HIT2,.12)]
 INSERTS=[(66.95,69.3,'number',dict(to=79,label='AMERICANS KILLED AT X-RAY'))]
+def _lean(f):   # same picture, less render time
+    def g(): c=f(); lean(); return c
+    return g
+for _n in T: globals()[_n]=_lean(globals()[_n])
