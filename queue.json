@@ -148,10 +148,10 @@
    "war": "WWII/Korea/Vietnam",
    "url": "https://www.purpleheartmission.org/stories-of-valor/wwii-korea-vietnam-cmsgt-john-d-oliver",
    "hook": "Wounded on a 1944 bombing mission",
-   "status": "making",
+   "status": "skipped",
    "scheduled_for": null,
    "post_ids": {},
-   "notes": ""
+   "notes": "Too thin: one short paragraph without date, unit, place or injury, and no independent source found (2026-12-25)."
   },
   {
    "slug": "craig",
@@ -188,8 +188,8 @@
    "name": "Ross Pixler",
    "war": "GWOT",
    "url": "https://www.purpleheartmission.org/stories-of-valor/ross-pixler-captain-united-states-army",
-   "hook": "Saved a friend on a mountain at 18",
-   "status": "todo",
+   "hook": "Dropped at night with no weapon, he walks back to his men by the stars",
+   "status": "making",
    "scheduled_for": null,
    "post_ids": {},
    "notes": ""
