@@ -52,9 +52,9 @@ def join(J,f): on(J['body'],lambda t:f(t)); [on(J[n],lambda t:None) for n in ('r
 SUIT='#66704a'; SKC='#dba27b'; HRC='#3c2a1d'; ODH='#59623f'; SKS=('#c98f68','#e0ae88','#8a5a3c','#d9a27c')
 # ---------------------------------------------------------------- looks: a blue humid day in the air, late gold at the crater, evening at the end
 AIR=dict(sun=(-.55,-.45,.62),sunc='#fff0cf',sunp=2.7,amb_up='#a9c4d8',amb_dn='#6f7a62',fog='#d7e2cc',fogd=700,sky_top='#3f86c0',sky_hor='#e9ead0',sky_bot='#d7e2cc',ao=2)
-PIT=dict(sun=(-.62,-.42,.50),sunc='#ffdca2',sunp=2.9,amb_up='#9dabc4',amb_dn='#7c6650',fog='#e6cb9c',fogd=170,sky_top='#6c94b8',sky_hor='#f7ddae',sky_bot='#e6cb9c',ao=.9)
-NEAR={**PIT,'ao':.4}
-DUST=dict(sun=(-.62,-.42,.50),sunc='#ffd49a',sunp=2.5,amb_up='#b6a68e',amb_dn='#8a6a4c',fog='#dcb584',fogd=60,sky_top='#c9a67a',sky_hor='#ecc896',sky_bot='#dcb584',ao=.9)
+PIT=dict(sun=(-.52,-.55,.86),sunc='#ffdca2',sunp=2.9,amb_up='#9dabc4',amb_dn='#7c6650',fog='#e6cb9c',fogd=170,sky_top='#6c94b8',sky_hor='#f7ddae',sky_bot='#e6cb9c',ao=.9)
+NEAR={**PIT,'ao':.4}; WIDE={**PIT,'fogd':420}
+DUST=dict(sun=(-.52,-.55,.86),sunc='#ffd49a',sunp=2.5,amb_up='#b6a68e',amb_dn='#8a6a4c',fog='#dcb584',fogd=60,sky_top='#c9a67a',sky_hor='#ecc896',sky_bot='#dcb584',ao=.9)
 EVE=dict(sun=(-.50,.70,.27),sunc='#ffbd80',sunp=2.7,amb_up='#8f8ac0',amb_dn='#7c5862',fog='#f3ae82',fogd=420,sky_top='#3f4a86',sky_hor='#ffc68e',sky_bot='#f3ae82',ao=.9)
 DAWN=dict(sun=(.62,-.45,.34),sunc='#ffcf98',sunp=2.7,amb_up='#9aa4cc',amb_dn='#83706c',fog='#e8c4a4',fogd=420,sky_top='#5b7fbc',sky_hor='#ffd9a8',sky_bot='#e8c4a4',ao=.9)
 # ---------------------------------------------------------------- aircraft
@@ -94,7 +94,7 @@ def loh(parent=None,crew=True,spin=1,door=True):
     loft([ring(-1.9,.13,.15,1.27,8),ring(-4.55,.07,.08,1.40,8)],G,None,r,'boom'); _panel([(0,-4.2,1.42),(0,-4.65,1.42),(.62,-5.0,2.25),(.62,-4.65,2.25)],(.02,0,.02),[G],r); _panel([(0,-4.2,1.38),(0,-4.6,1.38),(0,-4.85,.66),(0,-4.5,.66)],(.03,0,0),[G],r); _panel([(0,-4.25,1.44),(0,-4.6,1.44),(-.75,-4.75,1.85),(-.75,-4.45,1.85)],(0,0,.02),[G],r)
     tube((0,-.05,1.9),(0,-.05,2.18),.13,.08,K,r,7); m=empty('rotor',r,(0,-.05,2.2)); tr=empty('tailrotor',r,(-.14,-4.4,1.42))
     for i in range(4): a=pi*i/2; c,q_=math.cos(a),math.sin(a); obj('blade',[(c*.15-q_*.08,q_*.15+c*.08,0),(c*.15+q_*.08,q_*.15-c*.08,0),(c*4.0+q_*.085,q_*4.0-c*.085,.10),(c*4.0-q_*.085,q_*4.0+c*.085,.10)],[(0,1,2,3)],K,None,m)
-    if spin: d=disc(r,(0,-.05,2.24),(0,0,1),4.0,mat('#c9cfc0',.9,.13),28); d.visible_shadow=False; td=disc(r,(-.15,-4.4,1.42),(1,0,0),.64,mat('#c9cfc0',.9,.16),14); td.visible_shadow=False
+    if spin: d=disc(r,(0,-.05,2.24),(0,0,1),4.0,mat('#c9cfc0',.8,.07),28); d.visible_shadow=False; td=disc(r,(-.15,-4.4,1.42),(1,0,0),.64,mat('#c9cfc0',.9,.16),14); td.visible_shadow=False
     box((.03,.10,1.24),K,tr); on(m,lambda t:setattr(m,'rotation_euler',(0,0,23*spin*t+.4))); on(tr,lambda t:setattr(tr,'rotation_euler',(41*spin*t,0,0)))
     if crew:
         for sx in (1,-1): p=empty('pilot',r,(sx*.29,.62,.70)); loft([ring_z(0,.17,.13),ring_z(.36,.19,.13),ring_z(.46,.09,.07)],mat('#5a6440'),None,p); ico(.12,mat(SKS[1]),p,(0,.02,.58),1); ico(.15,mat(ODH),p,(0,-.01,.63),2)
@@ -145,12 +145,12 @@ def place(look,cam=None,trees=True,grass=1500,seed=3,hz=(11,17),r0=19,far=True,f
         if d<RC-.8: return 1+rd.randrange(2)
         if d<RC+2.6: return 2+rd.randrange(2)
         return 4+rd.randrange(2)
-    obj('crater',vs,fs,C,mi); terrain(900,30,1.2,60,('#6f7a40','#7d8648','#66723c'),(0,0,-1.6),seed)
+    obj('crater',vs,fs,C,mi); outer(S/2-.6)
     for i in range(46):   # clods thrown out of the hole
         a=rd.uniform(0,6.28); q=rd.uniform(5,17); x,y=q*math.cos(a),q*math.sin(a); ico(rd.uniform(.10,.34),C[rd.randrange(3)],None,(x,y,zg(x,y)+.05),1,.2,seed=i)
-    for i,(x,y,h) in enumerate(((13.8,6.5,2.6),(9.5,12.4,3.6),(-6,14.2,2.2),(15.2,-3.5,1.9),(3.2,15.4,4.4),(-14.8,8.2,3.0))):   # snapped trunks
+    for i,(x,y,h) in enumerate(((13.8,6.5,2.6),(9.5,12.4,3.6),(15.2,-3.5,1.9),(3.2,15.4,4.4))):   # snapped trunks
         z=zg(x,y)-.3; t=V((x+rd.uniform(-.4,.4),y+rd.uniform(-.4,.4),z+h)); tube((x,y,z),t,.30,.22,mat('#5a4634'),None,7); [tube(t,t+V((rd.uniform(-.2,.2),rd.uniform(-.2,.2),rd.uniform(.4,.9))),.09,.01,mat('#c79a62'),None,4) for _ in range(3)]
-    for a,b in (((8,13.5,.6),(14.5,10.0,.9)),((-7,-13.3,.7),(-12.5,-9.6,.8))): tube(a,b,.32,.2,mat('#5f4a37'),None,7)
+    for a,b in (((8,13.5,.6),(14.5,10.0,.9)),): tube(a,b,.32,.2,mat('#5f4a37'),None,7)
     ca=math.atan2(cam[1],cam[0]) if cam else None
     def skip(x,y):
         d=math.hypot(x,y)
@@ -166,6 +166,17 @@ def place(look,cam=None,trees=True,grass=1500,seed=3,hz=(11,17),r0=19,far=True,f
     bigtree(); 
     if fl: lib('nadal').flashes(fl,3,9,flon,.34)
     return s
+def outer(h):   # everything beyond the square with the crater in it
+    rd=random.Random(2); R=[]; N_=8
+    for q in (h,h+9,h+24,h+60,h+180,h+600):
+        P=[]
+        for a,b in (((-1,-1),(1,-1)),((1,-1),(1,1)),((1,1),(-1,1)),((-1,1),(-1,-1))):
+            for i in range(N_): u=i/N_; P.append((q*(a[0]+(b[0]-a[0])*u),q*(a[1]+(b[1]-a[1])*u),-.06+(rd.uniform(-.2,.2) if q>h else 0)))
+        R.append(P)
+    n=4*N_; vs=[v for P in R for v in P]; fs=[]
+    for k in range(len(R)-1):
+        for i in range(n): a,b,c,d=k*n+i,k*n+(i+1)%n,(k+1)*n+(i+1)%n,(k+1)*n+i; fs+=[(a,b,c),(a,c,d)]
+    obj('outer',vs,fs,[mat(c) for c in ('#6f7a40','#7d8648','#66723c')],lambda p:rd.randrange(3))
 def bigtree():
     B=[mat('#6b5642'),mat('#7a644c'),mat('#5c4a39')]; b=V((TREE.x,TREE.y,zg(TREE.x,TREE.y)-.4)); P=[b,V((-12.7,1.5,4.6)),V((-12.2,1.3,8.6)),V((-12.6,1.7,12.6)),V((-12.2,2.1,15.6))]; R=(.62,.46,.38,.26,.12)
     for i in range(4): tube(P[i],P[i+1],R[i],R[i+1],B[i%2],None,8)
@@ -202,7 +213,15 @@ def hanging(swing=lambda t:(.05*math.sin(t*1.5),.07*math.sin(t*1.15+.6),.25*math
     silk(); return J,p
 def hurt(J,t,head=(.30,0,.0)):   # right arm and right knee do not work
     pose(J,body=(.05,.05,0),head=head,armR=(.04,.05,0),foreR=(.10,0,0),legL=(.22+.05*math.sin(t*1.7),0,0),shinL=(-.35,0,0),legR=(.06,0,-.06),shinR=(-.14,0,.0))
-def shots_(src,dst,n=8,every=.2,seed=1,t0=0,t1=99,spread=1.2,col='#c8ff9a'): lib('nadal').tracers(src,dst,n,.16,every,seed,col,spread,2.6,.028,t0,t1)
+def dmat(c):   # soft two-tone dust: bright ambient, so the shaded side stays light
+    k=('d',c)
+    if k not in MATS:
+        q=dict(LOOK); m=MATS.pop((c,0,1,True),None); LOOK.update(amb_up='#fff6ea',amb_dn='#d9c2ae',ao=0); MATS[k]=mat(c); MATS.pop((c,0,1,True)); LOOK.clear(); LOOK.update(q); MATS.update({(c,0,1,True):m} if m else {})
+    return MATS[k]
+def dust(*a,**k):
+    q=set(bpy.data.objects); puffs(*a,**k); C=[dmat(c) for c in ('#9c7452','#a57c59','#946b4a','#ad8563')]
+    for i,o in enumerate([o for o in bpy.data.objects if o not in q]): o.data.materials[0]=C[i%4]; o.visible_shadow=False
+def shots_(src,dst,n=8,every=.2,seed=1,t0=0,t1=99,spread=1.2,col='#c8ff9a'): lib('nadal').tracers(src,dst,n,.26,every*.7,seed,col,spread,2.4,.05,t0,t1)
 def chips(loc,t0,seed=1,n=12,sp=3.0,sz=.06,cols=('#d9b27c','#c59a62','#6b5a42')):
     rd=random.Random(seed)
     for i in range(n):
@@ -220,42 +239,42 @@ def high(s,k=lambda t:0,d=V((0,0,0)),tgt=V((-2.2,1.5,.6)),sh=lambda t:V((0,0,0))
 def s01():
     s=place(NEAR,None,seed=3,fl=FL); J,p=hanging(); join(J,lambda t:hurt(J,t,(.30-.45*ease((t-.9)/.35),0,-.30*ease((t-1.25)/.3))))
     shots_([(-14,21,2.0),(-4,22,2.0),(4,21,2.4)],(-9.4,-1,5.6),9,.21,3,.1,9,2.6); [chips((-9.0+.5*i,.5,10.3-.2*i),q,i) for i,q in enumerate((.55,1.25,1.95))]; leaves(((-12,-6),(-2,2),(2,10)),14)
-    return lambda t:aim(s.camera,V((-7.0+.35*t,-6.6+.30*t,3.1+.12*t))+shake(t,.05,4),V((-9.2,.6,5.15)),29,.05-.02*t)
+    return lambda t:aim(s.camera,V((-7.2+.35*t,-6.0+.30*t,3.3+.12*t))+shake(t,.05,4),V((-9.15,.6,4.75)),40,.05-.02*t)
 def s02():   # past his shoulder, to the trees they shoot from
     s=place(NEAR,None,seed=3,fl=FL); J,p=hanging(rot=pi+.1); join(J,lambda t:(hurt(J,t,(.05,0,.75-.35*ease(t/.6)))))
     shots_([(-14,21,2.0),(-7,22,2.0),(-1,22,2.2)],(-8.3,-1.2,5.3),8,.17,5,0,9,.8); chips((-10.4,.9,9.6),.35,4,14); chips((-12.3,1.0,6.2),.80,5,16)
-    return lambda t:aim(s.camera,V((-8.2+.12*t,-1.55,5.75))+shake(t,.05,9),V((-9.0,8,4.7)),24,-.03)
+    return lambda t:aim(s.camera,V((-8.35+.12*t,-2.3,5.7))+shake(t,.05,9),V((-8.75,8,4.0)),26,-.03)
 def s03():   # so small, so easy to see
-    s=place(PIT,HV[:2],seed=3,fl=FL,grass=1100); J,p=hanging(); join(J,lambda t:hurt(J,t)); shots_([(-14,21,2.0),(6,21,2.4)],(-8.6,-1,5.6),6,.42,3,0,9,1.6)
+    s=place(WIDE,HV[:2],seed=3,fl=FL,grass=1100); J,p=hanging(); join(J,lambda t:hurt(J,t)); shots_([(-14,21,2.0),(6,21,2.4)],(-8.6,-1,5.6),6,.42,3,0,9,1.6)
     A,B=V((-5.5,-9.5,8.2)),V(HV); return lambda t:aim(s.camera,A.lerp(B,ease(t/2.5)**1.0),V((-9.0,.6,4.6)).lerp(V((-2.2,1.5,.6)),ease(t/2.5)),29,0)
 # ---------------------------------------------------------------- 2. the hunt
 def world(look,seed=6,v=0,far=True):
-    s=reset(look); g=empty('world'); terrain(3200,64,30,210,('#4f7a40','#5b8748','#47703a','#669150','#7d9a52'),(0,600,-120),seed).parent=g; rd=random.Random(seed)
+    s=reset(look); g=empty('world'); terrain(3200,120,26,170,('#4f7a40','#5b8748','#47703a','#669150','#7d9a52'),(0,600,-120),seed).parent=g; rd=random.Random(seed)
     strip(lambda y:60+70*math.sin(y/190),-600,1700,22,13,-108,mat('#9fbfbd'),g)
     if far: ridge(2100,150,'#8fa99a',3,4200,z=-120); ridge(2700,240,'#aabfb4',5,5200,z=-120)
     for i in range(26): cloud(rd.uniform(16,38),seed*50+i,g,(rd.uniform(-380,380),rd.uniform(60,1100),rd.uniform(-62,-26)),mat('#fbf5e6'),6,.4)
     moves(g,lambda t:(0,-v*t,0)); return s
 def s04():
     s=world({**AIR,'fogd':1500,'ao':0},v=62)
-    for i,(x,y,z) in enumerate(((0,34,0),(-13,20,-2.2))): f=f4(seed=2+i,burner=0); moves(f,lambda t,x=x,y=y,z=z,i=i:V((x,y,z))+shake(t+i*3,.5,.6),lambda t,i=i:(.02,-.10+.05*math.sin(t*1.1+i),0))
-    return lambda t:aim(s.camera,V((15-4.0*t,-7+2.0*t,8.5-1.3*t))+shake(t,.10,3),V((-3.0,34,-2.0)),30,.10-.05*t)
-def tub(f,y,front=False):
+    for i,(x,y,z) in enumerate(((0,34,0),(-15,52,2.0))): f=f4(seed=2+i,burner=0); moves(f,lambda t,x=x,y=y,z=z,i=i:V((x,y,z))+shake(t+i*3,.5,.6),lambda t,i=i:(.02,-.10+.05*math.sin(t*1.1+i),0))
+    return lambda t:aim(s.camera,V((15-4.0*t,-7+2.0*t,8.5-1.3*t))+shake(t,.10,3),V((-4.0,36,-1.6)),37,.10-.05*t)
+def tub(f,y,b=.92):
     """open cockpit frames, seat and rails round a bust at station y"""
     G,D,Y=mat('#5b6a4a'),mat('#2b2f33'),mat('#e0b02c')
-    for yy,w,h in ((y+.92,.45,.44),(y-.62,.50,.58)):
-        P=[(w*math.cos(a),yy,.66+h*1.05*math.sin(a)) for a in [pi*i/8 for i in range(9)]]; [tube(a,b,.035,.035,G,f,5) for a,b in zip(P,P[1:])]
-    for sx in (1,-1): tube((sx*.47,y+1.1,.64),(sx*.51,y-.8,.68),.04,.04,G,f,5)
-    box((.46,.14,1.1),D,f,(0,y-.36,.50)); box((.40,.18,.24),mat('#6b7057'),f,(0,y-.36,1.13)); [tube((sx*.10,y-.30,1.27),(sx*.10,y-.24,1.40),.018,.018,Y,f,6) for sx in (1,-1)]; tube((-.10,y-.24,1.40),(.10,y-.24,1.40),.018,.018,Y,f,6)
+    for yy,w,h in ((y+.80,.47,.78),(y-.62,.50,.72)):
+        P=[(w*math.cos(a),yy,b+h*1.02*math.sin(a)) for a in [pi*i/8 for i in range(9)]]; [tube(a,b,.035,.035,G,f,5) for a,b in zip(P,P[1:])]
+    for sx in (1,-1): tube((sx*.48,y+.95,b),(sx*.51,y-.8,b),.04,.04,G,f,5)
+    box((.46,.14,1.1),D,f,(0,y-.36,b+.1)); box((.40,.18,.24),mat('#6b7057'),f,(0,y-.36,b+.66)); [tube((sx*.10,y-.30,b+.76),(sx*.10,y-.24,b+.86),.018,.018,Y,f,6) for sx in (1,-1)]; tube((-.10,y-.24,b+.86),(.10,y-.24,b+.86),.018,.018,Y,f,6)
 def pilot(f,y,visor_up=True,mask=False,skin=SKC,hair=HRC,z=.52):
     A=lib('hackford'); e=empty('him',f,(0,y,z)); e.scale=(.90,)*3; b,h=A.aviator(e,helmet='#efeadb',visor_up=visor_up,mask=mask,skin=skin,hair=hair); return e,b,h
 def s05():   # the back seat
-    s=world({**AIR,'fogd':1700,'ao':0,'sun':(.45,.62,.55)},7,v=-55); f=f4(burner=0,opened=True,load=False); tub(f,3.2); e,b,h=pilot(f,3.2,z=.50); f.rotation_euler=(0,0,0); moves(f,lambda t:shake(t,.03,2),lambda t:(0,.05*math.sin(t*1.2),0))
+    s=world({**AIR,'fogd':1700,'ao':0,'sun':(.45,.62,.55)},7,v=-55); f=f4(burner=0,opened=True,load=False); tub(f,3.2,.94); e,b,h=pilot(f,3.2,z=1.02); f.rotation_euler=(0,0,0); moves(f,lambda t:shake(t,.03,2),lambda t:(0,.05*math.sin(t*1.2),0))
     on(h,lambda t:setattr(h,'rotation_euler',(.02*math.sin(t*2),0,.50-.72*ease((t-.45)/.7))))
-    return lambda t:aim(s.camera,V((.50-.18*t,5.55-.08*t,1.16))+shake(t,.012,8),V((.0,3.2,.98)),36,.03)
+    return lambda t:aim(s.camera,V((.62-.18*t,5.75-.08*t,1.62))+shake(t,.012,8),V((.0,3.2,1.42)),38,.03)
 def s05b():   # both helmets, then the jet drops a wing and goes
     s=world({**AIR,'fogd':1500,'ao':0,'sun':(-.6,-.30,.55)},9,v=70); f=f4(burner=.9); k=lambda t:ease((t-1.0)/1.1)
-    moves(f,lambda t:V((-1.2+2.0*t-9*k(t),19+2.5*t+13*k(t),-.4-9.5*k(t)**2))+shake(t,.12,1),lambda t:(.02-.22*k(t),-.06-1.0*k(t),-.62+.25*k(t)))
-    return lambda t:aim(s.camera,V((7.4-.6*t,8.5,2.7))+shake(t,.05,4),V((.2-3.2*k(t),20+2*t,.1-4.6*k(t))),31,.05)
+    moves(f,lambda t:V((.6+1.2*t-8*k(t),27+2.5*t+9*k(t),-.4-9.5*k(t)**2))+shake(t,.12,1),lambda t:(.02-.22*k(t),-.06-1.0*k(t),-.62+.25*k(t)))
+    return lambda t:aim(s.camera,V((7.4-.6*t,8.5,2.7))+shake(t,.05,4),V((1.4+.6*t-5*k(t),27+2*t,-.4-6.6*k(t))),33,.05)
 def camp(look):
     s=reset(look); terrain(1500,56,5,90,('#4f7a40','#5b8748','#47703a','#669150'),(0,300,-5),6); K=jungle_kit(top_only=True); R=mat('#a8623f'); R2=mat('#b97650'); W=mat('#b9a27a'); T_=mat('#9aa3a0')
     Q=[V((58*math.cos(a),58*math.sin(a),0)) for a in (pi/2,pi/2+2*pi/3,pi/2+4*pi/3)]; obj('red',[(84*math.cos(2*pi*i/18),84*math.sin(2*pi*i/18),.25) for i in range(18)],[tuple(range(18))],R2); quads([((118,20,.3),(9,0,0),(0,150,0))],R)
@@ -279,9 +298,9 @@ def s06():
 def s07():   # a supply plane comes in, and has to pull away
     s=reset({**AIR,'fogd':520,'ao':2,'fog':'#dfdabc'}); terrain(1200,46,2.5,60,('#5b8748','#4f7a40','#6b9450'),(0,300,-3),6); quads([((0,120,.05),(11,0,0),(0,210,0))],mat('#b06a45')); quads([((sx*5,120,.07),(.5,0,0),(0,210,0)) for sx in (1,-1)],mat('#9a5c3c'))
     canopy(jungle_kit(top_only=True),(-90,90),(4,300),9,(10,16),4,None,-4,skip=lambda x,y:abs(x)<21); c=caribou(); k=lambda t:ease((t-.75)/1.5)
-    moves(c,lambda t:V((1.0+19*k(t)**1.6,118-27*t,17-3.2*t*(1-k(t))+13*k(t)**1.5))+shake(t,.25+.4*(t>.55),3),lambda t:(-.05+.20*k(t)+.03*math.sin(t*5),.62*k(t)+.06*math.sin(t*4)*(t>.5),pi-.45*k(t)))
+    moves(c,lambda t:V((1.0+13*k(t)**1.6,118-27*t,17-3.2*t*(1-k(t))+13*k(t)**1.5))+shake(t,.25+.4*(t>.55),3),lambda t:(-.05+.20*k(t)+.03*math.sin(t*5),.62*k(t)+.06*math.sin(t*4)*(t>.5),pi-.45*k(t)))
     tracers([(-24,70,7),(-26,84,7),(-23,60,7)],lambda t:V((1.0+19*k(t)**1.6,112-27*t,15+13*k(t)**1.5)),13,1.7,2.6,4,L=3.0,r=.09,on=lambda t:t>.25); Trail(c,(-4.4,-1.5,1.1),4,24,.55,20,seed=4,on=lambda t:1 if t>.62 else 0)
-    return lambda t:aim(s.camera,V((-6.5+.6*t,14,5.2))+shake(t,.08+.12*(t>1.4),7),V((.5+8*k(t),110-20*t,15.5+8*k(t))),36,-.03)
+    return lambda t:aim(s.camera,V((-6.5+.6*t,14,5.2))+shake(t,.08+.12*(t>1.4),7),V((.5+9.5*k(t),110-20*t,14.5+10*k(t))),34,-.03)
 def s07b():   # one small plane over all that green
     s=reset({**AIR,'fogd':900,'ao':2.2,'sun':(-.55,.35,.62)}); floor_=terrain(700,30,3,60,('#33502f','#3b5a34','#2e472b'),(0,0,0),3); canopy(jungle_kit(JGREEN+('#7da552',),7,2),(-78,78),(-95,105),7.0,(15,25),6)
     b=birddog(); b.scale=(1.5,)*3; a=lambda t:.9+.62*t; moves(b,lambda t:V((21*math.cos(a(t)),23*math.sin(a(t)),52)),lambda t:(0,-.42,a(t))); 
@@ -299,15 +318,15 @@ def s08():   # it was there all the time
     B.done(); [box((.7,.36,.24),mat(('#a08c62','#8f7d58')[i%2]),None,(1.9*math.cos(a),1.9*math.sin(a),.12+.24*(i%2)),(0,0,a+pi/2)) for i,a in enumerate([pi*k/9 for k in range(19)])]
     return lambda t:aim(s.camera,V((-1.7+.25*t,-3.9+.25*t,.75)),V((.05,1.0,1.75)),27,.03)
 def s08b():
-    h=at('s08b',HIT1); s=reset({**AIR,'fogd':520,'ao':2,'fog':'#d9dcbe'}); terrain(1200,46,2.5,60,('#5b8748','#4f7a40','#6b9450'),(0,300,-6),6); canopy(jungle_kit(top_only=True),(-120,70),(16,260),8.5,(10,17),4,None,-6); f=f4(burner=.9,seed=2,load=True)
-    P=lambda t:V((-62+45*t,96-22*t,27-3.0*t+(3.5*(t-h)**2*4 if t>h else 0))); K=lambda t:math.exp(-max(0,t-h)*2.2)*(t>h)
+    h=at('s08b',HIT1); s=reset({**AIR,'fogd':520,'ao':2,'fog':'#d9dcbe'}); terrain(1200,46,2.5,60,('#5b8748','#4f7a40','#6b9450'),(0,300,-6),6); canopy(jungle_kit(top_only=True),(-120,70),(40,260),8.5,(10,17),4,None,-6); f=f4(burner=.9,seed=2,load=True)
+    P=lambda t:V((-56+42*t,104-24*t,30-3.0*t+(3.5*(t-h)**2*4 if t>h else 0))); K=lambda t:math.exp(-max(0,t-h)*2.2)*(t>h)
     moves(f,lambda t:P(t)+shake(t,.15+1.1*K(t),13),lambda t:(-.05+(.42*ease((t-h)/.6) if t>h else 0),-.12+.35*K(t)*math.sin((t-h)*17)+(1.0*ease((t-h-.15)/.6) if t>h else 0),-2.02))
     tracers([(-10,40,6),(-9,41,6),(-11,39,6)],lambda t:P(t)+V((3,-1,0)),15,2.4,1.6,4,L=4.5,r=.11,on=lambda t:t>.45)
     for i,(dt,y) in enumerate(((0,1.6),(.13,-1.2),(.26,-4.2))):
         o=ico(.95,mat('#ffd878',1.3),f,(-.5,y,-.9),1,.3,seed=i); o.visible_shadow=False; on(o,lambda t,o=o,q=h+dt:setattr(o,'scale',(1.15-(t-q)*6,)*3 if q<=t<q+.15 else (.0001,)*3))
         for j in range(6): d=V((random.Random(i*9+j).uniform(-1,1),random.Random(i*7+j).uniform(-1,0),random.Random(i*5+j).uniform(-1,.6)))*11; o=box((.07,.5,.07),mat('#ffcf6a',1.25),f); o.rotation_mode='QUATERNION'; o.rotation_quaternion=d.to_track_quat('Y','Z'); on(o,lambda t,o=o,d=d,q=h+dt,y=y:(setattr(o,'location',V((-.5,y,-.9))+d*max(0,t-q)),setattr(o,'scale',(1,)*3 if q<t<q+.35 else (.0001,)*3)))
     Trail(f,(-.4,-5.0,-.3),20,26,.7,26,seed=3,on=lambda t:1 if t>h+.1 else 0)
-    return lambda t:aim(s.camera,V((-8+2*t,8,5.5))+shake(t,.06+.9*K(t),12),P(t)*.94+V((4.5,0,.8)),29,.05)
+    return lambda t:aim(s.camera,V((-14+4*t,14,11))+shake(t,.06+.9*K(t),12),P(t)+V((3.5,0,-2.0)),33,.05)
 def s09():   # the horizon goes round
     s=world({**AIR,'fogd':1300,'ao':0},9,v=90); f=f4(burner=0,load=False); moves(f,lambda t:V((1.2*math.sin(t*3),23+1.5*math.sin(t*2),.8*math.cos(t*4)))+shake(t,.5,5),lambda t:(.12+.16*math.sin(t*5),.5+4.4*t+.4*math.sin(t*6),.16*math.sin(t*4))); Trail(f,(-.4,-5.4,-.2),18,40,.62,28,seed=5,seglen=2.6)
     return lambda t:aim(s.camera,V((2.5,0,4.2))+shake(t,.35,8),V((0,24,-.4)),29,.2-.95*t)
@@ -316,44 +335,47 @@ def s09b():   # two canopies, two seats, then nothing but wind
     for i,(y,t0,side) in enumerate(((3.2,.30,-1),(4.75,.66,1))):
         q=empty('seat'); J=flyer(parent=q,loc=(0,.12,-.75)); pose(J,legL=1.35,legR=1.35,shinL=-1.3,shinR=-1.3,head=-.15); reach(J,'L',(-.13,.22,.72)); reach(J,'R',(.13,.22,.72)); box((.55,.12,1.35),D,q,(0,-.22,.30)); box((.5,.5,.14),D,q,(0,.1,-.05)); box((.36,.16,.24),mat('#6b7057'),q,(0,-.22,1.05)); q.scale=(1.35,)*3
         def S(t,y=y,t0=t0,side=side): u=max(0,t-t0); b=F(min(t,t0))+Euler(R(min(t,t0))).to_matrix()@V((0,y,.6)); return b+V((4.0*u,side*1.5*u-1.5*u,19*u-7.5*u*u))
-        moves(q,S,lambda t,t0=t0,side=side:(-.05-1.1*max(0,t-t0),side*.5*max(0,t-t0),-pi/2+.3))
+        moves(q,S,lambda t,t0=t0,side=side:((-.05-1.1*max(0,t-t0))*(1-ease((t-t0-.65)/.35)),side*.5*max(0,t-t0)*(1-ease((t-t0-.65)/.35)),-pi/2+.3))
         fl=obj('jet',[(0,-.1,-2.6),(.24,.05,0),(-.24,.05,0),(0,.3,0),(0,-.25,0)],[(0,1,3),(0,3,2),(0,2,4),(0,4,1),(1,2,3)],mat('#ffd878',1.25),None,q,(0,0,-.15)); on(fl,lambda t,t0=t0,fl=fl:setattr(fl,'scale',(1.2,1.2,1+.3*math.sin(t*70)) if t0<t<t0+.45 else (.0001,)*3))
         c=loft([[(w*math.cos(a),yy,h*math.sin(a)) for a in [pi*k/6 for k in range(7)]] for yy,w,h in ((.8,.4,.42),(-.7,.48,.55))],mat('#9fc6cf')); moves(c,lambda t,y=y,t0=t0:F(t)+Rm@V((0,y,.85))+V((-15,-1,12))*max(0,t-t0+.16),lambda t,t0=t0:(7*max(0,t-t0+.16),3*max(0,t-t0+.16),-pi/2+.3))
         for k in range(10): o=ico(1,mat(('#efe6d2','#d9cdb6')[k%2]),None,sub=1,jit=.15,seed=k); t1=t0+k*.035; b=S(t1)-V((0,0,1.3)); on(o,lambda t,o=o,t1=t1,b=b:(setattr(o,'location',b),setattr(o,'scale',(max(.0001,(.3+.7*out((t-t1)/.5))*(1-ease((t-t1-.3)/.9))) if t>t1 else .0001,)*3)))
         C=empty('ch'); c9_chute(C); moves(C,lambda t,S=S,t0=t0:S(t)+V((0,0,1.6)),lambda t:(.5-.35*t,0,.4)); on(C.children[0],lambda t:None); on(C,lambda t,C=C,t0=t0:setattr(C,'scale',(max(.0001,ease((t-t0-.72)/.4)),)*2+(max(.0001,ease((t-t0-.60)/.25)),)))
     return lambda t:aim(s.camera,V((1,1-.6*t,2.0))+shake(t,.25*math.exp(-abs(t-.35)*3),12),V((-3.2+4.2*t,32,3.2+4.6*ease((t-.3)/1.1))),32,.04)
 # ---------------------------------------------------------------- 3. the bait
-def s10():   # what he sees first
-    s=place({**NEAR,'fogd':300,'sun':(-.35,.3,.88)},None,seed=3,grass=0); silk(); W=mat('#d9d2be'); c=V((-9.2,.6,5.25))
-    for sx in (1,-1):
-        for i in range(4): tube(c+V((sx*.17,.10,.25)),PIV+V(((i-1.5)*.62,(.32 if i%2 else -.32),.55+.12*i)),.011,.011,W,None,4)
-    leaves(((-11,-7.5),(-.8,2),(5.5,10)),16,3,.7,.10); k=lambda t:ease((t-.15)/.9)
-    return lambda t:aim(s.camera,c+V((.05*math.sin(t*2),.03*math.sin(t*1.5),0)),V((-9.6,1.0+.6*k(t),10.4)),21,.55-.45*k(t))
+def s10():   # from under his boots, up the lines to the silk
+    s=place({**NEAR,'fogd':300},None,seed=3,grass=0); J,p=hanging(rot=pi+.5); join(J,lambda t:hurt(J,t,(.62-.50*ease((t-.45)/.45),0,.25-.3*ease((t-.6)/.5)))); leaves(((-11,-7.5),(-.8,2),(3,10)),16,3,.7,.10)
+    return lambda t:aim(s.camera,V((-7.9-.10*t,-1.7+.08*t,2.2+.10*t)),V((-9.1,.55,6.1)),27,.30-.12*t)
 def s10b():  # and then what is under him
     s=place({**PIT,'fogd':400,'sun':(-.45,-.3,.8)},None,seed=3); J,p=hanging(rot=pi/2-.3); join(J,lambda t:hurt(J,t,(.55,0,.1)))
-    return lambda t:aim(s.camera,PIV+V((-.75,-.9,-1.35+.55*t)),V((-6.9,.2,-2.6)),23,.35+.10*t)
+    return lambda t:aim(s.camera,V((-9.75,-1.15,8.3+.45*t)),V((-8.75,.35,-.6)),25,.15+.08*t)
 def s11():
     s=place(NEAR,None,seed=3); J,p=hanging(rot=pi+.25,swing=lambda t:(.03*math.sin(t*1.4),.035*math.sin(t*1.1),.10*math.sin(t*.8)))
     def fn(t):
         hurt(J,t,(.25+.12*ease((t-.2)/.4),0,-.35*ease((t-.25)/.4)+.55*ease((t-1.45)/.4))); a=.16*ease((t-.4)/.25)*(1-ease((t-.8)/.18)); J['armR'].rotation_euler=(.04+a,.05,0); reach(J,'L',V((-.30,.10,-.10)).lerp(V((.10,.21,.34)),ease((t-.75)/.4)),(-.7,-.2,-.7))
     join(J,fn); leaves(((-11,-7.5),(-2,2),(2,8)),10,4)
-    return lambda t:aim(s.camera,V((-8.6-.10*t,-3.4+.12*t,4.9-.12*t)),V((-9.2,.6,4.98-.30*ease((t-1.2)/.8))),30,-.02)
+    return lambda t:aim(s.camera,V((-8.6-.10*t,-3.4+.12*t,4.9-.12*t)),V((-9.2,.6,4.75-.25*ease((t-1.2)/.8))),34,-.02)
+def trim(h):   # a ragged hairline instead of the straight front of crop_hair
+    for o in list(h.children):
+        if o.name.startswith('box') and abs(o.location.z-.318)<.002: bpy.data.objects.remove(o)
+    H=mat(HRC)
+    for i,x in enumerate((-.105,-.065,-.022,.022,.065,.105)): y=.166-1.6*x*x; obj('lock',[(x-.030,y-.02,.345),(x+.030,y-.02,.345),(x+.012*(-1)**i,y+.004,.262+.012*(i%3)),(x,y-.05,.30)],[(0,1,2),(0,2,3),(1,2,3),(0,1,3)],H,None,h)
 def s12():
-    s=place({**NEAR,'fogd':120},None,seed=3); p=empty('sw',None,(-9.2,.6,4.75)); A=lib('hackford'); b,h=A.aviator(p,skin=SKC,hair=HRC); p.rotation_euler=(0,0,pi+.15); p.scale=(.9,)*3; moves(p,None,lambda t:(.03*math.sin(t*1.5),.04*math.sin(t*1.1),pi+.15+.06*math.sin(t*.9)))
+    s=place({**NEAR,'fogd':120},None,seed=3); p=empty('sw',None,(-9.2,.6,4.75)); A=lib('hackford'); b,h=A.aviator(p,skin=SKC,hair=HRC); trim(h); p.rotation_euler=(0,0,pi+.15); p.scale=(.9,)*3; moves(p,None,lambda t:(.03*math.sin(t*1.5),.04*math.sin(t*1.1),pi+.15+.06*math.sin(t*.9)))
     for sx in (1,-1): tube((sx*.17,.10,.20),(sx*.12,.0,1.9),.024,.020,mat('#cfc6a4'),p,5)
     k=lambda t:ease((t-.15)/.5); F=empty('fa',p); tube((0,0,0),(.0,.0,-.55),.062,.085,mat(SUIT),F,7); H=empty('hand',F); ico(.075,mat(SKC),H,(0,0,.03),1,scale=(.95,1,1.15)); [tube((-.055+.036*i,.055,.015),(-.052+.036*i,.075,.085),.018,.016,mat(SKC),H,5) for i in range(4)]; radio_(H,(0,.03,.10),1.15)
     moves(F,lambda t:V((-.50,.34,-.62)).lerp(V((-.23,.33,.30)),k(t)),lambda t:(-.12,-.30+.12*k(t),.25)); on(h,lambda t:setattr(h,'rotation_euler',(.16-.26*k(t),.0,.28*k(t)-.45*ease((t-1.35)/.45)))); leaves(((-11,-7.5),(-1,3),(3,7)),8,5)
     return lambda t:aim(s.camera,V((-8.95-.10*t,-1.95+.10*t,5.02)),V((-9.2,.6,5.06)),38,.02)
 def s13():   # from inside the trap: leaves, a barrel, and one man far out in the light
-    s=place({**PIT,'fogd':150},(3,-30),seed=3,r0=18.5,grass=700); J,p=hanging(rot=pi/2+.3); join(J,lambda t:hurt(J,t)); B=Batch(); rd=random.Random(4)
-    for x,z,h in ((-6.6,.0,1.5),(-1.2,.0,1.4),(-5.9,.1,1.0),(-2.2,-.2,1.0)): leafy(B,(x,20.2+rd.uniform(-.3,.3),z+.2),h,rd,('#2f4a2c','#365433','#294126'),9)
-    B.done(); g=empty('barrel',None,(-3.0,20.8,1.35)); K=mat('#1f2224'); tube((0,0,0),(0,2.1,0),.045,.036,K,g,7); tube((0,2.0,0),(0,2.28,0),.060,.070,K,g,7); box((.16,.7,.2),K,g,(0,-.2,0)); moves(g,None,lambda t:(.12+.02*math.sin(t*2),0,pi-.40+.16*ease(t/1.6)))
-    return lambda t:aim(s.camera,V((-3.35+.12*t,22.6-.25*t,1.95)),V((-7.4,.6,4.3)),33,.02)
+    s=place({**PIT,'fogd':150},(-3,22),seed=3,r0=19,grass=0); J,p=hanging(rot=pi/2+.3); join(J,lambda t:hurt(J,t)); rd=random.Random(4)
+    for k in range(26): sd=-1 if k%2 else 1; u=rd.random(); ico(rd.uniform(.10,.24),mat(rd.choice(('#26381f','#2f4527','#1f3020'))),None,(-3.9+sd*(.62+.45*u)+.1*rd.random(),20.1+rd.uniform(-.2,.2),.65+1.9*(1-u)*rd.random()+.2*u),1,.3,(1.3,1,.55),k)
+    for k in range(14): ico(rd.uniform(.12,.22),mat(rd.choice(('#26381f','#2f4527'))),None,(-4.8+.14*k,20.0,.60+.12*rd.random()),1,.3,(1.3,1,.6),k+40)
+    g=empty('barrel',None,(-3.0,20.8,1.35)); K=mat('#1f2224'); tube((0,0,0),(0,2.1,0),.045,.036,K,g,7); tube((0,2.0,0),(0,2.28,0),.060,.070,K,g,7); box((.16,.7,.2),K,g,(0,-.2,0)); moves(g,None,lambda t:(.12+.02*math.sin(t*2),0,pi-.40+.16*ease(t/1.6)))
+    return lambda t:aim(s.camera,V((-3.35+.12*t,22.6-.25*t,1.95)),V((-7.6,.6,3.5)),40,.02)
 # ---------------------------------------------------------------- 4. the helicopter
 def fly(r,path,att=lambda t:(0,0,0)): on(r,lambda t:(setattr(r,'location',path(t)),setattr(r,'rotation_euler',att(t))))
 def s14():
-    s=place({**PIT,'fogd':230,'sun':(-.7,-.55,.42)},(2,-30),seed=3,fl=FL,flon=lambda t:t>.9); H=hu(); k=lambda t:ease(t/2.2); fly(H,lambda t:V((9-6*k(t),52-34*k(t),24.5-9.5*k(t))),lambda t:(.10+.12*k(t),.06*math.sin(t*2),pi-.18)); J,p=hanging(rot=.35); join(J,lambda t:(hurt(J,t,(-.35,0,-.2)),reach(J,'L',(-.30,.20,1.0),(-1,-.1,0))))
-    return lambda t:aim(s.camera,V((-7.6+.3*t,-7.2,3.6+.2*t))+shake(t,.05,5),V((-3.6,18,11.2)),25,.02)
+    s=place({**PIT,'fogd':230,'sun':(-.7,-.55,.42)},(2,-30),seed=3,fl=FL,flon=lambda t:t>.9); H=hu(); k=lambda t:ease(t/2.2); fly(H,lambda t:V((2-3*k(t),50-32*k(t),23-9.0*k(t))),lambda t:(.10+.12*k(t),.06*math.sin(t*2),pi-.18)); J,p=hanging(rot=.35); join(J,lambda t:(hurt(J,t,(-.35,0,-.2)),reach(J,'L',(-.30,.20,1.0),(-1,-.1,0))))
+    return lambda t:aim(s.camera,V((-7.3+.3*t,-7.6,3.4+.2*t))+shake(t,.05,5),V((-6.3,18,9.4)),26,.02)
 HX,HY,HZ=1.5,0.0,-1.0
 def wash(t0=0,n=22,z=-2.7,c=(HX,HY)):   # dust driven outwards by the rotor, in a loop
     rd=random.Random(4)
@@ -363,7 +385,7 @@ def wash(t0=0,n=22,z=-2.7,c=(HX,HY)):   # dust driven outwards by the rotor, in 
             k=((t-t0)*.8+ph)%1; d=2.5+10.5*k; x,y=c[0]+d*math.cos(a+.3*k),c[1]+d*math.sin(a+.3*k); o.location=(x,y,max(z,zg(x,y))+.25+.6*k); o.scale=(q*(.3+1.1*k)*(1-k)**.5*(1 if t>t0 else 0)+.0001,)*3; o.rotation_euler=(k*4,k*3,a)
         on(o,fn)
 def s14b():
-    s=place(PIT,HV[:2],seed=3,fl=FL,grass=1100); J,p=hanging(swing=lambda t:(.06*math.sin(t*2.6),.09*math.sin(t*2.1),.4*math.sin(t))); join(J,lambda t:hurt(J,t,(.1,0,0))); H=hu(text=True); fly(H,lambda t:V((HX,HY+1.5*(1-ease(t/1.6)),HZ+3.6*(1-ease(t/1.5))+.12*math.sin(t*3))),lambda t:(.04*(1-ease(t/1.4)),.03*math.sin(t*2.3),.06*math.sin(t*1.3))); wash(-.6)
+    s=place(WIDE,HV[:2],seed=3,fl=FL,grass=1100); J,p=hanging(swing=lambda t:(.06*math.sin(t*2.6),.09*math.sin(t*2.1),.4*math.sin(t))); join(J,lambda t:hurt(J,t,(.1,0,0))); H=hu(text=True); fly(H,lambda t:V((HX,HY+1.5*(1-ease(t/1.6)),HZ+3.6*(1-ease(t/1.5))+.12*math.sin(t*3))),lambda t:(.04*(1-ease(t/1.4)),.03*math.sin(t*2.3),.06*math.sin(t*1.3))); wash(-.6)
     return high(s,lambda t:.10+.06*t,lens=29)
 def crewman(i,loc=(0,0,0),rot=0): J=flyer('#5a6440',SKS[(i*2+1)%4],'#2b2018',ODH,None,loc,rot); return J
 def running(J,t,ph=0,rate=2.6,amp=.8,lean=-.25):
@@ -380,7 +402,7 @@ def s15():   # out of the door
             else: v=u-f; x=x0-1.5-3.6*v; b=running(J,t,i*1.5); cr=.30*max(0,1-v/.25); J['root'].location=(x,y-.2*v,zg(x,y)+b-cr*.6)
             J['root'].rotation_euler=(0,0,pi/2)
         join(J,fn)
-    return lambda t:aim(s.camera,V((-6.4,-6.4+.2*t,-1.3+.1*t))+shake(t,.05,9),V((-.6-.7*t,.1,-.35-.35*ease(t/1.2))),29,.03)
+    return lambda t:aim(s.camera,V((-6.3,-5.6+.2*t,.35+.1*t))+shake(t,.05,9),V((-1.2-.7*t,.1,-.85-.35*ease(t/1.2))),27,.03)
 def s15b():  # one up on the branch stub letting out line, one below with his arms up
     s=place(NEAR,None,seed=3); dr=lambda t:1.2+2.35*ease(t/1.15); J,p=hanging(rot=pi+.3,swing=lambda t:(.02*math.sin(t*2),-.02,.05),drop=dr); join(J,lambda t:(hurt(J,t,(.35,0,.35)),reach(J,'L',(-.20,.08,.98),(-1,-.1,0))))
     x,y=-9.0,-.05; A=crewman(0,(x,y,zg(x,y)),.15); join(A,lambda t:(pose(A,body=.02,head=(.45-.25*ease(t),0,0),legL=.12,legR=-.15,shinL=-.05,shinR=-.10),reach(A,'L',(-.17,.28,.98-.42*ease(t/1.1)),(-1,-.2,-.3)),reach(A,'R',(.17,.28,.98-.42*ease(t/1.1)),(1,-.2,-.3))))
@@ -399,15 +421,15 @@ def s16():
     s=place({**NEAR,'fogd':140},(-8,-26),seed=3,fl=FL,flon=lambda t:t>1.35); H=hu(); fly(H,lambda t:V((HX+.6,HY+.6,HZ+.1*math.sin(t*3))),lambda t:(0,.03*math.sin(t*2.3)+.03*(t>1.5)*math.sin(t*19),.02)); wash(-2,14)
     X=lambda t:(-8.4+1.35*t,-1.0-.25*t); carry(X,lambda t:-pi/2-.12); lib('nadal').tracers([(-12,21,1.6),(-6,22,2.4),(1,22.5,1.4)],(-3.5,-1.2,.0),9,.16,.13,3,'#c8ff9a',2.6,2.6,.03,1.4,9)
     for i,(x,y) in enumerate(((-4.6,-3.0),(-6.2,-2.6),(-2.6,-3.6),(-5.6,1.2))): lib('nadal').dirt((x,y,zg(x,y)),1.55+.2*i,i,9,1.2,('#8c5138','#b07a50'))
-    return lambda t:aim(s.camera,V((-8.3+1.1*t,-7.4+.1*t,-.75))+shake(t,.05+.06*(t>1.4),8),V((-6.9+1.30*t,.1,.35)),30,.02)
+    return lambda t:aim(s.camera,V((-5.4+1.0*t,-6.0+.1*t,.45-.10*t))+shake(t,.05+.06*(t>1.4),8),V((-7.7+1.30*t,-.6,-.85-.20*t)),29,.02)
 def s17():   # the tail swings, the nose drops
-    s=place({**PIT,'fogd':150},(20,-24),seed=3,fl=FL); H=hu(); q=.25; fly(H,lambda t:V((HX-.4*t,HY+.3*t,HZ+.4+2.6*ease(t/.7)-1.6*max(0,t-.8)**2))+shake(t,.18*(t>q),6),lambda t:(.12*math.sin(t*4),-.10-.20*ease((t-q)/.6)+.10*math.sin(t*9)*(t>q),.15+1.25*max(0,t-q)**1.6)); spinner(H,lambda t:13.7*t-2.2*max(0,t-q)**2)
+    s=place({**PIT,'fogd':150},(20,-24),seed=3,fl=FL,grass=0); H=hu(); q=.25; fly(H,lambda t:V((HX-.4*t,HY+.3*t,HZ+.4+2.6*ease(t/.7)-1.6*max(0,t-.8)**2))+shake(t,.18*(t>q),6),lambda t:(.12*math.sin(t*4),-.10-.20*ease((t-q)/.6)+.10*math.sin(t*9)*(t>q),.15+1.25*max(0,t-q)**1.6)); spinner(H,lambda t:13.7*t-2.2*max(0,t-q)**2)
     lib('nadal').tracers([(-12,21,1.6),(6,21.5,2.8),(1,22.5,1.4),(12,20,1.7)],(HX,HY,2.4),12,.18,.10,3,'#c8ff9a',1.3,3.0,.04,-1,9)
     for i,(t0,pt) in enumerate(((.18,(.9,-1.8,2.3)),(.42,(1.1,.3,1.0)),(.66,(.5,-2.6,2.5)),(.95,(1.2,-1.0,1.3)))):
         o=ico(.38,mat('#ffd878',1.3),H,pt,1,.3,seed=i); on(o,lambda t,o=o,t0=t0:setattr(o,'scale',(1.1-(t-t0)*6,)*3 if t0<=t<t0+.14 else (.0001,)*3))
         for j in range(6): rd=random.Random(i*9+j); d=V((rd.uniform(.4,1.4),rd.uniform(-1,1),rd.uniform(-.3,1.1)))*7; o=box((.045,.30,.045),mat('#ffcf6a',1.25),H); o.rotation_mode='QUATERNION'; o.rotation_quaternion=d.to_track_quat('Y','Z'); on(o,lambda t,o=o,d=d,t0=t0,pt=pt:(setattr(o,'location',V(pt)+d*max(0,t-t0)+V((0,0,-6))*max(0,t-t0)**2),setattr(o,'scale',(1,)*3 if t0<t<t0+.4 else (.0001,)*3)))
     Trail(H,(0,-2.6,2.5),0,26,.42,7,(0,-.4,1),4,lambda t:1 if t>q else 0)
-    return lambda t:aim(s.camera,V((11.5-.4*t,-12.5,-.2+.4*t))+shake(t,.10,9),V((.9,-.4,2.2+.7*ease(t/.8))),30,-.05)
+    return lambda t:aim(s.camera,V((11.0-.4*t,-12.0,2.0+.4*t))+shake(t,.10,9),V((.9,-.4,1.6+.7*ease(t/.8))),30,-.05)
 # the crash. Left skid side is toward the men (west). It lands, leans at them, then goes over to its own right
 CX,CZ=.2,-3.12
 MEN=(-3.6,-.6)
@@ -432,33 +454,33 @@ def s17b():  # from the ground beside them
     fly(H,path,lambda t:(.10*(1-t/h),-.22+.10*math.sin(t*7),.30*(1-t/h)) if t<h else (0,wreckpose(t-h)[3]+.0,0)); spinner(H,lambda t:9*t if t<h else 9*h+3.5*(1-math.exp(-(t-h)*2)),lambda t:t<h)
     for sg in H.children:
         if sg.name.startswith('rotor'): on(sg,lambda t,o=sg:setattr(o,'scale',(1,1,1) if t<h else (1,.42,1)))
-    carry(lambda t:(MEN[0]-.9-.4*min(t,h),MEN[1]),lambda t:-pi/2-.3) if False else down(0,h); bits(h); puffs((CX,.2,CZ+.3),h,40,8.5,1.7,('#c98f62','#b67a52','#d9a877'),4,(1.8,3.4),(.7,1.7),.4)
-    return lambda t:aim(s.camera,V((-9.6+.3*t,-6.2,-.55))+shake(t,.04+(.55*math.exp(-(t-h)*3.2) if t>h else .10*t/h),13),V((-1.6,.3,.9-1.2*ease((t-.3)/h))),25,.03)
+    carry(lambda t:(MEN[0]-.9-.4*min(t,h),MEN[1]),lambda t:-pi/2-.3) if False else down(0,h); bits(h); dust((CX,.2,CZ+.3),h,120,6.0,1.5,('#c98f62',),4,(1.6,3.2),(.22,.62),.5)
+    return lambda t:aim(s.camera,V((-8.6+.3*t,-4.9,.15))+shake(t,.04+(.55*math.exp(-(t-h)*3.2) if t>h else .10*t/h),13),V((-1.9,.3,-.5-1.4*ease((t-.3)/h))),23,.03)
 def s18():   # it leans at them. Then it goes the other way
     h=at('s18',HIT2); s=place({**DUST,'fogd':120},(4,-26),seed=3); H=hu(gunner=False); U=lambda t:max(0,(t-h)*.80-.10); fly(H,lambda t:V(wreckpose(U(t))[:3]),lambda t:(0,wreckpose(U(t))[3],0)); spinner(H,lambda t:.35+.9*(1-math.exp(-t)),lambda t:0); [setattr(o,'scale',(1,.42,1)) for o in H.children if o.name.startswith('rotor')]
-    down(0,0); puffs((CX+3.4,.2,CZ+.4),1.45,30,6.0,1.2,('#c98f62','#b67a52','#d9a877'),7,(1.6,2.8),(.5,1.3),.4); wash(-3,0); rd=random.Random(3)
+    down(0,0); dust((CX+3.4,.2,CZ+.4),1.75,80,5.0,1.0,('#c98f62',),7,(1.4,2.6),(.18,.48),.5); wash(-3,0); rd=random.Random(3)
     for i in range(26): o=ico(1,mat(('#dcb58c','#cfa078')[i%2]),None,sub=1,jit=.2,seed=i); o.visible_shadow=False; a,q,z,r=rd.uniform(0,6.28),rd.uniform(6.5,12),rd.uniform(-1.5,3),rd.uniform(.5,1.3); y=abs(q*math.sin(a)); on(o,lambda t,o=o,x=q*math.cos(a),y=y,z=z,r=r,i=i:(setattr(o,'location',(x+.35*t,y+3,z+.35*t)),setattr(o,'scale',(r*max(.0001,1-t/3.4),)*3)))
-    return lambda t:aim(s.camera,V((-3.4+.35*t,-13.6+.35*t,1.1)),V((-.9+.25*t,.2,-1.35)),25,0)
+    return lambda t:aim(s.camera,V((-3.4+.75*t,-11.4+.10*t,4.2)),V((-1.4+2.7*ease((t-.5)/2),.2,-1.9)),26,0)
 # ---------------------------------------------------------------- 5. they come
 def s19():
     s=place({**PIT,'fogd':420,'sky_top':'#4f86b8'},(0,-30),seed=3,grass=500,hz=(8,12)); H=hu(gunner=False); x,y,z,r=wreckpose(9); H.location=(x,y,z); H.rotation_euler=(0,r,0); spinner(H,lambda t:.8,lambda t:0); [setattr(o,'scale',(1,.42,1)) for o in H.children if o.name.startswith('rotor')]
     J,A,B=down(0,0); A['root'].rotation_euler=(-.05,0,-.3); A['root'].location=(MEN[0]-1.0,MEN[1]+.5,zg(MEN[0]-1.0,MEN[1]+.5)); N=lib('nadal'); N.kneel(A,-.05); pose(A,head=.35); reach(A,'R',(.24,.22,1.02),(1,.1,-.2)); 
-    for i,(x,y,z,t0) in enumerate(((-12,70,44,.0),(4,58,38,.15),(20,66,47,.3))): f=f4(burner=.8,seed=2+i); moves(f,lambda t,x=x,y=y,z=z,t0=t0:V((x-34+34*(t-t0)+0*x,y-10*(t-t0),z+2*t)),lambda t:(.03,.35,-pi/2-.28))
+    for i,(x,y,z,t0) in enumerate(((-6,72,37,.0),(-22,60,43,.0),(-34,70,51,.0))): f=f4(burner=.8,seed=2+i); moves(f,lambda t,x=x,y=y,z=z,t0=t0:V((x-34+34*(t-t0)+0*x,y-10*(t-t0),z+2*t)),lambda t:(.03,.35,-pi/2-.28))
     for i,(x,y,z,v) in enumerate(((9,52,17.5,-7),(-8,64,21,-8),(20,72,24,-8))): h=hu(gunner=i==0); moves(h,lambda t,x=x,y=y,z=z,v=v:(x-1.2*t,y+v*t,z-.6*t),lambda t,i=i:(.12,.05*math.sin(t*2+i),pi+.12-.1*i))
     for i,(x,y,z) in enumerate(((26,62,30),(36,74,33))): a=a1e(seed=5+i); moves(a,lambda t,x=x,y=y,z=z:(x-22*t,y-5*t,z-1.0*t),lambda t:(0,-.38,pi/2+.2))
     for i,(x,y,t0) in enumerate(((-20,44,.25),(6,52,1.0),(24,46,1.6))): pixel_fx('explosions/big-explosion',(x,y,5),1.05,t0=t0,face=(0,-1),speed=.85,cell=12,heat=170)
-    return lambda t:aim(s.camera,V((-7.0+.5*t,-10.5,-1.0+.15*t))+shake(t,.05,7),V((-.6,20,7.6+1.4*ease(t/2))),24,.0)
+    return lambda t:aim(s.camera,V((-6.6+.3*t,-7.0,.55+.15*t))+shake(t,.05,7),V((-2.2,20,3.4+1.6*ease(t/2))),22,.0)
 LX,LY=-4.1,-2.9
 def wreck():
     H=hu(gunner=False); x,y,z,r=wreckpose(9); H.location=(x+.9,y+1.6,z); H.rotation_euler=(0,r,-.10); spinner(H,lambda t:.8,lambda t:0); [setattr(o,'scale',(1,.42,1)) for o in H.children if o.name.startswith('rotor')]; return H
 def s20():
-    c2=(-17,-27); s=place(PIT,c2,seed=3,grass=1100); wreck(); L=loh(); k=lambda t:ease(t/2.15); fly(L,lambda t:V((LX+1.5-1.5*k(t),LY-9+9*k(t),zg(LX,LY)+.05+17*(1-k(t))**1.35)),lambda t:(.10*(1-k(t)),.05*math.sin(t*2)*(1-k(t)),.35*(1-k(t))+.1)); wash(1.0,20,-3,(LX,LY)); silk()
+    c2=(-17,-27); s=place(WIDE,c2,seed=3,grass=1100); wreck(); L=loh(); k=lambda t:ease(t/2.15); fly(L,lambda t:V((LX+1.5-1.5*k(t),LY-9+9*k(t),zg(LX,LY)+.05+17*(1-k(t))**1.35)),lambda t:(.10*(1-k(t)),.05*math.sin(t*2)*(1-k(t)),.35*(1-k(t))+.1)); wash(1.0,20,-3,(LX,LY)); silk()
     J,A,B=down(0,0); A['root'].rotation_euler=(-.05,0,-2.2); A['root'].location=(-6.4,-.2,zg(-6.4,-.2)); lib('nadal').kneel(A,-.05); pose(A,head=.5); reach(A,'R',(.42,.05,.95),(1,.1,-.2)); f=hu(); fly(f,lambda t:(22-3*t,26-2*t,17),lambda t:(.03,.06,.9))
-    A0,B0=V((-15,-25,17)),V((-11.2,-16.5,6.6)); return lambda t:aim(s.camera,A0.lerp(B0,ease(t/2.6)),V((-2.6,-1.6,5.5-6.2*ease(t/2.0))),29,0)
+    A0,B0=V((-15,-25,17)),V((-10.2,-13.8,6.0)); return lambda t:aim(s.camera,A0.lerp(B0,ease(t/2.6)),V((-2.6,-1.6,5.5-6.2*ease(t/2.0))),29,0)
 def s21():   # up and out, he is in it
-    s=place({**PIT,'fogd':260},(-20,-20),seed=3,grass=600); wreck(); L=loh(); J=flyman(L,(.05,-.12,.24),pi/2+.35); pose(J,legL=1.25,shinL=-1.0,legR=1.15,shinR=-.55,body=(.18,0,0),head=(-.05,0,.2),armR=(.25,0,-.1),foreR=.5); reach(J,'L',(-.36,.22,.62),(-1,-.2,-.4)); J['root'].scale=(.92,)*3
+    s=place({**PIT,'fogd':260},(-20,-20),seed=3,grass=600); wreck(); L=loh(); J=flyman(L,(-.10,-.10,.16),pi/2+.45); pose(J,legL=1.25,shinL=-1.0,legR=1.15,shinR=-.55,body=(.10,0,0),head=(.08,0,.25),armR=(.25,0,-.1),foreR=.5); reach(J,'L',(-.36,.22,.62),(-1,-.2,-.4)); J['root'].scale=(.84,)*3
     C=crewman(1); C['root'].parent=L; C['root'].location=(-.22,-.42,.12); C['root'].rotation_euler=(0,0,pi/2-.5); pose(C,legL=1.3,legR=1.3,shinL=-1.3,shinR=-1.3,body=-.1); C['root'].scale=(.88,)*3; reach(C,'R',(.38,.26,.45),(1,-.2,-.5))
-    P=lambda t:V((LX-.3*t,LY+.5*t,1.2+3.4*t+1.3*t*t)); fly(L,P,lambda t:(-.05-.05*t,-.04,.12)); return lambda t:aim(s.camera,P(t)+V((-5.0,-3.6+.2*t,1.55-.25*t))+shake(t,.04,6),P(t)+V((.0,-.25,1.12)),31,.03)
+    P=lambda t:V((LX-.3*t,LY+.5*t,1.2+3.4*t+1.3*t*t)); fly(L,P,lambda t:(-.05-.05*t,-.04,.12)); return lambda t:aim(s.camera,P(t)+V((-4.7,-3.0+.2*t,1.65-.25*t))+shake(t,.04,6),P(t)+V((.0,-.35,.85)),31,.03)
 def s21b():
     s=place(PIT,(6,-28),seed=3,grass=900); W_=wreck(); H=hu(); fly(H,lambda t:V((-1.0,14.8,2.1+.12*math.sin(t*3))),lambda t:(.02,.03*math.sin(t*2),-pi/2+.2)); wash(-2,14,-1,(-1,14.8)); f=hu(gunner=False); fly(f,lambda t:(16-4*t,36-5*t,17-1.2*t),lambda t:(.08,.04,2.6))
     for i,(x,y,t0) in enumerate(((-.6,7.0,0),(-1.7,5.6,.1),(.5,4.8,.3),(-2.6,4.0,.2))):
@@ -471,7 +493,7 @@ def s22():   # the crew, that evening
         J=flyer('#5a6440',SKS[(i*2+1)%4],('#2b2018','#4a321f','#1c1512','#6a4a2c')[i],None,None,(x,y,0),pi+r,vest=i%2==0); J['root'].scale=((1.0,1.04,.98,1.02)[i],)*3; pose(J,armL=.05,armR=.06,foreL=.2,foreR=.2,legL=.04,legR=-.04,head=(0,0,(-.4,.35,-.3,.35)[i])); on(J['head'],lambda t,J=J,i=i:setattr(J['head'],'rotation_euler',(.0,0,(-.45,.40,-.35,.40)[i]*(1-ease((t-.3-.1*i)/.6)))))
         if i==1: reach(J,'R',(.60,.0,.46),(.5,-.6,-.6))
         if i==2: h=empty('hh',J['foreR'],(0,.05,-.36)); lib('hackford') and ico(.16,mat(ODH),h,(0,0,0),2)
-    return lambda t:aim(s.camera,V((-.35+.25*t,-4.3+.15*t,1.25)),V((0,2.4,1.32)),31,0)
+    return lambda t:aim(s.camera,V((-.25+.15*t,-3.9+.15*t,1.35)),V((-.03,2.4,1.18)),32,0)
 def s22b():
     s=ramp({**EVE,'sun':(.55,-.55,.40),'ao':0}); f=f4(burner=0,load=False); f.location=(-3.0,9.5,2.1); f.rotation_euler=(0,0,pi-.75); [tube((x,y,-.6),(x,y,-2.0),.09,.09,mat('#d8d6cc'),f,5) or tube((x-.12,y,-1.78),(x+.12,y,-1.78),.34,.34,mat('#23262a'),f,9) for x,y in ((-2.2,-1.6),(2.2,-1.6),(0,5.6))]
     e=empty('maj',None,(0,0,1.12)); b,h=lib('hackford').aviator(e,skin='#d8a079',hair='#5b4a3a',older=True,suit='#5f6a46'); e.rotation_euler=(0,0,pi); on(h,lambda t:setattr(h,'rotation_euler',(.02*math.sin(t*1.5),0,-.55+.62*ease((t-.15)/.7)))); return lambda t:aim(s.camera,V((-.30+.10*t,-2.55+.12*t,1.34)),V((0,0,1.36)),42,-.01)
@@ -483,17 +505,17 @@ def s23():   # back to the ladder
     def fn(t): a=2*pi*.95*t; q,c=math.sin(a),math.cos(a); pose(J,body=(-.05,0,.04*q),head=(-.10,0,0),legL=.42*q,legR=-.42*q,shinL=-.10-.7*max(0,c),shinR=-.10-.7*max(0,-c),armL=-.35*q,armR=.16*q,foreL=.2,foreR=.12); J['root'].location=g(t)+V((0,0,-.02*abs(q))); J['root'].rotation_euler=(0,0,-.40)
     join(J,fn); lib('hackford').sun_disc(46,900,.10,.30); return lambda t:aim(s.camera,V((-2.9+.2*t,-5.6+.55*t,1.25)),V((.1,5,1.95)),27,.0)
 def s23b():  # the front seat
-    s=world({**AIR,'fogd':1700,'ao':0,'sun':(.45,.62,.55),'sunc':'#ffe4b4'},7,v=-55); f=f4(burner=0,opened=True,load=False); tub(f,4.75); tub(f,3.2); e,b,h=pilot(f,4.75,z=.50); e2,b2,h2=pilot(f,3.2,True,True,'#c98f68','#2b2018',.56); moves(f,lambda t:shake(t,.03,2),lambda t:(0,-.04+.05*math.sin(t*1.2),0))
-    on(h,lambda t:setattr(h,'rotation_euler',(.02*math.sin(t*2)-.03,0,-.42+.52*ease((t-.25)/.7)))); on(h2,lambda t:setattr(h2,'rotation_euler',(0,0,.5-.3*ease(t)))); return lambda t:aim(s.camera,V((.62-.10*t,7.15-.12*t,1.30))+shake(t,.012,8),V((.08,4.75,1.0)),35,.03)
+    s=world({**AIR,'fogd':1700,'ao':0,'sun':(.45,.62,.55),'sunc':'#ffe4b4'},7,v=-55); f=f4(burner=0,opened=True,load=False); tub(f,4.75,.78); tub(f,3.2,.98); e,b,h=pilot(f,4.75,z=.84); e2,b2,h2=pilot(f,3.2,True,True,'#c98f68','#2b2018',1.12); moves(f,lambda t:shake(t,.03,2),lambda t:(0,-.04+.05*math.sin(t*1.2),0))
+    on(h,lambda t:setattr(h,'rotation_euler',(.02*math.sin(t*2)-.03,0,-.42+.52*ease((t-.25)/.7)))); on(h2,lambda t:setattr(h2,'rotation_euler',(0,0,.5-.3*ease(t)))); return lambda t:aim(s.camera,V((.80-.10*t,7.35-.12*t,1.55))+shake(t,.012,8),V((.06,4.75,1.25)),37,.03)
 def s24():
-    s=world({**DAWN,'fogd':2200,'ao':0,'sun':(-.55,.45,.40),'fog':'#f0d2ae'},9,v=60); lib('hackford').sun_disc(70,1700,.17,-.22); f=f4(burner=1.1,load=False); k=lambda t:ease(t/2.6); moves(f,lambda t:V((3.5-6*k(t),17+22*k(t),-3.5+7.5*k(t)))+shake(t,.12,1),lambda t:(.10+.42*k(t),-.35*k(t),.16*k(t)+.08))
+    s=world({**DAWN,'fogd':2200,'ao':0,'sun':(-.55,.45,.40),'fog':'#f0d2ae'},9,v=60); lib('hackford').sun_disc(70,1700,.17,-.22); f=f4(burner=1.1,load=False); k=lambda t:ease(t/2.6); moves(f,lambda t:V((1.2-3.6*k(t),21+20*k(t),-2.0+7.0*k(t)))+shake(t,.12,1),lambda t:(.10+.42*k(t),-.35*k(t),.16*k(t)+.08))
     return lambda t:aim(s.camera,V((-2+.5*t,0,1.6))+shake(t,.05,4),V((1.0-2*k(t),30,2.6+4.0*k(t))),28,-.04)
 def s24b():
     s=reset({**DAWN,'sun':(.55,-.60,.45),'fogd':0,'ao':0,'sky_top':'#27406a','sky_hor':'#5a6f93','sky_bot':'#33486e'}); e=empty('col'); b,h=bust(e,'#cfdbe6','#1f2b45','#8c857c','service','#2d3f66',chev=0,skin=SKC,older=True,coat='#33466e'); e.rotation_euler=(0,0,pi)
-    S=mat('#e6e8e8'); R=[mat(c) for c in ('#5a2a86','#b02a30','#d9b04a','#3a6a4a','#c9d3dc','#27408c','#b8722c','#e8e2d0','#6a88b0')]
+    [bpy.data.objects.remove(o) for o in list(b.children) if o.name.startswith('collar')]; [obj('col',[(sx*.02,.243,.135),(sx*.085,.20,.215),(sx*.10,.205,.13),(sx*.06,.243,.07)],[(0,1,2,3)],mat('#cfdbe6'),None,b) for sx in (1,-1)]; S=mat('#c9cfd2'); R=[mat(c) for c in ('#5a2a86','#b02a30','#d9b04a','#3a6a4a','#c9d3dc','#27408c','#b8722c','#e8e2d0','#6a88b0')]
     for r_ in range(3):
         for c in range(3): box((.062,.018,.030),R[r_*3+c],b,(-.19+.066*(c-1),.218,-.02-.036*r_))   # his left chest is -X: the figure faces the lens
-    for sx in (1,-1): w=empty('eag',b,(sx*.30,.05,.145),(.35,0,0)); obj('wings',[(0,0,.0),(-.075,.0,.035),(-.045,0,-.012),(.075,0,.035),(.045,0,-.012),(0,0,-.045)],[(0,1,2),(0,3,4),(0,2,5),(0,4,5)],S,None,w)
+    for sx in (1,-1): ico(.030,S,b,(sx*.27,.09,.145),1,scale=(1.5,.8,.5))
     for sx in (1,-1): box((.10,.02,.022),S,b,(sx*.0-.19,.224,.045)) if sx>0 else None
     fl=flag_us(None,(-1.5,1.6,-.7),2.6,1.7,wind=.35); on(h,lambda t:setattr(h,'rotation_euler',(.0,0,.42-.44*ease((t-.2)/.8)))); return lambda t:aim(s.camera,V((-.16+.07*t,-2.55+.12*t,.40)),V((0,0,.33)),41,0)
 def s26():   # the first frame again, and nobody in it
@@ -502,12 +524,12 @@ def s26():   # the first frame again, and nobody in it
         for i in range(4): tube((sx*.13,0,-5.0),((i-1.5)*.62,(.32 if i%2 else -.32),.55+.12*i),.012,.012,W,p,4)
         P=[(sx*.13,0,0),(sx*.17,.03,-.30),(sx*.13,.05,-.62),(sx*.16,.02,-.86),(sx*.05,.10,-.98)]; [tube(a,b,.028,.028,H,e,5) for a,b in zip(P,P[1:])]
     box((.30,.03,.05),H,e,(0,.05,-.42)); box((.30,.03,.05),H,e,(0,.05,-.66)); box((.09,.04,.08),mat('#b9bcbc'),e,(0,.07,-.42))
-    leaves(((-12,-6),(-2,2),(2,10)),10,2,.5); return lambda t:aim(s.camera,V((-7.0+.20*t,-6.6+.10*t,3.3)),V((-9.2,.6,5.6)),29,.03)
+    leaves(((-12,-6),(-2,2),(2,10)),10,2,.5); return lambda t:aim(s.camera,V((-7.2+.20*t,-6.0+.10*t,3.5)),V((-9.15,.6,5.15)),40,.03)
 def s27():
     s=world({**EVE,'fogd':1500,'ao':0,'sun':(-.10,.8,.24)},9,far=True); lib('hackford').sun_disc(80,1900,.155,-.04); g=empty('fl'); C=canopy(jungle_kit(top_only=True),(-110,110),(-20,300),12,(12,19),5,g,-46); q=lambda t:ease(t/2.4)
     L=loh(); moves(L,lambda t:V((0,16+9*t,0))+shake(t,.25,1),lambda t:(-.09,.03*math.sin(t),.05)); J=flyman(L,(.05,-.12,.24),pi/2+.35); pose(J,legL=1.25,shinL=-1.0,legR=1.15,shinR=-.7,body=.15); J['root'].scale=(.92,)*3
     for i,(x,y,z) in enumerate(((-13,34,4.5),(12.5,40,6),(-22,56,9),(22,62,10.5))): h=hu(gunner=i<2); moves(h,lambda t,x=x,y=y,z=z,i=i:V((x,y+9*t,z))+shake(t+i*4,.5,.7),lambda t,i=i:(-.10,.04*math.sin(t+i),.0))
-    return lambda t:aim(s.camera,V((-1.8-1.0*q(t),6.5-11*q(t),2.2+2.6*q(t))),V((.2,30,3.4+1.6*q(t))),29,0)
+    return lambda t:aim(s.camera,V((-1.8-1.0*q(t),6.0-7*q(t),2.4+2.2*q(t))),V((.2,30,.6+.2*q(t))),30,0)
 COUNT_SHOTS=()
 LABELS=[(0,2.55,['TRUE STORY'],285),(6.5,9.6,['SEPTEMBER 3, 1968','SOUTH VIETNAM'],285),(10.0,12.0,['1ST LT. CARL P. PARLATORE','F-4C PHANTOM, BACK SEAT'],1465),(37.2,40.1,['UH-1 HUEY','U.S. ARMY'],285),(54.4,56.6,['LOH-6 CAYUSE','U.S. ARMY'],285),(60.95,62.4,['MAJ. TOM ASSALONE','FRONT SEAT'],1465),(72.7,75.0,['COL. CARL P. PARLATORE','U.S. AIR FORCE, RETIRED 1992'],1465)]
 SOURCE=(72.7,'SOURCE: NATIONAL PURPLE HEART HONOR MISSION')
