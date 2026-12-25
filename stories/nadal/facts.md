@@ -27,7 +27,7 @@ Sources
 | Last man back to the creek bed | B11 |
 | The platoon held out all night and was reached the next day, by others | A |
 | 79 Americans killed at X-Ray | A, FOX |
-| Silver Star; still speaks of the pain of losing his men | MT, FOX, WPRI |
+| Silver Star; in 2016 still spoke of the pain of losing his men (film: "Years later, Nadal still spoke of them") | MT, FOX, WPRI |
 
 Conflicts, worded around
 - Distance of the attack: about 50 yards (B11) or 150 metres (A). Film: "They don't get far."

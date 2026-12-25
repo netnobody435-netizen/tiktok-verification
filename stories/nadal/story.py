@@ -33,7 +33,7 @@ L=[
 ("s23","Behind that white wall, they carry each other back.",0.5),
 ("s24","The lost platoon held on all night. Help came the next day.",0.35),
 ("s25","Seventy-nine Americans died at X-Ray.",0.35),
-("s26","Nadal still talks about the men he lost.",0.4),
+("s26","Years later, Nadal still spoke of them.",0.179),
 ("s27","He was the first man over the bank.",0.3),
 ("s28","And the last man back.",1.0),
 ]
