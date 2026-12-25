@@ -15,7 +15,7 @@ def main(st,SD,WD,ROOT,preview=None):
     cards=[]
     for l in L:
         if l['shot'] in st.COUNT_SHOTS: cards.append(dict(s=l['start'],e=l['start']+.75,num=str(len([c for c in cards if 'num' in c])+1))); continue
-        ws=l['text'].split(); w=[len(x)+2+(4 if x[-1] in ',.:' else 0)+(7 if x[:4].isdigit() else 5 if x[:3].isdigit() else 0) for x in ws]; tot=sum(w)-(4 if ws[-1][-1]=='.' else 0); t=l['start']; k=(l['end']-l['start'])/tot; tm=[]
+        ws=l['text'].split(); sp=lambda x:getattr(st,'SAY',{}).get(x.strip(',.:?')); w=[(len(sp(x)) if x[0].isdigit() and sp(x) else len(x)+(7 if x[:4].isdigit() else 5 if x[:3].isdigit() else 0))+2+(4 if x[-1] in ',.:' else 0) for x in ws]   # numbers last as long as they are spoken; tot=sum(w)-(4 if ws[-1][-1]=='.' else 0); t=l['start']; k=(l['end']-l['start'])/tot; tm=[]
         for x,y in zip(ws,w): tm.append((x.upper(),t,t+y*k)); t+=y*k
         # clauses -> balanced groups of up to 3 words
         cl=[[]]

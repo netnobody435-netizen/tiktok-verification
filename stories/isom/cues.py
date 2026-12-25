@@ -28,9 +28,9 @@ for k in range(7): add(fx,step(500,5200,.9),11.95+k*.29+rng.uniform(0,.05),.55,r
 for k in range(6): add(fx,bp(rng.normal(size=int(.2*SR)),150,900)*np.hanning(int(.2*SR)),11.9+k*.33,.7,-.2)
 for i,a in enumerate(np.arange(14.0,17.3,.64)): add(fx,step(),a,.45)
 # the planes: a low drone that arrives before the picture
-eng=sum(np.sign(np.sin(2*np.pi*f*tt+np.sin(2*np.pi*.7*tt+f)))*.25 for f in (71,73.5,76,142)); eng=bp(eng,60,700); lane(eng,[(0,0),(18.9,0),(19.7,.30),(22.8,.42),(23.0,.10),(24.4,.02),(24.6,0),(73.4,0)])
-add(fx,wail(H1-22.95),22.95,.55)
-add(fx,boom(.9,130),H1,1.1); add(fx,metal(420,1.0),H1,1.3); add(fx,(lambda t:bp(rng.normal(size=len(t)),300,9000)*np.exp(-t*70)*1.7)(T(.12)),H1,1.8)
+eng=sum(np.sign(np.sin(2*np.pi*f*tt+np.sin(2*np.pi*.7*tt+f)))*.25 for f in (71,73.5,76,142)); eng=bp(eng,60,700); lane(eng,[(0,0),(18.9,0),(19.7,.26),(22.8,.36),(23.0,.08),(24.4,.02),(24.6,0),(73.4,0)])
+add(fx,wail(H1-22.95),22.95,.34)
+add(fx,boom(.6,130),H1,.42); add(fx,metal(420,.6),H1,.45); add(fx,(lambda t:bp(rng.normal(size=len(t)),300,9000)*np.exp(-t*70)*1.7)(T(.12)),H1,.95)
 # one second of water, then the magazine
 add(fx,boom(3.2,120),BM,1.6); add(fx,boom(2.6,60),BM+.16,1.2); add(fx,(lambda t:bp(rng.normal(size=len(t)),200,8000)*np.exp(-t*9)*1.4)(T(.8)),BM,1.2); add(fx,crumble(2.2,16),BM+.6,.35)
 lane(fire,[(0,0),(26.2,0),(26.7,.30),(28,.22),(31,.20),(31.2,.10),(33.5,.07),(33.7,0),(73.4,0)])
