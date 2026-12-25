@@ -159,10 +159,15 @@
    "war": "WWII",
    "url": "https://www.purpleheartmission.org/stories-of-valor/water-tender-second-class-warren-craig-united-states-navy-world-war-ii-a-story-of-valor",
    "hook": "Injured near Guadalcanal, 1942",
-   "status": "making",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": ""
+   "status": "scheduled",
+   "scheduled_for": "2027-01-02T10:00:00-05:00",
+   "post_ids": {
+    "metricool_tiktok": 485674060,
+    "uuid_tiktok": "-8660729355786694872",
+    "metricool_youtube": 485674082,
+    "uuid_youtube": "4521618453712095757"
+   },
+   "notes": "75.0 s. December full (20 of 20). The page's date for joining USS Shubrick is impossible (she was commissioned in February 1943), so the film gives none. Next free slot: 2 January 12:00 ET."
   },
   {
    "slug": "nadal",
@@ -188,6 +193,72 @@
    "scheduled_for": null,
    "post_ids": {},
    "notes": ""
+  },
+  {
+   "slug": "parlatore",
+   "name": "Carl Pio Parlatore",
+   "war": "Vietnam",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/us-air-force-carl-pio-parlatore-vietnam",
+   "hook": "F-4 backseat pilot at Cam Ranh Bay, September 1968",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": "Hook from the list page only; read the story first."
+  },
+  {
+   "slug": "biles",
+   "name": "Denzil \"Buster\" Biles",
+   "war": "WWII",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/army-pfc-denzil-biles",
+   "hook": "Anzio, February 1944",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": "Hook from the list page only; read the story first."
+  },
+  {
+   "slug": "loren-anderson",
+   "name": "Loren Anderson",
+   "war": "WWII",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-corporal-loren-anderson-wwii",
+   "hook": "A midnight patrol walks into a courtyard of guns",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": "Hook from the list page only; read the story first."
+  },
+  {
+   "slug": "reeff",
+   "name": "James Reeff",
+   "war": "Vietnam",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/us-marine-corps-lcpl-james-reeff-vietnam",
+   "hook": "Wounded in Operation Starlite, August 1965",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": "Hook from the list page only; read the story first."
+  },
+  {
+   "slug": "patton",
+   "name": "Curtis Ray Patton",
+   "war": "Vietnam",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/vietnam/us-army-staff-sergeant-curtis-ray-patton",
+   "hook": "The advance toward Hue, February 4, 1968",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": "Hook from the list page only; read the story first."
+  },
+  {
+   "slug": "palmieri",
+   "name": "Vincent Palmieri Jr.",
+   "war": "Vietnam",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/us-marine-corps-cpl-vincent-palmieri-jr-vietnam",
+   "hook": "1/9 Marines, Operation Buffalo",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": "Hook from the list page only; read the story first."
   }
  ]
 }

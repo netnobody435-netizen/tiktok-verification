@@ -60,3 +60,12 @@ This branch is public. Do not commit any file from the seven repos to it.
 - `captions.py` now gives a number the time it takes to say it, when it is in `SAY`.
 - A sound hit in the middle of a line masks the voice: keep it under half strength there.
 - 2026-12-25 06:20 ET: Metricool still had no view counts for the 23 to 25 December posts.
+
+## Learned while making Craig (2026-12-25)
+- `python engine/quick.py <slug> all 4 26` checks every shot in under a minute, one process per shot; a broken shot does not stop the rest. Use it instead of `sheet`.
+- New models in stories/craig/story.py, call with `lib('craig')`: `swell` (a sea that moves; `H` is the height things float at), `swimmer`, `kapok` life jacket, `shark`, `destroyer` (1942, any hull number) with `ddwake`, `lcvp` landing craft, `marine43`, `tar` (sailor in dungarees), `jalopy`, `auto` (1940s car), `spout`, `streak`, `flash`, `glints`, `foam`, `sund`.
+- `number` card: `run=1.95` counts at an even pace, to match a spoken count.
+- Keep `flash` under 3 m on a ship at the moment of a HIT: the freeze holds that frame, and a big one is a flat blob.
+- `disc()` puts its points at `loc`, so build it at the origin if you want to move it.
+- Check a page's dates against the ship's own Navy history: this page had him aboard a ship two months before she was commissioned.
+- 2250 frames took about 37 minutes; the whole run about 2 hours. Metricool still had no view counts at 10:55 ET.
