@@ -1,0 +1,161 @@
+{
+ "lines": [
+  {
+   "shot": "s01",
+   "text": "He's hanging in a tree. Someone is shooting at him.",
+   "start": 0.05,
+   "end": 2.563
+  },
+  {
+   "shot": "s02",
+   "text": "And they keep missing.",
+   "start": 2.764,
+   "end": 3.764
+  },
+  {
+   "shot": "s03",
+   "text": "He thinks he knows why. He's the bait.",
+   "start": 4.164,
+   "end": 6.089
+  },
+  {
+   "shot": "s04",
+   "text": "September 3rd, 1968. South Vietnam.",
+   "start": 6.489,
+   "end": 9.658
+  },
+  {
+   "shot": "s05",
+   "text": "Lieutenant Carl Parlatore flies in the back seat of an F-4 Phantom.",
+   "start": 9.908,
+   "end": 14.112
+  },
+  {
+   "shot": "s06",
+   "text": "A Special Forces camp is under siege.",
+   "start": 14.412,
+   "end": 16.305
+  },
+  {
+   "shot": "s07",
+   "text": "A hidden gun is hitting the supply planes. For hours, nobody can find it.",
+   "start": 16.505,
+   "end": 20.907
+  },
+  {
+   "shot": "s08",
+   "text": "On their first pass, the gun finds them.",
+   "start": 21.307,
+   "end": 23.414
+  },
+  {
+   "shot": "s09",
+   "text": "The jet rolls out of control. Both men eject.",
+   "start": 24.414,
+   "end": 27.166
+  },
+  {
+   "shot": "s10",
+   "text": "He wakes up in a tree, above a bomb crater.",
+   "start": 27.916,
+   "end": 30.188
+  },
+  {
+   "shot": "s11",
+   "text": "His shoulder is broken. So is his knee.",
+   "start": 30.588,
+   "end": 32.782
+  },
+  {
+   "shot": "s12",
+   "text": "With one good arm, he calls for help.",
+   "start": 33.082,
+   "end": 34.906
+  },
+  {
+   "shot": "s13",
+   "text": "But who flies into a trap?",
+   "start": 35.306,
+   "end": 36.583
+  },
+  {
+   "shot": "s14",
+   "text": "An Army helicopter does. It hovers over the crater.",
+   "start": 37.083,
+   "end": 40.135
+  },
+  {
+   "shot": "s15",
+   "text": "Two of the crew jump out, and get him down.",
+   "start": 40.435,
+   "end": 42.586
+  },
+  {
+   "shot": "s16",
+   "text": "They're carrying him back when the guns open up.",
+   "start": 42.886,
+   "end": 44.998
+  },
+  {
+   "shot": "s17",
+   "text": "The helicopter falls, almost on top of him.",
+   "start": 45.298,
+   "end": 47.761
+  },
+  {
+   "shot": "s18",
+   "text": "It rolls right. If it rolls left, he's dead.",
+   "start": 48.861,
+   "end": 51.219
+  },
+  {
+   "shot": "s19",
+   "text": "Now the sky fills with American aircraft.",
+   "start": 51.719,
+   "end": 53.814
+  },
+  {
+   "shot": "s20",
+   "text": "And one tiny helicopter lands in the crater.",
+   "start": 54.164,
+   "end": 56.537
+  },
+  {
+   "shot": "s21",
+   "text": "It takes him out. Others come for the crew.",
+   "start": 56.887,
+   "end": 59.169
+  },
+  {
+   "shot": "s22",
+   "text": "They all live. So does the pilot from the front seat.",
+   "start": 59.469,
+   "end": 62.203
+  },
+  {
+   "shot": "s23",
+   "text": "Seven months later, he's flying again. This time, in the front.",
+   "start": 62.703,
+   "end": 66.099
+  },
+  {
+   "shot": "s24",
+   "text": "He flies over 330 combat missions, and retires a colonel.",
+   "start": 66.449,
+   "end": 70.766
+  },
+  {
+   "shot": "s26",
+   "text": "Maybe he was the bait.",
+   "start": 71.216,
+   "end": 72.301
+  },
+  {
+   "shot": "s27",
+   "text": "They came for him anyway.",
+   "start": 72.701,
+   "end": 74.025
+  }
+ ],
+ "total": 75.42545833333332
+}
