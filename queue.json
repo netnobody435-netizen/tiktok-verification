@@ -50,7 +50,7 @@
    "status": "assigned",
    "scheduled_for": null,
    "post_ids": {},
-   "notes": "Half rendered on branch war-stories-leavey; stopped 2026-12-24 09:27 when the machine restarted. Waiting for the owner."
+   "notes": "Rendering 2026-12-24 on branch war-stories-leavey."
   },
   {
    "slug": "hackford",
@@ -158,10 +158,13 @@
    "war": "Vietnam",
    "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-col-ramon-tony-nadal-vietnam",
    "hook": "7th Cavalry officer",
-   "status": "assigned",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Rendering 2026-12-24 on branch war-stories-nadal."
+   "status": "scheduled",
+   "scheduled_for": "2026-12-24T22:00:00-05:00",
+   "post_ids": {
+    "metricool_tiktok": 485091993,
+    "metricool_youtube": 485092018
+   },
+   "notes": "TikTok 2026-12-24 22:00, YouTube 2026-12-25 12:00 (daily upload quota)."
   },
   {
    "slug": "pixler",
