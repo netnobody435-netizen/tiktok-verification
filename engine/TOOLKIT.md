@@ -43,3 +43,5 @@ This branch is public. Do not commit any file from the seven repos to it.
 - New in lp.py: `fig` + `pose`, `run_cycle`, `reach`, `salute` (jointed people), `bust` (portrait), `barracks`, `palm`, `val`, `flag_us`, `ridge`, `puffs`, `column`. `zero()` takes pale 1941 colours.
 - A stack in `simulate` can stay standing after a weak blast: use several blasts at speed 13 to 17 across the ground floor.
 - Story pages open for the web reader only once their address has turned up in a search in the same run: search the name first.
+- Grassy or very detailed films can come out over 95 MB (Nadal: 122). Re-encode the finished file once at 8 Mbit/s with `-c:a copy`, then run qc again.
+- After `lean`, compare one finished frame with the version without it. If something looks flat, a special material lost its light.

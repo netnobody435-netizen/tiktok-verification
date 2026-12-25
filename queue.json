@@ -47,10 +47,13 @@
    "war": "GWOT",
    "url": "https://www.purpleheartmission.org/stories-of-valor/megan-leavey-corporal-united-states-marine-corps",
    "hook": "Marine reunited with her military dog Rex",
-   "status": "assigned",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Rendering 2026-12-24 on branch war-stories-leavey."
+   "status": "scheduled",
+   "scheduled_for": "2027-01-01T10:00:00-05:00",
+   "post_ids": {
+    "metricool_tiktok": 485145747,
+    "metricool_youtube": 485145756
+   },
+   "notes": "Finished 2026-12-24; December posts were used up, so first January slot."
   },
   {
    "slug": "hackford",
@@ -78,7 +81,7 @@
     "metricool_tiktok": 485018024,
     "metricool_youtube": 485023215
    },
-   "notes": "TikTok published 2026-12-24 20:14. YouTube failed on the daily upload quota, so it is set for 2026-12-25 10:00 ET."
+   "notes": "TikTok published 2026-12-24 20:14. YouTube failed on the daily upload quota, so it is set for 2026-12-25 10:00 ET. TikTok confirmed live."
   },
   {
    "slug": "davis",
@@ -164,7 +167,7 @@
     "metricool_tiktok": 485091993,
     "metricool_youtube": 485092018
    },
-   "notes": "TikTok 2026-12-24 22:00, YouTube 2026-12-25 12:00 (daily upload quota)."
+   "notes": "TikTok 2026-12-24 22:00, YouTube 2026-12-25 12:00 (daily upload quota). TikTok confirmed live."
   },
   {
    "slug": "pixler",
