@@ -216,7 +216,7 @@ SZ=lambda x,y:(x*.30 if x>0 else x*.45)-.42
 def s05():   # two of them on the side of the mountain
     s=slope(SNOW); A=climber(RED); B=climber(BLU,'#4a4038',cap='#d9a03c',pack='#5a7a4a',h=1.74); v=.75
     walk(A,lambda t:(.7+.05*t,9+v*t,SZ(.7,0)),v,0); walk(B,lambda t:(.35+.05*t,5.6+v*t,SZ(.35,0)),v,1.6); wp=L_().wp; rope(lambda t:wp(A['body'],(0,-.1,.02)),lambda t:wp(B['body'],(0,.15,.02)))
-    return lambda t:aim(s.camera,V((-1.7,-.6+.5*t,2.2)),V((3.2,24,5.8)),31,.0)
+    return lambda t:aim(s.camera,V((-1.7,-.6+.5*t,2.2)),V((3.2,24,2.2)),31,.0)
 def s05b():   # white-out: no path in any direction
     s=reset({**SNOW,'fogd':17,'fog':'#dfe7f1','sky_top':'#cfdbea','sky_hor':'#e6edf5','sky_bot':'#dfe7f1','sunp':1.5,'sun':(-.4,-.4,.7)}); terrain(200,60,.5,8,('#eaf1fa','#dde7f5','#f3f7fc'),(0,40,-.3),4)
     for i,(x,y,r) in enumerate(((-3.6,9,1.1),(4.2,13,1.5),(-6,19,2.2),(1.2,24,1.6))): ico(r,mat('#6b6470'),None,(x,y,0),1,.25,(1,1,1.2),i)
@@ -233,7 +233,7 @@ def s06():   # locked frame, the stars wheel over them
     s=reset({**SNITE,'fogd':900}); e=heavens(420,5,True,1.25); terrain(300,60,.7,9,('#c9d6f2','#b9c8ea','#d6e0f6'),(0,110,-.45),6); volcano(-90,560,300,210,-60,4); ridge(420,40,'#46568f',6,1500,140,60,-20); ax=V((0,math.cos(LAT),math.sin(LAT)))
     A=climber(RED); B=climber(BLU,'#4a4038',cap='#d9a03c',pack='#5a7a4a',h=1.74); huddle(s,A,B); join(B,lambda t:sitting(B,(.62,5.25,.0),pi+.55,-.30+.02*math.sin(t*3))); join(A,lambda t:sitting(A,(-.15,5.20,.0),pi-.45,-.05+.25*ease((t-.3)/.8)))
     e.rotation_mode='QUATERNION'; from mathutils import Quaternion as Q; on(e,lambda t:setattr(e,'rotation_quaternion',Q(ax,-.75+.62*t)))
-    return lambda t:aim(s.camera,V((.15,-1.0,1.25)),V((.12,6,2.45)),27,.0)
+    return lambda t:aim(s.camera,V((.15,-1.0,1.25)),V((.12,6,.75)),27,.0)
 def s06b():   # he tries to lift him. It does not work
     s=reset({**SNOW,'fogd':300,'sun':(-.55,-.45,.42),'sunc':'#ffdcae'}); terrain(300,60,.7,9,('#eaf1fa','#dde7f5','#f3f7fc'),(0,110,-.45),6); volcano(-90,560,300,210,-60,4); ridge(420,40,'#8fa6cf',6,1500,140,60,-20)
     A=climber(RED); B=climber(BLU,'#4a4038',cap='#d9a03c',pack='#5a7a4a',h=1.74); huddle(s,A,B)
@@ -243,7 +243,7 @@ def s06b():   # he tries to lift him. It does not work
 def s07():   # one line of footprints
     s=slope({**SNOW,'sun':(.55,.35,.42)},5); A=climber(RED); v=1.25; P=lambda t:(-.4+.10*math.sin(t),7+v*t,SZ(-.4,0)); walk(A,P,v,0,0)
     quads([((-.4+(-.11 if i%2 else .11),6.8+v*2-i*.62-1.2,SZ(-.4,0)+.13),(.07,0,0),(0,.16,0)) for i in range(18)],mat('#a9bcdd'))
-    return lambda t:aim(s.camera,V((1.0,1.0+.5*t,3.9-.2*t)),V((-2.0,24,-1.0)),32,-.02)
+    return lambda t:aim(s.camera,V((1.0,1.0+.5*t,3.9-.2*t)),V((-2.0,24,-4.2)),32,-.02)
 def s07b():   # over the friend's shoulder: a line of people is coming, he is in front
     s=reset({**SNOW,'sun':(-.45,-.5,.45),'fogd':260}); terrain(300,60,.6,9,('#eaf1fa','#dde7f5','#f3f7fc'),(0,110,-.40),8); volcano(130,560,300,230,-60,3); ridge(420,46,'#8fa6cf',8,1500,140,-60,-20)
     B=climber(BLU,'#4a4038',cap='#d9a03c',pack='#5a7a4a',h=1.74); join(B,lambda t:(sitting(B,(.70,2.9,.12),.10,-.35+.55*ease((t-.35)/.5)),reach(B,'L',V((-.10,.30,.08)).lerp(V((-.36,.30,.92)),ease((t-.65)/.5)),(-1,-.2,-.4))))
@@ -294,7 +294,7 @@ def s12():   # behind the second vehicle, the handset in his good hand
 def s12b():   # the gunship comes in low over him
     L=L_(); s=L.farm({**IRAQ,'sun':(-.5,-.55,.5),'fogd':300,'sky_top':'#8c9aa0'},120,dense=1); smoke_(-16,70,34,5); B=bradley(); B['root'].location=(3.6,17,0); B['root'].rotation_euler=(0,0,.2); [join(J,lambda t,J=J:(kneel(J),setattr(J['root'],'location',(J['x'],14.2,-.42)))) for J in [dict(troop(i,(x,14.2,0),0),x=x) for i,x in ((0,1.2),(2,-.6))]]
     A=apache(); moves(A,lambda t:V((-3.2+2.2*t,-6+17*t,10.5-.25*t))+shake(t,.12,3),lambda t:(-.16,.10,-.10)); lib('nadal').tracers([(-1.5,10,9.6)],(9,160,2),10,.35,.09,3,'#ffd98a',4,3.0,.07,.95,1.7)
-    return lambda t:aim(s.camera,V((0,1.0,1.5))+shake(t,.03,6),V((-.2+1.6*ease(t/2),30,9.5-3.2*ease(t/2.1))),27,.0)
+    return lambda t:aim(s.camera,V((0,1.0,1.5))+shake(t,.03,6),V((-.2+1.6*ease(t/2),30,7.6-3.4*ease(t/2.1))),27,.0)
 def s13():   # loaded into another one
     L=L_(); s=L.farm({**EVE,'fogd':170},50,dense=.8); v=4.4; B=bradley(lambda t:v*t); moves(B['root'],lambda t:(0,5+v*t,.012*math.sin(t*16)))
     for k in range(12): o=ico(1,mat(('#c9a692','#b8937f')[k%2]),None,sub=1,jit=.2,seed=k); ph=k/12; on(o,lambda t,o=o,ph=ph:(lambda a:(setattr(o,'location',(math.sin(ph*40)*1.4,1.6+v*t-a*4.2,.25+.5*a)),setattr(o,'scale',((.08+.26*a)*(1-a)**.6,)*3)))((t*.7+ph)%1))
@@ -336,8 +336,8 @@ def s16():   # down the passage and out into the evening
     return lambda t:aim(s.camera,V((-.45,1.6+.7*t,1.40)),V((.05,9,1.36)),32,.0)
 def s17():   # it lifts, and takes the only light with it
     s=plain(sky_=True,clear=4); H=hawk(); moves(H,lambda t:V((-1.0-1.5*t*t*.5,12+1.5*t*t,3.6+2.6*t+.6*t*t))+shake(t,.05,4),lambda t:(-.05-.05*t,.05*math.sin(t*1.5),.75+.10*t)); [disc(H,(sx*1.3,-1.4,.6),(sx,0,0),.10,mat(c,1.3,1,False),8) for sx,c in ((1,'#6dff9a'),(-1,'#ff6a5a'))]; disc(H,(0,3.2,-.75),(0,.5,-1),.22,mat('#fff3c4',1.3,1,False),9)
-    J=pix((.75,5.2,0),.35); join(J,lambda t:(setattr(J['root'],'location',(.75,5.2,-.10+.10*ease(t))),pose(J,body=(-.45+.35*ease((t-.5)/1.2),0,0),legL=.6-.5*ease((t-.5)/1.2),shinL=-.9+.7*ease((t-.5)/1.2),legR=.1,shinR=-.4+.3*ease((t-.5)/1.2),head=(.10+.35*ease(t/1.8),0,.1)),reach(J,'L',(-.10,.32,.72),(-1,-.2,-.4)),reach(J,'R',(.32,.06,-.08),(.8,-.8,-.2)))); puffs((-1,14,0),-.5,20,7,.9,('#5f6794','#6b7099','#535c88'),4,(1.4,2.4),(.2,.55),.35); L_().dust(60,((-5,5),(2,14),(.05,2.6)),7,(.012,.05),('#7f86b4','#6a719c'),(-2.6,-3.0,.1))
-    return lambda t:aim(s.camera,V((.10,.4,1.25))+shake(t,.03*(1-t/2.4),6),V((.05,12,3.4+1.4*t)),29,.0)
+    J=pix((.75,5.2,0),.35); join(J,lambda t:(setattr(J['root'],'location',(.75,5.2,-.10+.10*ease(t))),pose(J,body=(-.45+.35*ease((t-.5)/1.2),0,0),legL=.6-.5*ease((t-.5)/1.2),shinL=-.9+.7*ease((t-.5)/1.2),legR=.1,shinR=-.4+.3*ease((t-.5)/1.2),head=(.10+.35*ease(t/1.8),0,.1)),reach(J,'L',(-.10,.32,.72),(-1,-.2,-.4)),reach(J,'R',(.32,.06,-.08),(.8,-.8,-.2)))); puffs((-1,14,0),-.5,20,7,.9,('#6f685c','#7b7365','#625c52'),4,(1.4,2.4),(.2,.55),.35); L_().dust(60,((-5,5),(2,14),(.05,2.6)),7,(.012,.05),('#8a8272','#756e62'),(-2.6,-3.0,.1))
+    return lambda t:aim(s.camera,V((.10,.4,1.25))+shake(t,.03*(1-t/2.4),6),V((.05,12,2.5+1.2*t)),29,.0)
 def s17b():   # a speck in the sky, then nothing. He turns round: nothing there either
     s=plain(clear=3); l=empty('l',None); disc(l,(0,0,0),(0,-1,0),.8,mat('#ff6a5a',1.3,1,False),7); disc(l,(3,0,0),(0,-1,0),.8,mat('#fff3c4',1.3,1,False),7); moves(l,lambda t:(-34-8*t,300+60*t,78+5*t)); on(l,lambda t:setattr(l,'scale',(max(.001,1-t/1.05),)*3))
     J=pix((0,4.4,0),0); join(J,lambda t:(setattr(J['root'],'rotation_euler',(0,0,.15-2.3*ease((t-.75)/1.0))),pose(J,body=-.03,head=(.25*(1-ease((t-.6)/.4)),0,.2-.55*math.sin(pi*ease((t-.6)/1.2))),legL=.08,legR=-.08),reach(J,'R',(.33,.10,-.10),(.7,-.8,-.3)),reach(J,'L',(-.32,.12,-.10),(-.7,-.8,-.3)))); return lambda t:aim(s.camera,V((-.25,-.2-.25*t,1.35)),V((-.1,6,2.0)),27,.0)
