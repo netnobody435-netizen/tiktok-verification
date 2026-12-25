@@ -7,12 +7,12 @@
    "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-2lt-william-mchenry-world-war-ii-",
    "hook": "Pilot holds a burning B-24 steady so six can bail out",
    "status": "scheduled",
-   "scheduled_for": "2026-12-30T10:00:00-05:00",
+   "scheduled_for": "2027-01-01T12:00:00-05:00",
    "post_ids": {
     "tiktok_metricool": 483012072,
     "uuid": "7835354289761173611"
    },
-   "notes": "Private test published 2026-12-23 14:20 ET (Metricool 482989619)."
+   "notes": "Private test published 2026-12-23 14:20 ET (Metricool 482989619). Moved from 30 December: the 20 December posts are used up."
   },
   {
    "slug": "pirga",
@@ -37,12 +37,13 @@
    "url": "https://www.purpleheartmission.org/stories-of-valor/zachariah-fike-captain-united-states-army",
    "hook": "A tarnished medal in an antique shop leads to a story",
    "status": "scheduled",
-   "scheduled_for": "2027-01-01T12:00:00-05:00",
+   "scheduled_for": "2026-12-25T05:05:00-05:00",
    "post_ids": {
-    "metricool_tiktok": 485280319,
-    "metricool_youtube": 485280339
+    "metricool_tiktok": 485355270,
+    "uuid_tiktok": "-966195391688520639",
+    "uuid_youtube": "-2252188441609744799"
    },
-   "notes": "73.8 s. Second sources: AP 2011 and 2014, VFW, HistoryNet. December posts are used up, so the second January slot."
+   "notes": "73.8 s. Moved up from 1 January at the owner's request."
   },
   {
    "slug": "leavey",

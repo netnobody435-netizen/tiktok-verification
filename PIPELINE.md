@@ -10,11 +10,12 @@ One video at a time on one machine, never several renders together: they share t
 End story.py with the `_lean` wrapper from stories/capers/story.py: same picture, about half the render time.
 `sh engine/setup.sh`; check ffmpeg and the Anton font. Read `engine/TOOLKIT.md`: the owner wants its tools used to make every new video better.
 If one tool will not install, go on without it and say so in the report.
+Runs start every 4 hours and each has its own machine. If a story is `making` and `git log -1 --format=%cr origin/war-stories` shows a push less than 4 hours old, another run is busy: stop. While you work, push at least once an hour.
 Read `queue.json`. Resume a story in state `making`; otherwise take the first `todo`, set `making`, commit, push.
 Skip stories in state `assigned` (a parallel agent has them) and `ready` (finished, waiting for a posting slot).
 When fewer than 3 `todo` are left, add more from https://www.purpleheartmission.org/stories-of-valor-home .
-Metricool's free plan publishes 20 posts a month. If the target month already has 20 (published plus scheduled; Metricool counts each network separately, so one video on TikTok and YouTube uses 2 of the 20: about 10 videos a month), make the video but schedule it for the first open slot next month.
-If 10 or more pipeline posts are already waiting, stop: the monthly cap is the limit, so more videos would only pile up.
+Metricool's free plan publishes 20 posts per calendar month (https://help.metricool.com/main-differences-between-free-and-paid-plans-bl0v9). Only published posts count, each network separately, so a video on TikTok and YouTube uses 2: about 10 videos a month. More can be scheduled, but they are not published. Paid plans have no monthly cap; if the owner says he upgraded, ignore the cap.
+If this month's published plus waiting posts would pass 20, make the video and give it the first open slot next month. If next month is full too, stop: more videos would only pile up.
 
 ## 1. Facts
 - Read the story page in full, then find at least one independent source.
@@ -54,7 +55,7 @@ Time one frame per shot before the full render. Over 5 seconds a frame on averag
 1. Commit story, engine, queue and `videos/<slug>.mp4`; push `war-stories`. Keep the 6 newest videos.
 2. URL: https://raw.githubusercontent.com/netnobody435-netizen/tiktok-verification/war-stories/videos/<slug>.mp4
 3. getScheduledPosts: stop if this story is already there.
-4. Time: the first free slot at 10:00, 12:00 or 18:00 New York time, at least 24 hours away. The owner can cancel in that window.
+4. Time: about 5 to 10 minutes ahead, as soon as the video passes every check (owner, 2026-12-24 and again 2026-12-25; no 24-hour wait). Only when the month is full: the first free slot at 10:00, 12:00 or 18:00 New York time next month.
 5. createScheduledPost: autoPublish true; tiktokData PUBLIC_TO_EVERYONE, isAigc true, comments on, and a `title` (Metricool rejects TikTok posts without one). The reply's `media` must be a static.metricool.com address: that means Metricool copied the file. YouTube, as a second post at the same time: youtubeData type short, privacy public, madeForKids false, category EDUCATION, isAiGeneratedContent true, title under 70 characters, 5 or so tags.
 6. Caption: hook; who, where, when; "Animated retelling of a true story. Source: National Purple Heart Honor Mission."; 4 or 5 tags.
    YouTube takes only a few uploads a day through Metricool (on 2026-12-24 the sixth failed with "Quota exceeded ... Video Uploads per day"; the failed post does not retry). Send TikTok and YouTube as separate posts, and after publishing check both statuses.
