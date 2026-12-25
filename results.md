@@ -12,3 +12,4 @@
 | fike | 74 s | 2026-12-25 05:05 ET | Rapier roof pieces, pixelfx blast, 1 HIT, 2 INSERTS (years, number), contact shadow, lean | not public yet |
 | isom | 73 s | 2027-01-01 18:00 ET | pixelfx blasts, 1 HIT, 1 INSERT (years), contact shadow, lean | not public yet |
 | craig | 75 s | 2027-01-02 10:00 ET | Rapier gear, pixelfx blasts, 3 HITS, 1 INSERT (14 hours), moving sea, lean | not public yet |
+| pixler | 75 s | 2027-01-02 12:00 ET | pixelfx blasts, Rapier armour plates, 1 HIT, 1 INSERT (3 days), real star map, lean | not public yet |

@@ -189,10 +189,15 @@
    "war": "GWOT",
    "url": "https://www.purpleheartmission.org/stories-of-valor/ross-pixler-captain-united-states-army",
    "hook": "Dropped at night with no weapon, he walks back to his men by the stars",
-   "status": "making",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": ""
+   "status": "scheduled",
+   "scheduled_for": "2027-01-02T12:00:00-05:00",
+   "post_ids": {
+    "metricool_tiktok": 485947057,
+    "uuid_tiktok": "-3376169493182658615",
+    "metricool_youtube": 485947078,
+    "uuid_youtube": "-4135691036519936060"
+   },
+   "notes": "75.3 s. December full (20 published). January now has 10 of 20 posts. Next free slot: 2 January 18:00 ET."
   },
   {
    "slug": "parlatore",

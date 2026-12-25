@@ -69,3 +69,11 @@ This branch is public. Do not commit any file from the seven repos to it.
 - `disc()` puts its points at `loc`, so build it at the origin if you want to move it.
 - Check a page's dates against the ship's own Navy history: this page had him aboard a ship two months before she was commissioned.
 - 2250 frames took about 37 minutes; the whole run about 2 hours. Metricool still had no view counts at 10:55 ET.
+
+## Learned while making Pixler (2026-12-25)
+- New models in stories/pixler/story.py, call with `lib('pixler')`: `heavens` (star dome with the real Big Dipper and Polaris; change `LAT` and `LST` for place and hour), `seg` (a line that draws itself between two stars), `bradley`, `apache`, `hawk` (Black Hawk without medical markings), `hulk`, `volcano`, `slope`, `climber`, `troop`, `iraqi`, `hesco`, `ward`, `guardroom`, `convoy`, `crossed` (rifle, helmet, boots).
+- Before the full render, check the framing against captions at y 1330: aim the camera lower to lift small figures above the words. Three shots had to be rendered twice.
+- Loose dust from `ico` looks like flying rocks when it is bigger than .4 m or near the camera. Leave it out or keep it small.
+- `reset` in most films ignores `ao` under .5: keep it there in snow, dusk and night, wide `ao` is grainy with one sample.
+- `sitting` on the ground: legs 2.2, shins -2.1, root at -.78 times the scale.
+- The whole run took about 70 minutes, 2259 frames in about 50. Metricool still had no view counts at 14:57 ET.
