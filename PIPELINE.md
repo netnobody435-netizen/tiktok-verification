@@ -6,7 +6,7 @@ Also YouTube channel Heros of the Past (@HerosofthePast3, UCZnImzWx1ex05npIVO65_
 Work on branch `war-stories` only. Never touch `main` (TikTok's verification files).
 
 ## 0. Setup
-One video at a time on one machine, never several renders together: they share the same two cores and all finish late. Publish or hand over each one the moment it is done. Check that the render process is alive (new frames in the last few minutes) before reporting that it is running.
+One video at a time on one machine, never several renders together: they share the same two cores and all finish late. Check that the render process is alive (new frames in the last few minutes) before reporting that it is running.
 End story.py with the `_lean` wrapper from stories/capers/story.py: same picture, about half the render time.
 `sh engine/setup.sh`; check ffmpeg and the Anton font. Read `engine/TOOLKIT.md`: the owner wants its tools used to make every new video better.
 If one tool will not install, go on without it and say so in the report.
@@ -54,7 +54,7 @@ Time one frame per shot before the full render. Over 5 seconds a frame on averag
 1. Commit story, engine, queue and `videos/<slug>.mp4`; push `war-stories`. Keep the 6 newest videos.
 2. URL: https://raw.githubusercontent.com/netnobody435-netizen/tiktok-verification/war-stories/videos/<slug>.mp4
 3. getScheduledPosts: stop if this story is already there.
-4. Time: as soon as it is finished and passes every check, about 5 minutes ahead (owner's instruction, 2026-12-24; this replaces the 24-hour wait). If the month's 20 posts are used up, take the first free slot at 10:00, 12:00 or 18:00 New York time next month.
+4. Time: the first free slot at 10:00, 12:00 or 18:00 New York time, at least 24 hours away. The owner can cancel in that window.
 5. createScheduledPost: autoPublish true; tiktokData PUBLIC_TO_EVERYONE, isAigc true, comments on, and a `title` (Metricool rejects TikTok posts without one). The reply's `media` must be a static.metricool.com address: that means Metricool copied the file. YouTube, as a second post at the same time: youtubeData type short, privacy public, madeForKids false, category EDUCATION, isAiGeneratedContent true, title under 70 characters, 5 or so tags.
 6. Caption: hook; who, where, when; "Animated retelling of a true story. Source: National Purple Heart Honor Mission."; 4 or 5 tags.
 7. Confirm with getScheduledPosts. Save id and time in `queue.json`, status `scheduled`, push.
