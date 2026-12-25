@@ -532,3 +532,7 @@ def fine(f):
     def g(): c=f(); bpy.context.scene.cycles.samples=3; return c
     return g
 for _n in FINE: globals()[_n]=fine(globals()[_n])
+def _lean(f):   # same picture, less render time
+    def g(): c=f(); lean(); return c
+    return g
+for _n in T: globals()[_n]=_lean(globals()[_n])
