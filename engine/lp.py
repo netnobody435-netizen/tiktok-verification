@@ -1019,39 +1019,3 @@ def lean():
     for k_,m in MATS.items():
         if len(k_)!=4: continue   # a story's own special material
         col,emit,alpha,fog=k_
-        if alpha<1 or LOOK.get('rim'): continue
-        n=m.node_tree.nodes; l=m.node_tree.links; n.clear(); c=hexc(col); f=LOOK.get('fogd') if fog else 0; F=hexc(LOOK['fog'])
-        out=n.new('ShaderNodeOutputMaterial'); e=n.new('ShaderNodeEmission')
-        def vm(op,*a):
-            q=n.new('ShaderNodeVectorMath'); q.operation=op
-            for i,x in enumerate(a):
-                if isinstance(x,(tuple,list)): q.inputs[i].default_value=x
-                else: l.new(x,q.inputs[i])
-            return q.outputs[0]
-        def ma(op,*a):
-            q=n.new('ShaderNodeMath'); q.operation=op
-            for i,x in enumerate(a):
-                if isinstance(x,(int,float)): q.inputs[i].default_value=x
-                else: l.new(x,q.inputs[i])
-            return q.outputs[0]
-        if f: cam=n.new('ShaderNodeCameraData'); k=ma('EXPONENT',ma('MULTIPLY',cam.outputs['View Distance'],-1/(f*(3 if emit else 1))))
-        if emit:
-            if f: l.new(vm('MULTIPLY_ADD',k,tuple(a*emit-b for a,b in zip(c,F)),F),e.inputs[0])
-            else: e.inputs[0].default_value=(*c,1); e.inputs[1].default_value=emit
-            l.new(e.outputs[0],out.inputs[0])
-        else:
-            up,dn=[tuple(a*b for a,b in zip(hexc(LOOK[q]),c)) for q in ('amb_up','amb_dn')]; g=n.new('ShaderNodeNewGeometry'); s=n.new('ShaderNodeSeparateXYZ'); l.new(g.outputs['Normal'],s.inputs[0])
-            a_=vm('MULTIPLY_ADD',s.outputs[2],tuple((u-d)/2 for u,d in zip(up,dn)),tuple((u+d)/2 for u,d in zip(up,dn))); w=None
-            if LOOK.get('ao'):
-                ao=n.new('ShaderNodeAmbientOcclusion'); ao.samples=1; ao.inputs['Distance'].default_value=LOOK['ao']; q=LOOK.get('ao_dark',.35); w=ma('MULTIPLY_ADD',ao.outputs['AO'],1-q,q)
-            sd=V(LOOK['sun']).normalized(); E_=LOOK.get('sunp',3.2)/pi; sc=tuple(a*b*E_ for a,b in zip(hexc(LOOK['sunc']),c))   # the sun by hand: one shadow ray, no light sampling, no bounce
-            dt=n.new('ShaderNodeVectorMath'); dt.operation='DOT_PRODUCT'; l.new(g.outputs['Normal'],dt.inputs[0]); dt.inputs[1].default_value=sd; rc=n.new('ShaderNodeRaycast'); xy=n.new('ShaderNodeCombineXYZ'); [setattr(xy.inputs[i],'default_value',sd[i]) for i in range(3)]; l.new(xy.outputs[0],rc.inputs['Direction']); rc.inputs['Length'].default_value=20000
-            lit=ma('MULTIPLY',ma('MAXIMUM',dt.outputs['Value'],0),ma('SUBTRACT',1,rc.outputs['Is Hit'])); 
-            if w: a_=vm('MULTIPLY',w,a_)
-            a_=vm('MULTIPLY_ADD',lit,sc,a_)
-            if f: fo=n.new('ShaderNodeVectorMath'); fo.operation='SCALE'; fo.inputs[0].default_value=F; l.new(ma('SUBTRACT',1,k),fo.inputs['Scale']); a_=vm('MULTIPLY_ADD',k,a_,fo.outputs[0])
-            l.new(a_,e.inputs[0]); l.new(e.outputs[0],out.inputs[0])
-        m.cycles.emission_sampling='NONE'
-    for o in bpy.data.objects:
-        if o.type=='MESH': o.visible_raycast=o.visible_shadow
-    bpy.data.objects['sun'].hide_render=not(LOOK.get('rim') or any(len(k)!=4 or k[2]<1 for k in MATS))   # materials left alone above still need the lamp
