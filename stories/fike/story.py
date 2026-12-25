@@ -3,16 +3,16 @@ import random
 from lp import *
 SLUG='fike'; FPS=30; END=73.8; PCT=67
 VOICE='am_michael'; SPEED=1.1
-SAY={'Fike':'Fyke','Zachariah':'Zackuh-rye-uh','2009':'two thousand nine','2010':'twenty ten','2011':'twenty eleven','1944':'nineteen forty-four','September 11th':'September eleventh','August 7th':'August seventh','83':'eighty-three','Corrado':'Kor-rahdo','Piccoli':'Pickolee','Bagram':'Bahgrum'}
+SAY={'Fike':'Fyke','2009':'two thousand nine','2010':'twenty ten','2011':'twenty eleven','1944':'nineteen forty-four','September 11th':'September eleventh','August 7th':'August seventh','83':'eighty-three','Piccoli':'Pickolee','Bagram':'Bahgrum'}
 L=[
 ("s01","A rocket hits the building where he's asleep.",0.25),
 ("s02","At home, he already has a Purple Heart.",0.3),
 ("s02","It isn't his.",0.55),
-("s03","Captain Zachariah Fike, Vermont National Guard.",0.35),
+("s03","Captain Zachariah Fike, Vermont National Guard.",0.291),
 ("s04","Christmas, 2009. His mother hands him a gift.",0.25),
 ("s05","A hundred dollars, in an antique shop.",0.35),
 ("s06","On the back, there's a name.",0.3),
-("s07","Corrado Piccoli.",0.45),
+("s07","Corrado Piccoli.",0.468),
 ("s08","Born in Italy. Raised in Watertown, New York.",0.3),
 ("s09","Killed in France in 1944. He was twenty.",0.7),
 ("s10","His medal got lost.",0.25),
@@ -27,11 +27,11 @@ L=[
 ("s18","But a cemetery keeps records.",0.25),
 ("s18b","They lead to a church.",0.35),
 ("s19","And there, a nun. She is 83.",0.55),
-("s20","She knows Corrado's sister.",0.35),
+("s20","She knows Corrado's sister.",0.424),
 ("s20","So she picks up the phone.",1.3),
 ("s21","August 7th, 2011. Purple Heart Day.",0.35),
 ("s22","In Watertown, his family fills the room.",0.3),
-("s23","And Corrado's medal is back with them.",0.6),
+("s23","And Corrado's medal is back with them.",0.629),
 ("s24","Since then, he has helped send hundreds more home.",0.5),
 ("s25","He had a Purple Heart that wasn't his.",0.4),
 ("s25","So he took it home.",1.4),
@@ -88,7 +88,7 @@ def fikebust(shirt=ACU,cap=True,par=None,arms=(1,-1)):
         for o in list(b.children):
             if o.name.startswith(('collar','box')): bpy.data.objects.remove(o)
         loft([ring_z(.17,.155,.135),ring_z(.225,.115,.108)],mat('#ab9568'),None,b); crop_hair(h,HRF)
-    if cap: lib('leavey').cover8(h,shirt)
+    if cap: lib('leavey').cover8(h,shirt); loft([ring_z(.395,.180,.200,8),ring_z(.436,.165,.185,8)],mat(shirt[0]),None,h)
     return b,h
 def folk(i,loc,rot=0,h=None,coat=None):
     """ordinary people, 2010 and 2011"""
@@ -141,9 +141,9 @@ ROOM=dict(sun=(-.55,-.55,.62),sunc='#ffe3b6',sunp=2.5,amb_up='#a3aecb',amb_dn='#
 def s02():
     s,c=bedroom(ROOM); motes(26,((-.9,.9),(-.8,.6),(.9,2.0)))
     return lambda t:aim(s.camera,V((.40-.11*t,-2.0+.95*ease(t/3.3),1.55-.03*t)),V((.06-.02*t,.35,1.27-.02*t)),36,.0)
-GREEN=dict(sun=(.5,.55,.55),sunc='#ffeccb',sunp=2.8,amb_up='#a9c2e6',amb_dn='#94907a',fog='#dfe8e4',fogd=420,sky_top='#5b98d6',sky_hor='#eef0dc',sky_bot='#cfd8c0',ao=.8)
+GREEN=dict(sun=(.5,.75,.28),sunc='#ffeccb',sunp=2.8,amb_up='#a9c2e6',amb_dn='#94907a',fog='#dfe8e4',fogd=420,sky_top='#5b98d6',sky_hor='#eef0dc',sky_bot='#cfd8c0',ao=.8)
 def s03():
-    s=reset(GREEN); terrain(420,34,2.2,40,('#6f9a54','#7da55d','#648c4b'),(0,-150,-2.0),3); ridge(-300,46,'#7f9f95',4,1200,120,0,-8); ridge(-420,82,'#95afb0',8,1500,140,0,-8); [tree((-16+i*4.4,-26-(i%3)*7,-1),9+(i%3)*2,i,('#557f45','#668f50','#487039')) for i in range(9)]
+    s=reset({**GREEN,'ao':.4}); terrain(420,34,2.2,40,('#6f9a54','#7da55d','#648c4b'),(0,-150,-2.0),3); ridge(-300,46,'#7f9f95',4,1200,120,0,-8); ridge(-420,82,'#95afb0',8,1500,140,0,-8); [tree((-16+i*4.4,-26-(i%3)*7,-1),9+(i%3)*2,i,('#557f45','#668f50','#487039')) for i in range(9)]
     tube((-1.15,-3.2,-1),(-1.15,-3.2,6),.045,.035,mat('#dcdcd4'),None,6); flag_us(None,(-1.15,-3.2,1.75),1.9,1.0,rot=pi); b,h=fikebust()
     box((.17,.012,.035),mat('#6b705e'),b,(-.17,.214,-.045)); [box((.034,.012,.045),mat('#2f3228'),b,(x,.236,-.09)) for x in (-.022,.022)]
     on(h,lambda t:setattr(h,'rotation_euler',(.02*math.sin(t*1.6),0,-.42+.42*ease((t-.25)/.9)))); on(b,lambda t:setattr(b,'location',(.10,0,.62+.005*math.sin(t*2))))
@@ -318,7 +318,7 @@ def s18b():
     s=snowland({**SNOWD,'sun':(-.5,-.55,.30),'sunc':'#ffc896','sky_top':'#5f74ac','sky_hor':'#ffd2b0','fog':'#e0cbd0','amb_up':'#8f9fd0','fogd':110}); c=church(); c.location=(.5,15,0); [bare_tree(x,y,h,i) for i,(x,y,h) in enumerate(((-6.5,15,9),(8,14,9),(-9,24,11),(11,24,11)))]; box((1.9,16,.05),mat('#c9d2e2'),None,(.5,3.5,.03)); ridge(120,16,'#a99fc0',3,500,40,0,-4)
     J=coatman((0,0,0),0); lib('davis').march(J,lambda t:(.42,4.0+1.35*t,.04),5.0,0,amp=.34); snowfall(90,((-4,4),(0,12),(0,8)),2); return lambda t:aim(s.camera,V((-.35+.1*t,-2.6+.9*t,1.35)),V((.45,15,6.6)),30,.0)
 def nun():
-    b,h=bust(None,shirt='#2b2d38',tie=None,hair='#e9e6de',hat=None,chev=0,skin='#e6b795',older=True); [bpy.data.objects.remove(o) for o in list(b.children) if o.name.startswith(('collar','box'))]; b.scale=(.86,.9,.9); W,K=mat('#f4f1e8'),mat('#23252f')
+    b,h=bust(None,shirt='#2b2d38',tie=None,hair='#e9e6de',hat=None,chev=0,skin='#e6b795'); [bpy.data.objects.remove(o) for o in list(b.children) if o.name.startswith(('collar','box'))]; b.scale=(.86,.9,.9); W,K=mat('#f4f1e8'),mat('#23252f')
     loft([[(x,y*.95-.0,z) for x,y,z in ring_z(zz,w,d,12)] for zz,w,d in ((.06,.345,.215),(.16,.27,.20),(.24,.17,.165))],W,None,b)
     vs=[]; A=[(-1.0+2.0*i/12) for i in range(13)]; prof=((.36,.172,.182,.02),(.44,.150,.165,.0),(.485,.06,.08,-.03))
     # veil: a hood round the back of the head that falls to the shoulders
@@ -330,9 +330,10 @@ def nun():
     for zz,w,d in ((.285,.158,.176),(.335,.150,.168)):
         for i in range(13): th=pi*(-.06+1.12*i/12); bd.append((w*math.cos(th),d*math.sin(th),zz))
     obj('band',bd,[(i,i+1,13+i+1,13+i) for i in range(12)],W,None,h)
+    loft([ring_z(.300,.156,.172,14),ring_z(.365,.152,.168,14),ring_z(.41,.125,.142,14),ring_z(.437,.05,.06,14)],W,None,h)
     G=mat('#8a8f98')
-    for sx in (1,-1): [tube((sx*.060+.040*math.cos(a),.178,.190+.032*math.sin(a)),(sx*.060+.040*math.cos(a+pi/4),.178,.190+.032*math.sin(a+pi/4)),.0035,.0035,G,h,4) for a in [i*pi/4 for i in range(8)]]; tube((sx*.10,.176,.195),(sx*.155,.03,.20),.0035,.0035,G,h,4); quads([((sx*.052,.166,.118),(.012,0,sx*-.016),(.001,0,.0015))],mat('#b98468'),h)
-    tube((-.02,.17,.225),(.02,.17,.225),.0035,.0035,G,h,4); quads([((0,.215,-.10),(.012,0,0),(0,0,.075)),((0,.216,-.075),(.042,0,0),(0,0,.012))],mat('#d9c27a'),b); return b,h
+    for sx in (1,-1): [tube((sx*.060+.040*math.cos(a),.196,.190+.032*math.sin(a)),(sx*.060+.040*math.cos(a+pi/4),.196,.190+.032*math.sin(a+pi/4)),.0035,.0035,G,h,4) for a in [i*pi/4 for i in range(8)]]; tube((sx*.10,.196,.195),(sx*.168,.03,.20),.0035,.0035,G,h,4)
+    tube((-.022,.196,.20),(.022,.196,.20),.0035,.0035,G,h,4); quads([((0,.215,-.10),(.012,0,0),(0,0,.075)),((0,.216,-.075),(.042,0,0),(0,0,.012))],mat('#d9c27a'),b); return b,h
 def deskphone(par=None,loc=(0,0,0),rot=0,k=1):
     e=empty('phone',par,loc,(0,0,rot)); e.scale=(k,)*3; D,D2=mat('#d8d0bc'),mat('#c4bba4'); loft([[(-.11,-.12,0),(.11,-.12,0),(.11,.12,0),(-.11,.12,0)],[(-.105,-.115,.03),(.105,-.115,.03),(.105,.115,.075),(-.105,.115,.075)]],D,None,e); pd=empty('pad',e,(.035,-.03,.052),(.19,0,0)); [box((.024,.018,.008),mat('#f7f3e6'),pd,(-.034+.034*c,.045-.027*r_,.003)) for c in range(3) for r_ in range(4)]
     [box((.05,.035,.022),D2,e,(-.072,y,z)) for y,z in ((.078,.080),(-.078,.048))]; hs=empty('hs',e,(-.072,0,.085),(.19,0,0)); loft([[(x,-.115,z) for x,z in ((-.024,-.01),(.024,-.01),(.022,.018),(-.022,.018))],[(x,-.065,z) for x,z in ((-.024,-.008),(.024,-.008),(.020,.024),(-.020,.024))],[(x,0,z) for x,z in ((-.017,.012),(.017,.012),(.015,.034),(-.015,.034))],[(x,.065,z) for x,z in ((-.024,-.008),(.024,-.008),(.020,.024),(-.020,.024))],[(x,.115,z) for x,z in ((-.024,-.01),(.024,-.01),(.022,.018),(-.022,.018))]],D,None,hs); return e,hs

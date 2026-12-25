@@ -40,9 +40,9 @@ jet=bp(rng.normal(size=N),70,1400)*.8+w2*.7; fx+=(jet*env([(0,0),(29.55,0),(29.8
 # Bagram: a flag, wind, then the same rocket
 for k in range(7): add(fx,bp(rng.normal(size=int(.12*SR)),200,1500)*np.hanning(int(.12*SR))*.7,31.8+k*.42+rng.uniform(0,.1),.30,.1)
 add(fx,scream(H1-34.0,2100,800),34.0,.42)
-add(fx,boom(2.8,115),H1,1.35); add(fx,(lambda t:bp(rng.normal(size=len(t)),300,9000)*np.exp(-t*60)*1.7)(T(.12)),H1,1.7); add(fx,crumble(1.4,26),H1+.25,.5); add(fx,boom(1.6,45),H1+.32,.35)
+add(fx,boom(1.5,115),H1,1.3); add(fx,(lambda t:bp(rng.normal(size=len(t)),300,9000)*np.exp(-t*60)*1.7)(T(.12)),H1,1.7); add(fx,crumble(.7,26),H1+.2,.45); add(fx,boom(.9,45),H1+.30,.3)
 # inside: ringing, dust, breath
-t=T(3.2); add(fx,np.sin(2*np.pi*3150*t)*np.exp(-t*1.1)*np.minimum(1,t/.05)*.05,35.6,.9); add(fx,crumble(1.8,9),36.0,.4); add(fx,wood(),37.1,.35)
+t=T(3.2); add(fx,np.sin(2*np.pi*3150*t)*np.exp(-t*1.1)*np.minimum(1,t/.05)*.05,35.6,.9); add(fx,crumble(1.8,9),36.0,.25); add(fx,wood(),37.1,.35)
 for a in (35.9,36.75,37.6): add(mu,tick(46),a,1.1); add(mu,tick(43),a+.21,.7)
 # hospital, two medals
 for a in (38.4,39.1): add(fx,tone((880,),.09,.12),a,.35,.3)
