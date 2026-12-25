@@ -137,10 +137,10 @@
    "war": "WWII",
    "url": "https://www.purpleheartmission.org/stories-of-valor/tech-sgt-dominick-detommaso-us-army-world-war-ii",
    "hook": "Combat engineer, D-Day and the Bulge",
-   "status": "todo",
+   "status": "skipped",
    "scheduled_for": null,
    "post_ids": {},
-   "notes": ""
+   "notes": "Too thin: the page does not say how he was wounded, its service years disagree, and no independent source for his own story was found (2026-12-25)."
   },
   {
    "slug": "oliver",
@@ -159,7 +159,7 @@
    "war": "WWII",
    "url": "https://www.purpleheartmission.org/stories-of-valor/water-tender-second-class-warren-craig-united-states-navy-world-war-ii-a-story-of-valor",
    "hook": "Injured near Guadalcanal, 1942",
-   "status": "todo",
+   "status": "making",
    "scheduled_for": null,
    "post_ids": {},
    "notes": ""
