@@ -9,3 +9,4 @@
 | anderson-james | 74 s | TikTok 2026-12-24 20:14 ET, YouTube 2026-12-25 10:00 ET | toolkit | just posted |
 | nadal | 76 s | TikTok 2026-12-24 22:00 ET, YouTube 2026-12-25 12:00 ET | toolkit | just posted |
 | leavey | 75 s | 2027-01-01 10:00 ET | toolkit | not public yet |
+| fike | 74 s | 2027-01-01 12:00 ET | Rapier roof pieces, pixelfx blast, 1 HIT, 2 INSERTS (years, number), contact shadow, lean | not public yet |

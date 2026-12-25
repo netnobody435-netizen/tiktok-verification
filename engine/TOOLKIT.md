@@ -45,3 +45,11 @@ This branch is public. Do not commit any file from the seven repos to it.
 - Story pages open for the web reader only once their address has turned up in a search in the same run: search the name first.
 - Grassy or very detailed films can come out over 95 MB (Nadal: 122). Re-encode the finished file once at 8 Mbit/s with `-c:a copy`, then run qc again.
 - After `lean`, compare one finished frame with the version without it. If something looks flat, a special material lost its light.
+
+## Learned while making Fike (2026-12-25)
+- Models from earlier films can be used without copying: `lib('leavey').hand(...)`, see `lib` in stories/fike/story.py. New there: medal with an engraved back, `case`, `showcase`, C-17, church, nun, desk phone, gravestones, yearbook.
+- `lean()` takes the sun from the look given to `reset`. Changing or animating the sun afterwards does nothing: put it in the look, or leave that shot out of `_lean`.
+- Portraits: keep `ao` under .5 (off) and the sun low and in front, or a cap brim turns the face dark and grainy.
+- Changing how a name is spoken moves every later line. Adjust that line's gap by the same amount and the finished frames still fit.
+- The whole film rendered in about an hour (2 to 3 s a frame).
+- 2026-12-25: Metricool had no view counts yet for the 24 December posts.

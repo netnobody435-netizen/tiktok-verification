@@ -36,10 +36,13 @@
    "war": "GWOT",
    "url": "https://www.purpleheartmission.org/stories-of-valor/zachariah-fike-captain-united-states-army",
    "hook": "A tarnished medal in an antique shop leads to a story",
-   "status": "making",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": ""
+   "status": "scheduled",
+   "scheduled_for": "2027-01-01T12:00:00-05:00",
+   "post_ids": {
+    "metricool_tiktok": 485280319,
+    "metricool_youtube": 485280339
+   },
+   "notes": "73.8 s. Second sources: AP 2011 and 2014, VFW, HistoryNet. December posts are used up, so the second January slot."
   },
   {
    "slug": "leavey",
