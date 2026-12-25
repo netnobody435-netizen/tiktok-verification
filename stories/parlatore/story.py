@@ -239,11 +239,11 @@ def high(s,k=lambda t:0,d=V((0,0,0)),tgt=V((-2.2,1.5,.6)),sh=lambda t:V((0,0,0))
 def s01():
     s=place(NEAR,None,seed=3,fl=FL); J,p=hanging(); join(J,lambda t:hurt(J,t,(.30-.45*ease((t-.9)/.35),0,-.30*ease((t-1.25)/.3))))
     shots_([(-14,21,2.0),(-4,22,2.0),(4,21,2.4)],(-9.4,-1,5.6),9,.21,3,.1,9,2.6); [chips((-9.0+.5*i,.5,10.3-.2*i),q,i) for i,q in enumerate((.55,1.25,1.95))]; leaves(((-12,-6),(-2,2),(2,10)),14)
-    return lambda t:aim(s.camera,V((-7.2+.35*t,-6.0+.30*t,3.3+.12*t))+shake(t,.05,4),V((-9.15,.6,4.75)),40,.05-.02*t)
+    return lambda t:aim(s.camera,V((-7.2+.35*t,-6.0+.30*t,3.3+.12*t))+shake(t,.05,4),V((-9.15,.6,4.15)),40,.05-.02*t)
 def s02():   # past his shoulder, to the trees they shoot from
     s=place(NEAR,None,seed=3,fl=FL); J,p=hanging(rot=pi+.1); join(J,lambda t:(hurt(J,t,(.05,0,.75-.35*ease(t/.6)))))
     shots_([(-14,21,2.0),(-7,22,2.0),(-1,22,2.2)],(-8.3,-1.2,5.3),8,.17,5,0,9,.8); chips((-10.4,.9,9.6),.35,4,14); chips((-12.3,1.0,6.2),.80,5,16)
-    return lambda t:aim(s.camera,V((-8.35+.12*t,-2.3,5.7))+shake(t,.05,9),V((-8.75,8,4.0)),26,-.03)
+    return lambda t:aim(s.camera,V((-8.35+.12*t,-2.3,5.7))+shake(t,.05,9),V((-8.75,8,2.9)),26,-.03)
 def s03():   # so small, so easy to see
     s=place(WIDE,HV[:2],seed=3,fl=FL,grass=1100); J,p=hanging(); join(J,lambda t:hurt(J,t)); shots_([(-14,21,2.0),(6,21,2.4)],(-8.6,-1,5.6),6,.42,3,0,9,1.6)
     A,B=V((-5.5,-9.5,8.2)),V(HV); return lambda t:aim(s.camera,A.lerp(B,ease(t/2.5)**1.0),V((-9.0,.6,4.6)).lerp(V((-2.2,1.5,.6)),ease(t/2.5)),29,0)
