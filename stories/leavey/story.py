@@ -42,7 +42,7 @@ T={'s01':(0,1.6),'s01b':(1.6,5.4),'s02':(5.4,6.8),'s03':(6.8,9.75),'s04':(9.75,1
 HIT1=27.85; HIT2=50.62; CLICK=63.45
 _reset=reset
 def reset(look):   # contact shadow only in the two wide shots: at small render size it is grain on faces and fur, and a third of the time
-    return _reset({**look,'ao':look.get('ao',0) if look.get('ao',0)>.5 else 0})
+    s=_reset({**look,'ao':look.get('ao',0) if look.get('ao',0)>.5 else 0}); c=s.cycles; c.use_adaptive_sampling=True; c.adaptive_min_samples=2; c.adaptive_threshold=.02; return s   # flat facets stop after 2 rays, edges get 4
 # ---------------------------------------------------------------- the dog
 BK,TN,LT,MZ='#2e2724','#b9854c','#d6ae7a','#221d1c'
 def _th(d): return math.atan2(d[0],-d[1])   # angle about X that turns local -Z to (dy,dz)
@@ -323,7 +323,7 @@ def s05():
     s=farm({**IRAQ,'sun':(-.5,-.6,.6)},70,dense=.8); v=1.15; handler(lambda t:(.35,9-v*t,0),pi,v,side=-.62,ahead=1.35,neck=.1); 
     for i,(x,y) in enumerate(((-1.5,13.5),(1.7,15),(-1.7,18))): J=trooper(ACU,'#7f8577',('#c98f68','#e0ae88','#a86f4a')[i],'#2b2018',1.8,seed=i+3); pjoin(J,lambda t,J=J,x=x,y=y,i=i:(setattr(J['root'],'location',(x,y-v*t,0)),setattr(J['root'],'rotation_euler',(0,0,pi)),pwalk(J,t,v,i*1.7,arms=False)))
     for y,x in ((23,.1),(33,-.2)): h=humvee(rot=pi); ANIM.append((h,lambda t,h=h,x=x,y=y:setattr(h,'location',(x,y-v*t,.01*math.sin(t*14)))))
-    return lambda t:aim(s.camera,V((-.75,4.3-1.10*t,.72)),V((.18,9-v*t,1.18)),33,.015)
+    return lambda t:aim(s.camera,V((-.75,4.3-1.10*t,.72)),V((.18,9-v*t,.50)),33,.015)
 def street(look):
     s=reset(look); ground(('#bfa074','#b4956a','#c8aa7e'),240,24,.05); 
     for i in range(7):
@@ -356,7 +356,7 @@ def s09():
     return lambda t:aim(s.camera,V((-11+.9*t,-22+2.2*t,14.5-1.3*t)),V((2.0,14+t,1.0)),33,-.02)
 def s09b():
     s=farm({**IRAQ,'sun':(.45,-.6,.62)},60,dense=.8); v=1.15; handler(lambda t:(.55,v*t,0),0,v,side=.62,ahead=1.45,neck=-.38,lr=.012,ph=.3); h=humvee(); ANIM.append((h,lambda t:setattr(h,'location',(0,-13+v*t,0))))
-    return lambda t:aim(s.camera,V((-1.45,3.75+v*t,.42))+shake(t,.012,4),V((.12,1.35+v*t,.86)),33,-.02)
+    return lambda t:aim(s.camera,V((-1.45,3.75+v*t,.42))+shake(t,.012,4),V((.12,1.35+v*t,.36)),33,-.02)
 def s10():
     s=farm({**IRAQ,'sun':(.6,.45,.5),'fogd':150},60,houses=False); boulder(-1.9,11,.65); K=mat('#7a5e44'); W=mat('#8d6f50')
     e=empty('roof',None,(17,-19,0)); e.rotation_euler=(0,0,.62); box((16,9,5.6),W,e,(0,-3.4,2.8)); box((16,.35,1.0),W,e,(0,1.0,6.05)); [box((1.0,.4,.18),W,e,(-7+2.0*i,1.0,6.62)) for i in range(8)]
@@ -524,7 +524,7 @@ def s24():
     f=2.9/1.75
     for i in range(46):
         rd=random.Random(i); o=ico(rd.uniform(.02,.055),mat('#ffffff'),None,sub=1); t0=(i//8)/f+.02; p=path(t0); q=V((rd.uniform(-1,1),rd.uniform(-1,1),rd.uniform(1.2,2.8))); ANIM.append((o,lambda t,o=o,t0=t0,p=p,q=q:(setattr(o,'location',p+V((d.x/vv*.3,d.y/vv*.3,0))+q*max(0,t-t0)+V((0,0,-4.9))*max(0,t-t0)**2),setattr(o,'scale',(1,)*3 if 0<t-t0<.65 else (.0001,)*3))))
-    snowfall(120,((-3.5,3.5),(-1,10),(0,4.5))); return lambda t:aim(s.camera,V((.55,-1.75-.10*t,.72)),V((.05+.08*t,5,1.02)),38,.0)
+    snowfall(120,((-3.5,3.5),(-1,10),(0,4.5))); return lambda t:aim(s.camera,V((.55,-1.75-.10*t,.72)),V((.05+.08*t,5,.72)),38,.0)
 GOLDEN=dict(sun=(-.18,.85,.24),sunc='#ffb87a',sunp=2.7,amb_up='#a08fc0',amb_dn='#8f6468',fog='#f6b888',fogd=170,sky_top='#5b62a4',sky_hor='#ffcf98',sky_bot='#f6b888',ao=.35)
 def hill(look=GOLDEN):
     s=reset(look); rd=random.Random(4); tf=[]
@@ -550,3 +550,7 @@ SOURCE=(70.6,'SOURCE: NATIONAL PURPLE HEART HONOR MISSION')
 HITS=[(HIT1,3),(HIT2,2)]
 FLASHES=[(HIT1,.12)]
 INSERTS=[(15.0,16.9,'number',dict(to=100,label='MISSIONS AND COUNTING')),(58.6,61.4,'number',dict(to=20000,label='SIGNATURES AND MORE'))]
+def _lean(f):   # same picture, less render time
+    def g(): c=f(); lean(); return c
+    return g
+for _n in T: globals()[_n]=_lean(globals()[_n])

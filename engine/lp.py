@@ -457,3 +457,9 @@ def ridge(y,h,col,seed=1,w=3400,depth=260,x=0,z=-8,n=26):
     for i in range(n):
         for k in range(3): a=i*4+k; b=a+4; fs+=[(a,b,b+1),(a,b+1,a+1)] if (i+k)%2 else [(a,b,a+1),(b,b+1,a+1)]
     return obj('ridge',vs,fs,mat(col))
+def lean():
+    """same picture, cheaper shaders: rebuilds every plain material as one emission that works out sun, shadow, sky light and fog itself. Call after the scene is built (story.py: LEAN=True)"""
+    for k_,m in MATS.items():
+        if len(k_)!=4: continue   # a story's own special material
+        col,emit,alpha,fog=k_
+
