@@ -1016,7 +1016,9 @@ def moh_navy(par):
     for sx in (1,-1): loft([[(sx*.12,.02,2.18),(sx*.50,.02,2.00),(sx*.50,-.05,2.00),(sx*.12,-.05,2.18)],[(sx*1.15,.15,3.9),(sx*1.62,.15,3.72),(sx*1.62,.08,3.72),(sx*1.15,.08,3.9)],[(sx*1.7,.5,6.0),(sx*2.2,.5,6.0),(sx*2.2,.43,6.0),(sx*1.7,.43,6.0)]],B,None,par)
 def lean():
     """same picture, cheaper shaders: rebuilds every plain material as one emission that works out sun, shadow, sky light and fog itself. Call after the scene is built (story.py: LEAN=True)"""
-    for (col,emit,alpha,fog),m in MATS.items():
+    for k_,m in MATS.items():
+        if len(k_)!=4: continue   # a story's own special material
+        col,emit,alpha,fog=k_
         if alpha<1 or LOOK.get('rim'): continue
         n=m.node_tree.nodes; l=m.node_tree.links; n.clear(); c=hexc(col); f=LOOK.get('fogd') if fog else 0; F=hexc(LOOK['fog'])
         out=n.new('ShaderNodeOutputMaterial'); e=n.new('ShaderNodeEmission')
@@ -1052,4 +1054,4 @@ def lean():
         m.cycles.emission_sampling='NONE'
     for o in bpy.data.objects:
         if o.type=='MESH': o.visible_raycast=o.visible_shadow
-    bpy.data.objects['sun'].hide_render=True
+    bpy.data.objects['sun'].hide_render=not(LOOK.get('rim') or any(len(k)!=4 or k[2]<1 for k in MATS))   # materials left alone above still need the lamp

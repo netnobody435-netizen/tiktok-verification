@@ -57,6 +57,7 @@ Time one frame per shot before the full render. Over 5 seconds a frame on averag
 4. Time: the first free slot at 10:00, 12:00 or 18:00 New York time, at least 24 hours away. The owner can cancel in that window.
 5. createScheduledPost: autoPublish true; tiktokData PUBLIC_TO_EVERYONE, isAigc true, comments on, and a `title` (Metricool rejects TikTok posts without one). The reply's `media` must be a static.metricool.com address: that means Metricool copied the file. YouTube, as a second post at the same time: youtubeData type short, privacy public, madeForKids false, category EDUCATION, isAiGeneratedContent true, title under 70 characters, 5 or so tags.
 6. Caption: hook; who, where, when; "Animated retelling of a true story. Source: National Purple Heart Honor Mission."; 4 or 5 tags.
+   YouTube takes only a few uploads a day through Metricool (on 2026-12-24 the sixth failed with "Quota exceeded ... Video Uploads per day"; the failed post does not retry). Send TikTok and YouTube as separate posts, and after publishing check both statuses.
 7. Confirm with getScheduledPosts. Save id and time in `queue.json`, status `scheduled`, push.
 Never change posts this pipeline did not make. Never reply to comments or messages.
 

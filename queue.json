@@ -72,10 +72,13 @@
    "war": "Vietnam",
    "url": "https://www.purpleheartmission.org/stories-of-valor/us-marine-corps-pfc-james-anderson-vietnam",
    "hook": "First Black Marine to receive the Medal of Honor for Vietnam service",
-   "status": "assigned",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Half rendered on branch war-stories-anderson-james; stopped 2026-12-24 09:27 when the machine restarted. Waiting for the owner."
+   "status": "scheduled",
+   "scheduled_for": "2026-12-24T20:14:00-05:00",
+   "post_ids": {
+    "metricool_tiktok": 485018024,
+    "metricool_youtube": 485023215
+   },
+   "notes": "TikTok published 2026-12-24 20:14. YouTube failed on the daily upload quota, so it is set for 2026-12-25 10:00 ET."
   },
   {
    "slug": "davis",
@@ -158,7 +161,7 @@
    "status": "assigned",
    "scheduled_for": null,
    "post_ids": {},
-   "notes": "Half rendered on branch war-stories-nadal; stopped 2026-12-24 09:27 when the machine restarted. Waiting for the owner."
+   "notes": "Rendering 2026-12-24 on branch war-stories-nadal."
   },
   {
    "slug": "pixler",
