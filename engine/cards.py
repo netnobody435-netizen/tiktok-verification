@@ -40,6 +40,7 @@ if 'CARD' in os.environ:
             d=Dot([xs[0],y,0],.2,color=GOLD).set_stroke(INK,4); l=Line([xs[0],y,0],[xs[0]+.001,y,0],color=GOLD,stroke_width=9); self.add(l,d)
             self.play(d.animate.move_to([xs[at],y,0]),l.animate.put_start_and_end_on([xs[0],y,0],[xs[at]+.001,y,0]),run_time=min(1.1,D*.35),rate_func=rate_functions.ease_in_out_cubic)
             t=T(points[at][1],52,GOLD); t.move_to([max(-4+t.width/2,min(4-t.width/2,xs[at])),y-.75,0]); self.play(FadeIn(t,scale=1.15),run_time=.25)
-        def number(self,to,label,prefix='',start=0):
+        def number(self,to,label,prefix='',start=0,run=None):   # run: seconds of counting at an even pace, label shown from the start
             v=ValueTracker(start); t=always_redraw(lambda:T(prefix+f'{round(v.get_value()):,}',150,GOLD).move_to(UP*4.9)); self.add(t)
+            if run: self.add(T(label,46).move_to(UP*3.3)); self.play(v.animate.set_value(to),run_time=run,rate_func=rate_functions.linear); return
             self.play(v.animate.set_value(to),run_time=min(1.3,D*.4),rate_func=rate_functions.ease_out_cubic); self.play(FadeIn(T(label,46).move_to(UP*3.3),shift=UP*.15),run_time=.25)
