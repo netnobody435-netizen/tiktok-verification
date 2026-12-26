@@ -248,10 +248,10 @@
    "war": "Vietnam",
    "url": "https://www.purpleheartmission.org/stories-of-valor/us-marine-corps-lcpl-james-reeff-vietnam",
    "hook": "Wounded in Operation Starlite, August 1965",
-   "status": "making",
+   "status": "skipped",
    "scheduled_for": null,
    "post_ids": {},
-   "notes": "Hook from the list page only; read the story first."
+   "notes": "Too thin: the page, a press release and a newspaper all say only that he was wounded in Operation Starlite, with no unit, place, action or injury (2026-12-26)."
   },
   {
    "slug": "patton",
@@ -259,7 +259,7 @@
    "war": "Vietnam",
    "url": "https://www.purpleheartmission.org/stories-of-valor/vietnam/us-army-staff-sergeant-curtis-ray-patton",
    "hook": "The advance toward Hue, February 4, 1968",
-   "status": "todo",
+   "status": "making",
    "scheduled_for": null,
    "post_ids": {},
    "notes": "Hook from the list page only; read the story first."
