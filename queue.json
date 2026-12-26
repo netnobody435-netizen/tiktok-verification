@@ -231,11 +231,16 @@
    "name": "Loren Anderson",
    "war": "WWII",
    "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-corporal-loren-anderson-wwii",
-   "hook": "A midnight patrol walks into a courtyard of guns",
-   "status": "making",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Hook from the list page only; read the story first."
+   "hook": "Under a church pew when a shell comes down the aisle",
+   "status": "scheduled",
+   "scheduled_for": "2027-01-03T10:00:00-05:00",
+   "post_ids": {
+    "metricool_tiktok": 486322987,
+    "uuid_tiktok": "-2364277312262419588",
+    "metricool_youtube": 486323002,
+    "uuid_youtube": "4094755872392497617"
+   },
+   "notes": "75.0 s. December full (20 published). January now has 14 of 20 posts. Next free slot: 3 January 12:00 ET. His own part in the chapel fight rests on the page alone; place, unit, night fighting there and Ohrdruf are confirmed elsewhere."
   },
   {
    "slug": "reeff",

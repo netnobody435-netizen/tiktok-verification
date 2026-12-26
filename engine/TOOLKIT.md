@@ -84,3 +84,11 @@ This branch is public. Do not commit any file from the seven repos to it.
 - Cameras near a crater or slope: check that they are above the ground there (`zg(x,y)` + 1). Six shots first looked at the inside of the earth.
 - Keep faces and actions above y 1250: aim a metre or two lower than feels right. Seven shots were rendered twice for this.
 - 2250 frames took about 75 minutes, the whole run about 100. Metricool listed the YouTube posts on 25 December 19:28 ET, still without view counts.
+
+## Learned while making Loren Anderson (2026-12-25)
+- New models in stories/loren-anderson/story.py, call with `lib('loren-anderson')`: `nave` (small church inside: night or `day=True`, door shut, open or none; real window holes, so the moon lies on the floor; `shade=False` lets the key light through walls for close work), `pew`, `barricade`, `cand`, `cross`, `low` (portrait lying on the floor), `me` and `specs` (round wire glasses, bust or small figure), `chapelx` + `town` (German village at night), `shell`, `grenade`, `chunks` (splinters), `truck` (US 2.5 ton), `camp` with `wire`, `hutw`, `tower`, `barn`, `school`, `iglesia`, `casa`, `she`.
+- `liner(funnels=((36,25),(-16,24)))` in lp.py is the Queen Elizabeth, two funnels.
+- Indoors at night: ambient must be much brighter than outdoors (`amb_up` about #8796cc), or a phone shows black.
+- Puffs indoors: grey colours and size under .45. Blue ones under blue light look like boulders.
+- `sync` piped through `head` gives a false exit 1: write it to a file.
+- 2250 frames took about 38 minutes (1 s a frame), the whole run about 70. Metricool listed the YouTube posts at 23:00 ET, still without view counts, and no TikTok rows.
