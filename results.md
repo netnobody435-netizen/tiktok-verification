@@ -13,3 +13,4 @@
 | isom | 73 s | 2027-01-01 18:00 ET | pixelfx blasts, 1 HIT, 1 INSERT (years), contact shadow, lean | not public yet |
 | craig | 75 s | 2027-01-02 10:00 ET | Rapier gear, pixelfx blasts, 3 HITS, 1 INSERT (14 hours), moving sea, lean | not public yet |
 | pixler | 75 s | 2027-01-02 12:00 ET | pixelfx blasts, Rapier armour plates, 1 HIT, 1 INSERT (3 days), real star map, lean | not public yet |
+| parlatore | 75 s | 2027-01-02 18:00 ET | pixelfx blasts, Rapier helicopter pieces, 2 HITS, 1 INSERT (330), lean | not public yet |

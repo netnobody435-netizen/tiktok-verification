@@ -205,10 +205,15 @@
    "war": "Vietnam",
    "url": "https://www.purpleheartmission.org/stories-of-valor/us-air-force-carl-pio-parlatore-vietnam",
    "hook": "Hung in a tree under fire, used as bait; the helicopter that came for him crashed",
-   "status": "making",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Hook from the list page only; read the story first."
+   "status": "scheduled",
+   "scheduled_for": "2027-01-02T18:00:00-05:00",
+   "post_ids": {
+    "metricool_tiktok": 486186431,
+    "uuid_tiktok": "-2393100776632399988",
+    "metricool_youtube": 486186257,
+    "uuid_youtube": "955420946058265591"
+   },
+   "notes": "75.0 s. December full (20 published). January now has 12 of 20 posts. Next free slot: 3 January 10:00 ET."
   },
   {
    "slug": "biles",

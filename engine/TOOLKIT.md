@@ -77,3 +77,10 @@ This branch is public. Do not commit any file from the seven repos to it.
 - `reset` in most films ignores `ao` under .5: keep it there in snow, dusk and night, wide `ao` is grainy with one sample.
 - `sitting` on the ground: legs 2.2, shins -2.1, root at -.78 times the scale.
 - The whole run took about 70 minutes, 2259 frames in about 50. Metricool still had no view counts at 14:57 ET.
+
+## Learned while making Parlatore (2026-12-25)
+- New models in stories/parlatore/story.py, call with `lib('parlatore')`: `f4` (F-4 Phantom; `opened=True` for cockpit scenes) with `tub` + `pilot` (open cockpit with a portrait in it), `loh` (OH-6), `caribou`, `birddog`, `camp` (Special Forces camp from the air), `place` (bomb crater with a jungle ring and a tree), `hanging` (man in parachute lines), `carry` (two men with a third), `spinner` (slow or stop a helicopter's rotor), `dust` (soft dust; plain `puffs` near the camera look like boulders), `trim` (ragged hairline for `crop_hair`), `radio_`.
+- `outer` closes the ground round a hole: a plain `terrain` under a crater shows through its floor.
+- Cameras near a crater or slope: check that they are above the ground there (`zg(x,y)` + 1). Six shots first looked at the inside of the earth.
+- Keep faces and actions above y 1250: aim a metre or two lower than feels right. Seven shots were rendered twice for this.
+- 2250 frames took about 75 minutes, the whole run about 100. Metricool listed the YouTube posts on 25 December 19:28 ET, still without view counts.
