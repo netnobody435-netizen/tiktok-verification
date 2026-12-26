@@ -92,3 +92,12 @@ This branch is public. Do not commit any file from the seven repos to it.
 - Puffs indoors: grey colours and size under .45. Blue ones under blue light look like boulders.
 - `sync` piped through `head` gives a false exit 1: write it to a file.
 - 2250 frames took about 38 minutes (1 s a frame), the whole run about 70. Metricool listed the YouTube posts at 23:00 ET, still without view counts, and no TikTok rows.
+
+## Learned while making Patton (2026-12-26)
+- New models in stories/patton/story.py, call with `lib('patton')`: `paddy` (flooded rice fields with banks, day or `night=True`), `isle` (a village or tree line as an island of trees), `thatch`, `grave` (round Vietnamese family grave), `yard` (village square; `bag=False` without the sandbags), `sneak` (careful walk, can freeze with `stop`), `file_`, `wade` (rings on water), `torch` (lamp with a beam), `shape` (a figure that stays a dark shape), `patch` + `pcam` (helmet on sand, one frame used three times), `gun_` (machine gun with a moving bolt), `carton` (box with flaps that open), `lakeside`, `guest` (silhouettes for living relatives), `brickchurch`.
+- No picture of the man could be read, so he is seen from behind only. Living relatives are dark shapes against bright water.
+- Story and news pages that are refused with PROVENANCE_REQUIRED open after a web search has returned their address.
+- Big see-through discs and wide beams show hard edges: use thin nested beams, and leave the glow to GLOW.
+- Night water: a grey-blue (#5b6b90). Brighter blue looks like paint under the night light.
+- Look at the caption line on every shot with a name in the picture: one caption covered the name on the headstone.
+- 2250 frames took about 45 minutes, the whole run about 85. Metricool listed ten YouTube posts at 03:10 ET, still without view counts, and no TikTok rows.

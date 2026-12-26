@@ -258,11 +258,16 @@
    "name": "Curtis Ray Patton",
    "war": "Vietnam",
    "url": "https://www.purpleheartmission.org/stories-of-valor/vietnam/us-army-staff-sergeant-curtis-ray-patton",
-   "hook": "The advance toward Hue, February 4, 1968",
-   "status": "making",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Hook from the list page only; read the story first."
+   "hook": "Left behind in the sand near Hue; his Purple Heart turned up in Dallas 58 years later",
+   "status": "scheduled",
+   "scheduled_for": "2027-01-03T12:00:00-05:00",
+   "post_ids": {
+    "metricool_tiktok": 486473763,
+    "uuid_tiktok": "919476118139849616",
+    "metricool_youtube": 486473785,
+    "uuid_youtube": "670740268635540228"
+   },
+   "notes": "75.0 s. December full (20 published). January now has 16 of 20 posts. Next free slots: 3 January 18:00 ET, 4 January 10:00 ET; then January is full. His face is never shown: no picture or description could be read."
   },
   {
    "slug": "palmieri",
