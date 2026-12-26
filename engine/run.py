@@ -6,15 +6,18 @@ slug,mode=sys.argv[1:3]; W=os.path.join(ROOT,'work',slug); os.makedirs(W,exist_o
 sp=importlib.util.spec_from_file_location('story',os.path.join(SD,'story.py')); st=importlib.util.module_from_spec(sp); sp.loader.exec_module(st)
 FPS=st.FPS; T=st.T
 def nfr(n): return round(T[n][1]*FPS)-round(T[n][0]*FPS)
+REAL=getattr(st,"REAL",False) is True   # instancing, surfaces, wet ground, bloom and light beams: engine/real.py
 def build(n):
-    import bpy; from lp import ANIM
+    import bpy,lp; from lp import ANIM; lp._REAL[0]=REAL
     camf=getattr(st,n)(); cam=bpy.context.scene.camera
-    for o in [q for q in bpy.context.scene.objects if q.type=='MESH']: o.visible_diffuse=False; o.visible_glossy=False
+    if REAL: import real; real.finish()
+    for o in [q for q in bpy.context.scene.objects if q.type=='MESH' and not REAL]: o.visible_diffuse=False; o.visible_glossy=False
     def frame(t):
         for o,f in ANIM: f(t)
         camf(t)
     return frame,cam
 def shoot(n,t,path,pct=100):
+    if REAL: import real; return real.shoot(path,pct)
     import bpy; s=bpy.context.scene; s.render.resolution_percentage=pct; s.render.filepath=path; bpy.ops.render.render(write_still=True)
 PCT=getattr(st,'PCT',100)   # 67: a third of the time; captions.py cleans and enlarges the frames. AO then takes 1 ray, not 4
 def fast():

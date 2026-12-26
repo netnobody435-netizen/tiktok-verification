@@ -5,7 +5,7 @@ pi=math.pi
 def hexc(h):
     h=h.lstrip('#'); c=[int(h[i:i+2],16)/255 for i in (0,2,4)]
     return tuple(x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4 for x in c)
-LOOK={}; MATS={}; ANIM=[]
+LOOK={}; MATS={}; ANIM=[]; _REAL=[0]   # underscore: must not reach the stories through import *. _REAL[0]=1: the realism layer in real.py, set by run.py for stories with REAL=True
 def reset(look):
     """look: sun(dir), sunc, sunp, amb_up, amb_dn, fog, fogd, sky_top, sky_hor, sky_bot"""
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -1016,6 +1016,7 @@ def moh_navy(par):
     for sx in (1,-1): loft([[(sx*.12,.02,2.18),(sx*.50,.02,2.00),(sx*.50,-.05,2.00),(sx*.12,-.05,2.18)],[(sx*1.15,.15,3.9),(sx*1.62,.15,3.72),(sx*1.62,.08,3.72),(sx*1.15,.08,3.9)],[(sx*1.7,.5,6.0),(sx*2.2,.5,6.0),(sx*2.2,.43,6.0),(sx*1.7,.43,6.0)]],B,None,par)
 def lean():
     """same picture, cheaper shaders: rebuilds every plain material as one emission that works out sun, shadow, sky light and fog itself. Call after the scene is built (story.py: LEAN=True)"""
+    if _REAL[0]: return   # real.finish() does this work, called by run.py
     for k_,m in MATS.items():
         if len(k_)!=4: continue   # a story's own special material
         col,emit,alpha,fog=k_
@@ -1056,3 +1057,5 @@ def lean():
         if o.type=='MESH': o.visible_raycast=o.visible_shadow
     bpy.data.objects['sun'].hide_render=not(LOOK.get('rim') or any(len(k)!=4 or k[2]<1 for k in MATS))   # materials left alone above still need the lamp
 
+# ---- realism layer: instancing, surfaces, wet ground, bloom, light beams (does nothing unless REAL)
+from real import surface,lamp,kit,scatter,litter,street

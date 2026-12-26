@@ -40,6 +40,7 @@ Each video needs its own story, structure and scenes. No near-duplicates.
 
 ## 3. Shots
 - Follow `stories/mchenry/story.py`. Reuse `engine/lp.py`; add new models there.
+- `REAL=True` in every new story.py (owner, 2026-12-26): instancing, surfaces, wet ground, bloom and light beams. Read 'Realism layer' in engine/TOOLKIT.md first. A story that was already `making` without it stays without it.
 - Same look: flat facets, one hard sun, warm haze; day, fire, night and dusk palettes. Add `ao` to every look. 18 to 26 shots of 2 to 3.5 seconds.
 - Run `tts` first, set shot times from `timing.json`. Impacts land just after the words that announce them.
 - Subject in the upper 60%. Captions sit at y 1330. No label over a face.

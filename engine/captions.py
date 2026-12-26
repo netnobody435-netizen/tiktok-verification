@@ -55,7 +55,7 @@ def main(st,SD,WD,ROOT,preview=None):
         s.flush(); a=np.frombuffer(s.get_data(),np.uint8).reshape(H,W,4).copy(); return a
     yy,xx=np.mgrid[0:H//8,0:W//8]; vg=1-.30*np.clip(((xx/(W/8)-.5)**2*1.5+(yy/(H/8)-.47)**2*1.7),0,1); VG=cv2.resize((vg*255).astype(np.uint8),(W,H)); VG=cv2.merge([VG]*3)
     import cards as insert_cards; CARDS=insert_cards.bake(st,WD); HITS=getattr(st,'HITS',[]); assert len(HITS)<=3,'at most 3 full-picture hits in a film'
-    GL=getattr(st,'GLOW',.55)
+    GL=getattr(st,'GLOW',0 if getattr(st,'REAL',False) else .55)   # REAL stories bloom in the render
     def glow(img):   # light spilling off fire, lamps and the sun: strong red, little blue
         s=cv2.resize(img,(W//4,H//4),interpolation=cv2.INTER_AREA); m=((s[:,:,2]>=249)&(s[:,:,0]<176)&~((s[:,:,0]>=92)&(s[:,:,1]<218))).astype(np.uint8)   # second test: a sunset horizon is not a lamp
         if not GL or m.sum()<20: return img

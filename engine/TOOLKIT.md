@@ -13,6 +13,17 @@ Working examples of everything below: `stories/_lab/`. It is a test, never publi
 | librosa | checks that hits land on their sounds; beat grid of a supplied track | `run.py <slug> sync`; `python engine/sync.py song.wav` |
 | Blender MCP | live editing in the desktop app | not needed here: this pipeline drives Blender's own Python directly, which is what the MCP does remotely. `run.py <slug> blend` writes .blend files for the owner to open with it. If it is ever installed, set DISABLE_TELEMETRY=true |
 
+## Realism layer (owner, 2026-12-26): put `REAL=True` in every new story.py
+Code: `engine/real.py`. Working examples: `stories/_real/` (a test, never published): `python engine/run.py _real still r1 1`.
+The shapes stay low-poly and faceted; the surfaces and the light get real. All five parts belong in every new film, each where the story has a place for it. Do not switch it on for a film that is already rendering, and do not remake finished films.
+1. Instancing: thousands of pieces for the price of a few. `litter(kind, n, x, y, z, skip=)` with stones, rubble, bricks, branches, tufts, leaves or shells; `street(ruin=, lit=, floors=, walls=)` is a whole town street, whole or shelled out; `scatter(kit(obj, ...), [(piece, place, rotation, size)])` repeats your own models. No bare ground in a wide shot. Check that `street` and its walls suit the place and year; it is a European town.
+2. Surfaces: add a kind to a colour, `mat('#96584a@brick')`, or give a model's colours one: `surface('metal','#6a7046')` at the top of story.py. Kinds: brick, block, wood, metal (paint worn to rust), plaster, earth, cloth. It works anywhere a colour is passed, Batch too. Ground made with `terrain` gets earth by itself (`plain=True` in the look turns that off: use it for snow, sea and floors). Never on skin or faces. New or parade vehicles: no metal.
+3. Wet ground: `wet=dict(amount=.2 to .6, size=5)` in the look puts mirror-flat puddles on the ground. `cols=('#...',)` adds a road or deck by colour. Only when the weather or season allows it: rain, thaw, mud, night streets. Not in desert, not in every film.
+4. Bloom: anything built with `mat(col, emit)` at emit 1 or more glows by itself; 1.2 window, 2 lamp, 3 headlight. `bloom=.6` in the look softens it, `dull=('#...',)` leaves out bright cards that are not lights. The old GLOW is off in these films.
+5. Light beams: sun shafts come by themselves in any look with fog, `beams=.35`; up to .8 in woods, smoke or dust with the sun in front of the camera, 0 for clear air. Indoors (fogd=0) set `beams` yourself. `lamp(place, colour, power, reach, cone=(direction, degrees), flick=)` is a light that lights what is near it and shows in the mist: fire, street lamp, torch, headlight; at most 4 a shot. Put a glowing object at the same place. If the light sits inside its own model, use `shadow=False`.
+Look at one finished frame a shot. Faces must stay clear and the subject darker or lighter than the haze behind it. If a shot looks milky, lower `beams`, then raise `fogd`.
+Cost: about half as much render time again (3 to 7 s a frame at PCT=67 with two shots running). `_lean` may stay in story.py; it steps aside.
+
 ## Before writing (10 minutes, not more)
 Read `~/.warstory/lemo-opuscar/DIRECTOR.md` sections 3, 4, 6 to 10, and `styles/lowpoly-island/STYLE.md` sections 2, 3 and 9.
 Keep our own rules where they differ: perspective camera, our palettes, captions, 1080x1920, 30 fps, no toy bounces, no cheerful marimba. These are stories about real people who were hurt or killed.
