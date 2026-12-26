@@ -795,7 +795,7 @@ def at_gun(parent=None,col='#8d8458'):
     tube((0,-.7,0),(0,.5,0),.12,.11,D,g,7); tube((0,.4,0),(0,2.75,0),.07,.058,M,g,7); tube((0,2.68,0),(0,2.84,0),.11,.11,D,g,7); tube((0,2.9,0),(0,3.04,0),.11,.11,D,g,7); tube((0,2.8,0),(0,2.95,0),.06,.06,K,g,5)
     for sx in (1,-1): tube((sx*.85,.1,.45),(sx*1.02,.1,.45),.45,.45,K,e,11); tube((sx*1.0,.1,.45),(sx*1.04,.1,.45),.33,.30,M,e,11); tube((sx*.3,0,.5),(sx*1.25,-2.7,.1),.08,.06,D,e,5)
     return e,g
-def liner(grey=True,men=0,seed=1,parent=None):
+def liner(grey=True,men=0,seed=1,parent=None,funnels=((40,24),(2,22.5),(-36,21))):
     """1936 three-funnel ocean liner, 311 m, bow toward +Y, water at z=0. grey = wartime paint all over. men = tiny soldiers on the open decks"""
     e=empty('liner',parent); H,S,S2,F,D=(mat(c) for c in (('#7f8b95','#8f9ba4','#a0abb2','#86929b','#4d5961') if grey else ('#1f2226','#efe8da','#f7f1e4','#b8432c','#33383c'))); 
     def sec(y,w,z,wl,yb): return [(0-w,y,z),(w,y,z),(wl,yb,-1),(-wl,yb,-1)]
@@ -804,7 +804,7 @@ def liner(grey=True,men=0,seed=1,parent=None):
     quads([((sx*(17.9-.0),y,z),(0,.75,0),(0,0,.75)) for sx in (1,-1) for z in (6.0,9.5) for y in range(-84,74,7)],D,e)
     for w,a,b,z,h,m in ((31,-104,86,16,4,S),(29,-96,80,20,4,S2),(27,-86,72,24,3.6,S),(16,-70,62,27.6,2.6,S2),(26,54,70,24,7.5,S2)): box((w,b-a,h),m,e,(0,(a+b)/2,z+h/2))
     box((34,5,2.6),S2,e,(0,66,32.8)); quads([((0,70.1,29.5),(12,0,0),(0,0,.9))],D,e); quads([((sx*(w/2+.05),(a+b)/2,z),(0,(b-a)/2-2,0),(0,0,.55)) for sx in (1,-1) for w,a,b,z in ((31,-104,86,18.3),(29,-96,80,22.3),(27,-86,72,26))],D,e)
-    for y,h in ((40,24),(2,22.5),(-36,21)):
+    for y,h in funnels:   # Queen Elizabeth had two: ((34,25),(-16,24))
         n=12; ringf=lambda z,k=1,dy=0:[(5.2*k*math.cos(2*pi*i/n),y+dy+8*k*math.sin(2*pi*i/n),z) for i in range(n)]; loft([ringf(28),ringf(28+h-4.5,1,-3.2)],F,None,e,'funnel'); loft([ringf(28+h-4.5,1.01,-3.2),ringf(28+h,1.01,-4.0)],mat('#59656d' if grey else '#1c1c1e'),None,e); loft([ringf(28+h-.2,.9,-4.0),ringf(28+h+.05,.9,-4.0)],mat('#22262a'),None,e)
     for sx in (1,-1):
         for i in range(12): b=loft([[(sx*15.6-1.3,-72+i*12-4,28.4),(sx*15.6+1.3,-72+i*12-4,28.4),(sx*15.6,-72+i*12-3,26.4)],[(sx*15.6-1.5,-72+i*12,28.4),(sx*15.6+1.5,-72+i*12,28.4),(sx*15.6,-72+i*12,26.1)],[(sx*15.6-1.3,-72+i*12+4,28.4),(sx*15.6+1.3,-72+i*12+4,28.4),(sx*15.6,-72+i*12+3,26.4)]],S2,None,e,'boat')
