@@ -17,3 +17,4 @@
 | loren-anderson | 75 s | 2027-01-03 10:00 ET | pixelfx blasts, Rapier altar pieces, 2 HITS, 1 INSERT (1945 to 1946), lean | not public yet |
 | patton | 75 s | 2027-01-03 12:00 ET | pixelfx blasts, Rapier sandbags, 2 HITS, 1 INSERT (1968 to 2026), lean | not public yet |
 | palmieri | 75 s | 2027-01-03 18:00 ET | pixelfx blasts, Rapier roof bags, 2 HITS, 1 INSERT (700), lean | not public yet |
+| kaczmarek | 75 s | 2027-01-04 10:00 ET | 3 HITS, pixelfx blast (mortar), see-through smoke, spiked flares, no card, lean | not public yet |

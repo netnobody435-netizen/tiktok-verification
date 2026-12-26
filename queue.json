@@ -290,11 +290,16 @@
    "name": "Walter Kaczmarek",
    "war": "Vietnam",
    "url": "https://www.purpleheartmission.org/stories-of-valor/us-marine-corps-corporal-walter-kaczmarek-vietnam",
-   "hook": "2/5 Marines, two Purple Hearts",
-   "status": "making",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Page read 2026-12-26: 2/5 Marines, enlisted June 1967, grenade fragments in Hue in February 1968, 82 mm mortar three months later, Bronze Star with Valor. Second source with his own interviews: https://www.witnesstowar.org/combat_stories/Vietnam/13212 to 13215 (Capitol building in Hue; rice cooked in beer and cola; three enemy soldiers before the mortar). Looks strong."
+   "hook": "Draws the short straw, goes in first; flies home first class",
+   "status": "scheduled",
+   "scheduled_for": "2027-01-04T10:00:00-05:00",
+   "post_ids": {
+    "metricool_tiktok": 486951658,
+    "uuid_tiktok": "1640857799245710535",
+    "metricool_youtube": 486951683,
+    "uuid_youtube": "-5806519900037559401"
+   },
+   "notes": "75.0 s. December full (20 published). January is now full too (20 of 20 posts): do not make another video before 1 January unless the owner upgrades Metricool; from then on the first free slot is 1 February 10:00 ET. Sources differ on who took the flag down in Hue and when: one names him and Alan McDonald at 16:03, another Gunnery Sgt. Thomas and an unnamed Marine at about 14:00, so the film gives no hour. The straw, the rice, the three soldiers and the first-class seat rest on the summaries of his own filmed interviews. His face is never shown: no picture or description could be read."
   },
   {
    "slug": "teunissen",

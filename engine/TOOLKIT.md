@@ -110,3 +110,11 @@ This branch is public. Do not commit any file from the seven repos to it.
 - Pieces for simulate() need `hold` = the time of the hit, or the stack sags before it.
 - Batch.tube has no end caps: add a polygon where a beam end faces the camera.
 - 2250 frames took about 35 minutes, the whole run about 90. Metricool listed ten YouTube posts at 07:15 ET, still without view counts.
+
+## Learned while making Kaczmarek (2026-12-26)
+- New models in stories/kaczmarek/story.py, call with `lib('kaczmarek')`: `soft` (smoke of see-through lumps: use this instead of `puffs`, `dust`, which look like boulders), `flare` (a burst of thin flames for muzzle, grenade, backblast; replaces `craig.flash` when it is near the camera), `capitol` (two-storey colonial house with walled court and flagpole), `house` (stucco town house, goes into a Batch), `streets`, `hall` (corridor of offices, flag at the end), `office`, `den` (room at night), `flag_nlf`, `foe` + `ak`, `rr106` (recoilless rifle), `m26` (US grenade), `bounce`, `cross16` (rifle, helmet, boots), `green` (trail through tall grass), `surgeon`, X-ray in s21, `jet` (1960s airliner), `bronze_star`, `seat`, cabin in s26, ticket counter in s24.
+- Many see-through objects on top of each other turn grainy unless `cycles.min_transparent_bounces` and `transparent_max_bounces` are raised (`soft` does it).
+- Put the flash of a hit .02 to .03 s before the HIT time: the frozen frame is the frame of the hit, and rounding can miss the flash.
+- `cloud()` returns a parent with parts: `inst()` on it shows nothing. Make the clouds one by one.
+- His own veterans' site and a day-by-day battle blog confirmed the story: search the unit's own site for the name.
+- 2250 frames took about 45 minutes, the whole run about 85. Metricool listed ten YouTube posts at 11:15 ET, still without view counts, and no TikTok rows.
