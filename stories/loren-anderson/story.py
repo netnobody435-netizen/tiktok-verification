@@ -259,7 +259,7 @@ def s11b():   # two men go down beside the aisle
             u=max(0,t-t0); a=u*7+i*2; g=.62*min(u,1.45); J['root'].rotation_euler=(-1.50,0,.05*math.sin(a)); J['root'].location=(x+.035*math.sin(a),y-1.15+g,.17); k=1 if u<1.45 else 0; pose(J,head=(.98,0,.10*math.sin(a*.5)),legL=(.25+.25*math.sin(a)*k,0,0),legR=(.25-.25*math.sin(a)*k,0,0),shinL=-.35,shinR=-.35)
             for S,sx,q in (('R',1,0),('L',-1,pi)): reach(J,S,(sx*.17,.10,.74+.12*math.sin(a+q)*k),(sx,.1,.1))
         on(J['body'],fn); hold(J)
-    dust(36,((-1.4,1.4),(0,4),(.1,1.2)),3); return lambda t:aim(s.camera,V((-.04+.03*t,6.55-.22*t,.84-.10*t)),V((.02,1.6,.42)),26,-.02)
+    dust(36,((-1.4,1.4),(0,4),(.1,1.2)),3); return lambda t:aim(s.camera,V((-.02+.02*t,7.45-.22*t,.80-.08*t)),V((.0,1.6,.20)),27,-.02)
 def s12():
     s=nave({**MOON,'sun':(-.45,-.62,.55),'sunp':1.9,'sunc':'#f0dcc8'},row=[],shade=False)
     for i,(x,y,r_) in enumerate(((-.98,7.55,-.25),(1.02,7.6,.3),(.02,7.45,.05))):
@@ -268,7 +268,7 @@ def s12():
 def s13():   # across the courtyard, one gun
     s=town({**OUT},cx=-3.2,cy=33.5); tg=.42; g=empty('gun0'); G_=at_gun(g); g.location=(9.0,19,0); g.scale=(.9,)*3; d=(V((-3.2,33.4,0))-V((9,19,0))); yaw=math.atan2(-d.x,d.y); g.rotation_euler=(0,0,yaw); u=d.normalized(); m=V((9,19,1.05))+u*3.7; flash(m,(tg,),.7,d=.13); puffs(m-V((0,0,.6)),tg,16,2.2,.6,('#b3aeab','#9c9798'),3,(.9,1.6),(.12,.32))
     shell(lambda t:m+(V((-3.2,33.4,1.25))-m)*((t-tg)/.62) if tg<=t<tg+.62 else None,1.6); flash((-3.2,33.3,1.3),(tg+.62,),1.0,d=.2); chunks((-3.2,33.2,1.2),tg+.62,2,20,4.5,.2,d=(.2,-1,.6)); puffs((-3.2,33,.6),tg+.62,24,3,1.6,('#b3aeab','#9c9798'),5,(1.2,2),(.35,.8),1)
-    return lambda t:aim(s.camera,V((13.2-.3*t,11.2+.3*t,2.9))+shake(t,.10 if t>tg else .01,12),V((.6,30,2.3)),30,.0)
+    return lambda t:aim(s.camera,V((13.2-.3*t,11.2+.3*t,2.9))+shake(t,.10 if t>tg else .01,12),V((.9,30,.2)),30,.0)
 def s13b():   # past them, into the altar
     s=nave(MOON,door='none',altar=False); H=at('s13b',HIT1); A_=mat('#d6cdbd'); A2=mat('#c2b8a8'); box((3.6,1.9,.16),mat('#9a8f86'),None,(0,8.6,.08)); cross(9.55); B=[]
     for i in range(5):
@@ -306,13 +306,13 @@ def s15b():   # what is left of them on the floor
     return lambda t:aim(s.camera,V((.14+.04*t,4.25-.10*t,.46-.03*t)),V((.31,3.2,.03)),37,.03)
 def s16():   # he lifts his head
     s=nave({**MOON,'fog':'#5c5a70','fogd':24,'sun':(-.35,.72,.55),'sunp':2.8,'sunc':'#d9dcf0'},altar=False,door='none',shade=False); K=lambda t:ease((t-.12)/.75); e,h=low(.98,3.15,glass=False,look=lambda t:(.42+.80*K(t),0,.18-.30*ease((t-.65)/.5))); dust(60,((-.4,2),(2.4,4.8),(.05,1.4)),8,(.003,.009),('#c4c6da','#9498b8'),(.05,.02,-.12)); rd=random.Random(3); [ico(rd.uniform(.015,.04),mat(('#d6cdbd','#a59a94')[i%2]),None,(rd.uniform(-.2,1.5),rd.uniform(3.9,4.8),.02),1,.2,seed=i) for i in range(26)]
-    return lambda t:aim(s.camera,V((.55,5.4-.16*t,.54)),V((.88,3.4,.40)),36,.02)
+    return lambda t:aim(s.camera,V((.55,5.4-.16*t,.54)),V((.88,3.4,.22)),36,.02)
 # ---------------------------------------------------------------- hospital, and back
 def s17():
     s=reset({**ROOM,'sun':(-.45,-.55,.62)}); box((9,9,.1),mat('#a08f70'),None,(0,1,-.05)); quads([((0,3.4,1.9),(5,0,0),(0,0,1.95))],mat('#d8caa0')); [quads([((x,3.38,1.9),(.012,0,0),(0,0,1.95))],mat('#b9aa80')) for x in (-3,-1.8,-.6,.6,1.8,3)]; tube((1.0,3.0,0),(1.0,3.0,4),.05,.05,mat('#8a6a48'),None,6); P=lib('pirga'); P.bed((.15,1.55,0),pi/2,'#7d7f52')
     b,h=me(False,False,shirt='#d5dcd8',arms=()); b.location=(-.05,1.55,.80); b.rotation_euler=Matrix(((0,0,-1),(-1,0,0),(0,1,0))).to_euler(); loft([[(x_,y_-.02,z) for x_,y_,z in ring_z(zz,w_,d_,12)] for zz,w_,d_ in ((.30,.166,.184),(.36,.162,.182))],mat('#f7f2e6'),None,h); on(h,lambda t:setattr(h,'rotation_euler',(0,0,-.10-.75*ease((t-.15)/.7))))
     loft([[(x,1.55+y*w,.70+z) for y,z in ((-.44,-.12),(-.42,.12),(-.24,.32),(.0,.37),(.24,.32),(.42,.12),(.44,-.12))] for x,w in ((-.18,1.0),(-.14,1.06),(0,1.06),(.45,1.0),(.95,.9),(1.12,.8))],mat('#7d7f52'),None)
-    N=person('#eef0ec','#eef0ec',SKS[2],'#6b4426',1.66,'#eef0ec',loc=(.42,2.55,0),rot=pi*.86); box((.20,.16,.09),mat('#f7f7f2'),N,(0,-.03,1.86)); [arm(N,(sx*.21,0,1.4),(sx*.27,.10,1.16),(sx*.10,.30,1.12),mat('#eef0ec'),mat(SKS[2])) for sx in (-1,1)]; box((.24,.02,.30),mat('#c9a35a'),N,(0,.34,1.14),(-.5,0,0))
+    N=person('#eef0ec','#eef0ec',SKS[2],'#6b4426',1.66,'#eef0ec',loc=(.42,2.55,0),rot=pi*.86); [box((.024,.02,.022),mat('#2b2018'),N,(sx*.045,.133,1.672)) for sx in (-1,1)]; box((.20,.16,.09),mat('#f7f7f2'),N,(0,-.03,1.86)); [arm(N,(sx*.21,0,1.4),(sx*.27,.10,1.16),(sx*.10,.30,1.12),mat('#eef0ec'),mat(SKS[2])) for sx in (-1,1)]; box((.24,.02,.30),mat('#c9a35a'),N,(0,.34,1.14),(-.5,0,0))
     return lambda t:aim(s.camera,V((-.20+.07*t,-1.75+.12*t,1.75)),V((-.05,1.7,1.12)),33,.02)
 def s17b():   # along the Rhine
     s=reset({**MARCH,'fogd':420,'sun':(-.5,-.5,.5)}); quads([((-34,150,-.6),(30,0,0),(0,190,0))],mat('#7fa0b4')); quads([((-34+((i*37)%50-25),8+i*5,-.57),(3.5,0,0),(0,.10,0)) for i in range(50)],mat('#c3d3d8')); quads([((22,150,-.05),(26,0,0),(0,190,0))],mat('#8f9458')); quads([((0,150,.0),(2.6,0,0),(0,190,0))],mat('#bba983')); ridge(300,42,'#7f9476',4,1300,130,0,-6); ridge(420,80,'#93a596',3,1500,150,0,-8)
@@ -407,7 +407,7 @@ def s28():   # and by day, somewhere else
     J=fig('#efe8d6','#6b5d4a',SKL,HRL,h=1.78); specs(J['head'],.012,.150,.047,.031,True,.004); march(J,lambda t:(.02,-4.7+1.95*t,.0),5.6,0,False,.36); dust(50,((-1.6,1.8),(-2,5),(.2,2.6)),3,(.003,.008),('#fff0c4','#ffe2a0'),(.03,.01,.03))
     return lambda t:aim(s.camera,AISLE[0]+V((0,-.06*t,.0)),AISLE[1]+V((0,0,.12*ease(t/3))),27,.0)
 COUNT_SHOTS=()
-LABELS=[(0,2.1,['TRUE STORY'],285),(7.95,10.1,['LOREN ANDERSON','87TH INFANTRY DIVISION'],1465),(13.8,16.8,['EARLY 1945','NEUENDORF, GERMANY'],285),(38.85,40.0,['PURPLE HEART'],285),(44.3,47.8,['OHRDRUF, GERMANY','LIBERATED APRIL 4, 1945'],285),(61.3,63.2,['KENTUCKY'],285),(65.0,66.8,['GUATEMALA'],285),(72.0,75.0,['CPL. LOREN ANDERSON','U.S. ARMY, 1945'],1465)]
+LABELS=[(0,2.1,['TRUE STORY'],285),(7.95,10.1,['LOREN ANDERSON','87TH INFANTRY DIVISION'],1465),(13.8,16.8,['EARLY 1945','NEUENDORF, GERMANY'],285),(38.85,40.0,['PURPLE HEART'],285),(44.3,47.8,['OHRDRUF, GERMANY','LIBERATED APRIL 4, 1945'],285),(61.3,63.2,['KENTUCKY'],285),(65.0,66.8,['GUATEMALA'],285),(72.0,75.0,['CPL. LOREN ANDERSON','U.S. ARMY, 87TH INFANTRY DIVISION'],1465)]
 SOURCE=(72.0,'SOURCE: NATIONAL PURPLE HEART HONOR MISSION')
 HITS=[(HIT1,3),(HIT2,2)]
 FLASHES=[(HIT1,.10),(HIT2,.07)]
