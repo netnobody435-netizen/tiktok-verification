@@ -73,7 +73,7 @@ SKW='#d9a884'; HRW='#4a3524'; OCH=('#d8b266','#cfa75c','#e0bd76'); TRIM='#efe4c8
 def flag_nlf(parent=None,loc=(0,0,0),w=2.6,h=1.7,wind=1,nx=16,seed=0,rot=0):
     e=empty('nlf',parent,loc,(0,0,rot)); nz=8; vs=[(i/nx*w,0,k/nz*h) for k in range(nz+1) for i in range(nx+1)]; fs=[(k*(nx+1)+i,k*(nx+1)+i+1,(k+1)*(nx+1)+i+1,(k+1)*(nx+1)+i) for k in range(nz) for i in range(nx)]; mi=[0 if k>=nz//2 else 1 for k in range(nz) for i in range(nx)]
     base=[V(v) for v in vs]
-    for off in (-.02,.02):
+    for off in (-.05,.05):
         q=len(base); base+=[V((w*.46,off,h*.5))]+[V((w*.46+(.30 if i%2==0 else .118)*h*math.sin(pi*i/5),off,h*.5+(.30 if i%2==0 else .118)*h*math.cos(pi*i/5))) for i in range(10)]; fs+=[(q,q+1+i,q+1+(i+1)%10) for i in range(10)]; mi+=[2]*10
     o=obj('flag',base,fs,[mat('#c03a34'),mat('#3565a8'),mat('#f4cf4a')],mi,e); me=o.data
     def fn(t):
@@ -140,6 +140,11 @@ def ak(parent=None):
 def motes(n,b,seed=1,r=(.003,.009),cols=('#ffe8c4','#d9c4a4'),drift=(.03,.01,-.02)): lib('leavey').dust(n,b,seed,r,cols,drift)
 def soft(loc,t0,n=26,r=2,rise=1.2,seed=1,life=(1,2),size=(.1,.3),a=.20,cols=('#cfc2b6','#c4b8b0','#ddd0c0','#b8aca8'),**k):   # smoke: many see-through lumps, so it never looks like stones
     c_=bpy.context.scene.cycles; c_.transparent_max_bounces=64; c_.min_transparent_bounces=64; q=set(bpy.data.objects); puffs(loc,t0,n,r,rise,seed=seed,life=life,size=size,**k); C=[mat(c,.92,a,False) for c in cols]; [(o.data.materials.__setitem__(0,C[i%4]),setattr(o,'visible_shadow',False)) for i,o in enumerate([o for o in bpy.data.objects if o not in q])]
+def flare(loc,t0,r=1.2,back=None,n=22,seed=1,d=.10):   # a burst of thin flames, never one big lump
+    rd=random.Random(seed); O=[ico(r*.20,mat('#fff6d8',1.3),None,loc,1,.2)]
+    for i in range(n):
+        a=V((rd.gauss(0,1),rd.gauss(0,1),rd.gauss(0,1))).normalized(); a=(a*.55+V(back)).normalized() if back else V((a.x,a.y,abs(a.z)+.15)).normalized(); L=r*rd.uniform(.5,1.15); O.append(tube(V(loc)+a*r*.05,V(loc)+a*L,r*rd.uniform(.05,.10),r*.004,mat(('#ffd98a','#fff0c0','#ffb65a')[i%3],1.25),None,5))
+    for o in O: noshade(o); on(o,lambda t,o=o:setattr(o,'hide_render',not(t0-.001<=t<t0+d)))
 # ---------------------------------------------------------------- the hook: a fist of straws
 def s01():
     s=reset({**CLOSE,'fogd':14,'sun':(-.50,-.45,.72)}); box((40,60,.1),mat('#8f8a8c'),None,(0,20,-.9)); house(-3.4,7,6,4,7,3,col='#cdb98e'); house(4.4,8.5,7,4,7,5,col='#b8a898'); H=lib('leavey')
@@ -234,7 +239,7 @@ def s10():   # it kicks backwards
     H=at('s10',HIT1); s=streets(seed=1); rr106(loc=(.75,7.0,0)); A=mar(3,(1.75,7.0,0),.1,rifle=False); kneel(A,0,-.25); reach(A,'L',(-.20,.40,.44)); reach(A,'R',(.12,.20,.74)); K=mar(1,(0,0,0),0); ports(K); x0,y0=-.75,4.7
     def fn(t):
         a=2*pi*1.05*min(t,H)+.5; q,c=math.sin(a),math.cos(a); k=ease((t-H-.04)/.55); m=min(t,H); pose(K,legL=.42*q*(1-k)+.55*k,legR=-.42*q*(1-k)+.15*k,shinL=-.15-.6*max(0,c)*(1-k)-.8*k,shinR=-.15-.6*max(0,-c)*(1-k)-.3*k,body=(-.08+.18*k,0,.1*k),head=(.35*k,0,.2*k)); K['root'].location=(x0+.35*m-.35*out((t-H)/.6)*(t>H),y0+.3*m-.5*out((t-H)/.6)*(t>H),(.45*math.sin(pi*min(1,max(0,(t-H)/.55)))+.16*k)); K['root'].rotation_euler=(1.45*k,0,-.55-.9*k)
-    join(K,fn); lib('craig').flash((.75,5.9,1.12),(H,),.62,d=.10); lib('craig').flash((.75,9.9,1.12),(H,),.42,d=.08,seed=4)
+    join(K,fn); flare((.75,6.05,1.12),H-.02,2.3,(0,-1,0),30); flare((.75,9.7,1.12),H-.02,1.2,(0,1,0),16,4)
     soft((.70,5.2,.7),H+.02,46,2.8,1.5,seed=4,life=(1.0,2.2),size=(.16,.46),a=.26); soft((.55,3.9,.3),H+.05,30,2.6,1.0,seed=7,life=(1.0,2.0),size=(.10,.32),a=.24)
     N().chunks((.7,5.2,.2),H,3,14,6,.07,('#a89c94','#c9b48c')); return lambda t:aim(s.camera,V((-1.35+.12*min(t,H),-.4+.2*min(t,H),1.35))+shake(t,.012+(.34*math.exp(-3.2*(t-H)) if t>H else 0),13),V((-.18,6.4,.82)),31,.0)
 def s10b():   # near silence. A helmet, still rocking
@@ -335,7 +340,7 @@ def s16():   # through the window
         join(X,fn)
     motes(50,((-1.5,1.5),(1,5),(.3,2.6)),4); return lambda t:aim(s.camera,V((-.10+.04*t,-.55+.1*t,1.30)),V((.02,4.6,.92)),30,.0)
 def s16b():   # one of ours
-    H=at('s16b',HIT2); s=office(); g=m26(None,1.55); on(g,lambda t:(setattr(g,'location',(-.30+.32*out(t/1.1),1.02+.03*math.sin(t),.058)),setattr(g,'rotation_euler',(pi/2,.35+.1*math.sin(t*2),.9+5.5*out(t/1.2))),setattr(g,'scale',(1.55,)*3 if t<H else (.0001,)*3))); lib('craig').flash((.02,1.05,.10),(H,),.55,d=.12); soft((.02,1.15,.05),H+.03,44,1.5,1.0,seed=4,life=(.8,1.6),size=(.05,.17),a=.30); N().chunks((.02,1.2,.1),H,5,26,5,.045,('#c9bda8','#8a5a4a','#dcc894')); motes(40,((-.7,.7),(.4,2.5),(.05,.9)),5,(.0015,.004))
+    H=at('s16b',HIT2)-.03; s=office(); g=m26(None,1.55); on(g,lambda t:(setattr(g,'location',(-.30+.32*out(t/1.1),1.02+.03*math.sin(t),.058)),setattr(g,'rotation_euler',(pi/2,.35+.1*math.sin(t*2),.9+5.5*out(t/1.2))),setattr(g,'scale',(1.55,)*3 if t<H else (.0001,)*3))); flare((.02,1.05,.07),H,.62,None,34,3,.12); soft((.02,1.15,.05),H+.03,44,1.5,1.0,seed=4,life=(.8,1.6),size=(.05,.17),a=.30); N().chunks((.02,1.2,.1),H,5,26,5,.045,('#c9bda8','#8a5a4a','#dcc894')); motes(40,((-.7,.7),(.4,2.5),(.05,.9)),5,(.0015,.004))
     return lambda t:aim(s.camera,V((-.16+.03*t,.12+.07*min(t,H),.62))+shake(t,.004+(.26*math.exp(-3.2*(t-H)) if t>H else 0),14),V((.0,1.16,.075)),34,.0)
 def s17():   # dust, and a hand on his back
     s=office({**HALLW,'sunp':1.9,'amb_up':'#847f8c'}); J=mar(1,(-.15,3.0,0),-.7,rifle=False); kneel(J,0,-.75); reach(J,'R',(.24,.40,-.10)); reach(J,'L',(-.10,.30,.10)); C=mar(2,(.72,2.9,0),1.0,rifle=False); kneel(C,0,-.38); reach(C,'L',(-.10,.50,.36)); reach(C,'R',(.12,.44,.22)); box((.34,.20,.26),mat('#5c6440'),None,(1.05,2.3,.13),(0,0,.4)); on(J['head'],lambda t:setattr(J['head'],'rotation_euler',(-.35+.1*t,0,0))); soft((-.2,4.6,.1),-1.0,40,2.4,1.8,seed=6,life=(2.4,3.6),size=(.16,.42)); motes(130,((-1.4,1.4),(.8,5),(.05,2.6)),4,(.004,.012),('#e8dcc4','#c9b89c'),(.03,.01,-.08)); return lambda t:aim(s.camera,V((-.30+.06*t,-.35+.10*t,1.30)),V((.12,3.2,.62)),31,.0)
