@@ -274,11 +274,16 @@
    "name": "Vincent Palmieri Jr.",
    "war": "Vietnam",
    "url": "https://www.purpleheartmission.org/stories-of-valor/us-marine-corps-cpl-vincent-palmieri-jr-vietnam",
-   "hook": "1/9 Marines, Operation Buffalo",
-   "status": "making",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Hook from the list page only; read the story first."
+   "hook": "Behind a tank, then inside a bunker: twice his cover did not hold",
+   "status": "scheduled",
+   "scheduled_for": "2027-01-03T18:00:00-05:00",
+   "post_ids": {
+    "metricool_tiktok": 486687846,
+    "uuid_tiktok": "-5695129220862686235",
+    "metricool_youtube": 486687880,
+    "uuid_youtube": "-2446042829896855749"
+   },
+   "notes": "75.0 s. December full (20 published). January now has 18 of 20 posts. Next free slot: 4 January 10:00 ET, the last one; after that January is full. His two wounds rest on the mission's own pages; battle, unit, retirement, bank career and veterans' work are confirmed elsewhere. His face is never shown: no picture or description could be read."
   },
   {
    "slug": "kaczmarek",
@@ -289,7 +294,7 @@
    "status": "todo",
    "scheduled_for": null,
    "post_ids": {},
-   "notes": "Hook from the list page only; read the story first."
+   "notes": "Page read 2026-12-26: 2/5 Marines, enlisted June 1967, grenade fragments in Hue in February 1968, 82 mm mortar three months later, Bronze Star with Valor. Second source with his own interviews: https://www.witnesstowar.org/combat_stories/Vietnam/13212 to 13215 (Capitol building in Hue; rice cooked in beer and cola; three enemy soldiers before the mortar). Looks strong."
   },
   {
    "slug": "teunissen",
@@ -300,7 +305,7 @@
    "status": "todo",
    "scheduled_for": null,
    "post_ids": {},
-   "notes": "Hook from the list page only; read the story first."
+   "notes": "Page and press release read 2026-12-26: drafted 1969, leg wound while giving cover fire, February 1970; no unit or place. Probably too thin."
   },
   {
    "slug": "carmona",
@@ -322,7 +327,7 @@
    "status": "todo",
    "scheduled_for": null,
    "post_ids": {},
-   "notes": "Hook from the list page only; read the story first."
+   "notes": "Page read 2026-12-26; second source https://tracesofwar.com/persons/106838/Durante-Angelo-Joseph.htm (180th Infantry, wounded 17 July 1943 near Biscari and 13 October 1943 in Italy). Enough for a film."
   },
   {
    "slug": "bailey",

@@ -16,3 +16,4 @@
 | parlatore | 75 s | 2027-01-02 18:00 ET | pixelfx blasts, Rapier helicopter pieces, 2 HITS, 1 INSERT (330), lean | not public yet |
 | loren-anderson | 75 s | 2027-01-03 10:00 ET | pixelfx blasts, Rapier altar pieces, 2 HITS, 1 INSERT (1945 to 1946), lean | not public yet |
 | patton | 75 s | 2027-01-03 12:00 ET | pixelfx blasts, Rapier sandbags, 2 HITS, 1 INSERT (1968 to 2026), lean | not public yet |
+| palmieri | 75 s | 2027-01-03 18:00 ET | pixelfx blasts, Rapier roof bags, 2 HITS, 1 INSERT (700), lean | not public yet |

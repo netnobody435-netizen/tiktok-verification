@@ -101,3 +101,12 @@ This branch is public. Do not commit any file from the seven repos to it.
 - Night water: a grey-blue (#5b6b90). Brighter blue looks like paint under the night light.
 - Look at the caption line on every shot with a name in the picture: one caption covered the name on the headstone.
 - 2250 frames took about 45 minutes, the whole run about 85. Metricool listed ten YouTube posts at 03:10 ET, still without view counts, and no TikTok rows.
+
+## Learned while making Palmieri (2026-12-26)
+- New models in stories/palmieri/story.py, call with `lib('palmieri')`: `bag` + `bagrow` (sandbags in one Batch, cheap), `bunk` (sandbag bunker; `loose=True` gives roof bags for simulate(), `ruin=True`), `room` (inside a bunker, `hole=True` for a broken roof), `slit`, `lantern`, `fallers` (earth trickling down), `m48` + `drive` (US tank of the Vietnam years), `m14` (`mag=False` is the M1 of Korea), `wirey` (coiled wire), `clay`, `hill`, `trench`, `burst` (shell burst), `vet`, `sign`, `desert`.
+- Period rifles: Marines carried the M14 until spring 1967, the M16 after that; Korea is the M1. `nadal.gi` always gives an M16. Put `r14=True` in the look for `mar`.
+- `parlatore.dust` / `puffs`: many small ones (size .1 to .4), never a few big ones, or they look like boulders.
+- A blast in the pause before the line that names it beats a blast on the words, and the voice stays clear.
+- Pieces for simulate() need `hold` = the time of the hit, or the stack sags before it.
+- Batch.tube has no end caps: add a polygon where a beam end faces the camera.
+- 2250 frames took about 35 minutes, the whole run about 90. Metricool listed ten YouTube posts at 07:15 ET, still without view counts.
