@@ -107,14 +107,14 @@ def bunk(loc=(0,0,0),rot=0,W=4.2,D=3.4,seed=1,loose=False,ruin=False,det=True):
             for k in range(3):
                 q=.12+.26*k; n=7-k
                 for j in range(2):
-                    for i in range(n): b=Batch(); bag(b,(0,0,0),0,rd.randrange(4),.52,.33,.18,rd); o=b.done(name='lb'); o.location=(-x+.2+q+(i+.5)*(W-.4-2*q)/n,-y-.12+q+j*.36,1.85+.20*k); F.append(rigid(o,(.25,.155,.085),density=1.4))
+                    for i in range(n): b=Batch(); bag(b,(0,0,0),0,rd.randrange(4),.52,.33,.18,rd); o=b.done(name='lb'); o.location=(-x+.2+q+(i+.5)*(W-.4-2*q)/n,-y-.12+q+j*.36,1.85+.20*k); F.append(rigid(o,(.25,.155,.085),density=1.4,hold=HIT2-T['s18b'][0]))
     else:
         for i,(a,b,c) in enumerate(((-1.2,1.5,.5),(.1,1.35,-.35),(1.0,1.6,.25))): B.tube((a,-y+.2,.15),(a+c,y,b),.11,.11,TIM[i],6)
         for i in range(34): bag(B,(rd.gauss(0,1.2),-y-.2+rd.gauss(0,.6),.10+.16*rd.random()),rd.uniform(0,3),i,rd=rd)
     for a in (.25,1.35): B.tube((a,-y-.05,0),(a,-y-.05,1.52),.09,.09,TIM[0],6)
     B.tube((.05,-y-.06,1.50),(1.55,-y-.06,1.50),.10,.10,TIM[1],6); B.add([(-x+.25,-y+.2,0),(x-.25,-y+.2,0),(x-.25,-y+.2,1.5 if not ruin else .9),(-x+.25,-y+.2,1.5 if not ruin else .9)],[(0,1,2,3)],'#2a1d1a')
     e=empty('bunk',None,loc,(0,0,rot)); B.done(e,'bags')
-    if not ruin: loft([[(-x+.5,-y+.6,2.2),(x-.5,-y+.6,2.2),(x-.5,y-.4,2.2),(-x+.5,y-.4,2.2)],[(-x+1.2,-y+1.1,2.5),(x-1.2,-y+1.1,2.5),(x-1.2,y-1,2.5),(-x+1.2,y-1,2.5)]],mat(RED[0]),None,e)
+    if not ruin: loft([[(-x+.5,-y+.6,2.2),(x-.5,-y+.6,2.2),(x-.5,y-.4,2.2),(-x+.5,y-.4,2.2)],[(-x+1.2,-y+1.1,2.5),(x-1.2,-y+1.1,2.5),(x-1.2,y-1,2.5),(-x+1.2,y-1,2.5)]],mat(RED[0]),None,e); e.children[-1].name='mound'
     for b in F: b['o'].parent=None; b['o'].location=V(loc)+Matrix.Rotation(rot,3,'Z')@b['o'].location; b['o'].rotation_euler=(0,0,rot)
     e['n']=0; return (e,F) if loose else e
 def wirey(x0,x1,y,z=0,r=.42,seed=1,step=.34):   # coiled wire
@@ -126,7 +126,7 @@ def clay(look,seed=3,size=150,n=60,z=lambda x,y:0,far=True,craters=(),cols=RED):
     if far: terrain(1400,30,3,60,('#6d8350','#788d58','#627849'),(0,560,-9),4); ridge(700,90,'#8297a0',3,2600,200,0,-10)
     return s,f
 def smokes(P,seed=1,cols=('#8a6a5a','#9c7a66','#745a50')): [column((x,y,0),h,w,18,seed+i,cols,(.3,.05),.10,fire=False) for i,(x,y,h,w) in enumerate(P)]
-def burst(x,y,t0,k=1,z=0,seed=1): lib('davis').dirt((x,y,z),t0,.34*k); lib('nadal').chunks((x,y,z+.2),t0,seed,int(10*k),8*k**.5,.16*k,RED); soft((x,y,z+.2),t0+.04,int(12*k),2.6*k,1.6*k,seed=seed,life=(1.0,2),size=(.35*k,.95*k))
+def burst(x,y,t0,k=1,z=0,seed=1): lib('davis').dirt((x,y,z),t0,.34*k); lib('nadal').chunks((x,y,z+.2),t0,seed,int(10*k),8*k**.5,.16*k,RED); soft((x,y,z+.2),t0+.04,int(22*k),2.4*k,1.8*k,seed=seed,life=(.9,1.9),size=(.14*k,.42*k))
 PCAM=(V((-.75,1.4,1.75)),V((.02,10.2,.62)))   # the bunker's own camera place, used at the start, at the hit and at the end
 def pcam(s,t,push=.12,sh=0): aim(s.camera,PCAM[0]+V((.02*t,push*t,0))+shake(t,sh,12),PCAM[1],31,.0)
 def hillside(look,ruin=False,loose=False,seed=2,sm=True):
@@ -139,7 +139,7 @@ def s01():   # a small thing made of bags, in a field of smoke
     k=lambda t:sum(.10*math.exp(-4*(t-h)) for h in (.55,1.5,2.1) if t>h); return lambda t:pcam(s,t,.55,.012+k(t))
 def room(look,door=True,roof=True,hole=False,W=1.9,D=4.6,H=2.05):
     """inside a bunker: clay, a lining of sandbags, posts and beams; doorway to the right at the back"""
-    s=reset(look); rd=random.Random(3); B=Batch(); box((2*W+1,D+3,.1),mat(RED[2]),None,(0,D/2,-.05)); O=[box((.2,D+2,H),mat(RED[0]),None,(sx*(W+.22),D/2,H/2)) for sx in (-1,1)]
+    s=reset(look); rd=random.Random(3); B=Batch(); box((2*W+1,D+3,.1),mat(RED[2]),None,(0,D/2,-.05)); O=[box((.2,D+2,H),mat(RED[0]),None,(sx*(W+.22),D/2,H/2)) for sx in (-1,1)]+[box((2*W+.6,.2,.6),mat(TIM[1]),None,(0,D+.24,H+.28))]
     dx0,dx1=.62,1.42; O+=[box((W+.22+dx0,.2,H),mat(RED[0]),None,((dx0-W-.22)/2,D+.22,H/2)),box((W+.22-dx1,.2,H),mat(RED[0]),None,((dx1+W+.22)/2,D+.22,H/2)),box((dx1-dx0,.2,H-1.62),mat(TIM[1]),None,((dx0+dx1)/2,D+.22,H-(H-1.62)/2))] if door else [box((2*W+.4,.2,H),mat(RED[0]),None,(0,D+.22,H/2))]
     [bagrow(B,(sx*(W-.02),.2),(sx*(W-.02),D),0,rd,rows=6) for sx in (-1,1)]; bagrow(B,(-W,D-.02),(dx0-.1 if door else W,D-.02),0,rd,rows=6)
     if door: bagrow(B,(dx1+.1,D-.02),(W,D-.02),0,rd,rows=6)
@@ -165,23 +165,23 @@ def sitting(J,x,y,rot,lean=-.35): J['root'].rotation_euler=(0,0,rot); seat(J,.02
 def crate_(x,y,rot=0,c='#6f7a4a',sz=(.95,.42,.38)): box(sz,mat(c),None,(x,y,sz[2]/2),(0,0,rot)); box((sz[0]+.02,.05,.06),mat('#4e5636'),None,(x,y,sz[2]*.7),(0,0,rot))
 def s02():   # one man under the beams
     s=room(INB); lantern(-.55,3.6,1.55); crate_(-.35,2.95); crate_(1.25,2.0,1.4,'#7d7348'); J=mar(1); sitting(J,-.35,2.95,pi-.55,-.42); J['root'].location.z+=.02; ports(J,(.08,.30,.0),(.9,.25,.55)); on(J['head'],lambda t:setattr(J['head'],'rotation_euler',(-.30+.42*ease((t-.35)/.25),0,.35*ease((t-.4)/.3)))); fallers((.30,.9),30); motes(50,((-1.4,1.4),(1,4.5),(.2,1.9)),3)
-    return lambda t:aim(s.camera,V((.35-.05*t,-.75+.18*t,1.32))+shake(t,.012+(.05*math.exp(-6*(t-.3)) if t>.3 else 0),12),V((-.08,3.3,.86)),30,.0)
+    return lambda t:aim(s.camera,V((.30-.05*t,-.10+.22*t,1.28))+shake(t,.012+(.05*math.exp(-6*(t-.3)) if t>.3 else 0),12),V((-.50,3.3,.90)),30,.0)
 def s03():   # the back of his neck
-    s=room({**INB,'sunp':2.3,'sun':(-.65,-.45,.50)}); b,h=bust(None,OD,None,'#241b14',None,chev=0,skin=SKV); b.location=(.02,1.55,.88); b.rotation_euler=(0,0,-.35); vest(b); helm(h); W=mat('#e6b795'); [box((.050,.008,.010),W,h,(.055+.004*i,-.108,.030-.020*i),(.2,.0,.5)) for i in (0,1)]; box((.010,.008,.052),W,h,(.060,-.112,.018),(.2,0,.5))
+    s=room({**INB,'sunp':2.3,'sun':(-.65,-.45,.50)}); b,h=bust(None,OD,None,'#241b14',None,chev=0,skin=SKV); b.location=(.02,1.55,.88); b.rotation_euler=(0,0,-.35); vest(b); helm(h); W=mat('#e2ac86'); [box((.006,.005,.030),W,h,(.036+.015*i,-.1085,.004+.014*i+.004*(i%2)),(.2,.75+.25*(-1)**i,0)) for i in range(3)]
     lantern(-.62,2.6,1.72); on(h,lambda t:setattr(h,'rotation_euler',(-.16-.05*math.sin(t*1.4),0,.10+.12*ease(t/2.2)))); motes(40,((-1,1),(.8,3),(.6,1.9)),4); fallers((1.2,),16,2,(-.8,.8),(1.8,3.4))
     return lambda t:aim(s.camera,V((.30-.06*t,.40+.10*t,1.42)),V((.02,1.6,1.24)),37,.0)
 OD='#5a6440'; SKV='#d3a07a'
 def vest(b): F=mat(FLAK); loft([ring_z(-.92,.35,.235,10),ring_z(-.35,.375,.245,10),ring_z(-.02,.395,.235,10),ring_z(.13,.33,.20,10),ring_z(.20,.20,.165,10)],F,None,b); loft([ring_z(.15,.19,.165,10),ring_z(.265,.165,.150,10)],mat('#5b6340'),None,b); [box((.012,.012,.5),mat('#59613f'),b,(x,-.246,-.35)) for x in (-.2,0,.2)]
 def helm(h): lib('nadal').m1(h,.27,1.14); loft([ring_z(.10,.157,.172,12),ring_z(.22,.166,.182,12),ring_z(.31,.160,.176,12)],mat('#2b2018'),None,h,loc=(0,-.012,0))
 def s04():   # who he was, seen from behind: no picture of him could be read
-    s=reset({**GREEN,'sun':(-.70,.10,.55),'sunp':2.6}); lib('nadal').ground(260,lambda x,y:-3+.8*noise.noise(V((x*.03,y*.03,1))),('#7f9a56','#8ca55f','#728c4a'),40,3,(0,120)); jungle([(-40+i*5.5,60+(i*7)%22,-3,8+i%4) for i in range(16)],3,under=0); ridge(420,90,'#8ba0a0',3,1700,150,0,-6); ridge(300,40,'#7b9480',6,1500,120,0,-6); [cloud(26,i,None,(-140+i*95,520,120+20*(i%2)),mat('#eef0e8'),5,.35) for i in range(4)]
+    s=reset({**GREEN,'sun':(-.70,.10,.55),'sunp':2.6,'ao':.4}); lib('nadal').ground(260,lambda x,y:-3+.8*noise.noise(V((x*.03,y*.03,1))),('#7f9a56','#8ca55f','#728c4a'),40,3,(0,120)); jungle([(-40+i*5.5,60+(i*7)%22,-3,8+i%4) for i in range(16)],3,under=0); ridge(420,90,'#8ba0a0',3,1700,150,0,-6); ridge(300,40,'#7b9480',6,1500,120,0,-6); [cloud(26,i,None,(-140+i*95,520,120+20*(i%2)),mat('#eef0e8'),5,.35) for i in range(4)]
     b,h=bust(None,OD,None,'#241b14',None,chev=0,skin=SKV); b.location=(.05,2.0,.72); b.rotation_euler=(0,0,.42); vest(b); helm(h); on(h,lambda t:setattr(h,'rotation_euler',(.02,0,.34-.30*ease((t-.2)/1.1)))); lib('nadal').m16(b,False,(-.30,-.21,-.10),(1.35,0,.25))
     return lambda t:aim(s.camera,V((-.35+.12*t,.35+.05*t,1.20)),V((.06,2.1,.98)),33,.0)
 def s04b():   # three men on a white ridge
-    s=reset(KOREA); z=lambda x,y:2.4*math.exp(-((y-15)/9)**2)+.25*noise.noise(V((x*.2,y*.2,1)))+.04*x; lib('nadal').ground(160,z,('#e6edf8','#d8e2f0','#f0f4fb'),64,3,(0,40),.3); ridge(260,70,'#93a4c0',5,1200,110,0,-6); ridge(170,30,'#aebcd4',2,900,80,0,-6); [lib('fike').bare_tree(x,y,h,i) for i,(x,y,h) in enumerate(((-6,16,4.5),(5.6,19,5),(7.5,14,4)))]
+    s=reset(KOREA); z=lambda x,y:2.4*math.exp(-((y-15)/9)**2)+.25*noise.noise(V((x*.2,y*.2,1)))+.04*x; lib('nadal').ground(160,z,('#e6edf8','#d8e2f0','#f0f4fb'),64,3,(0,40),.3); ridge(260,70,'#93a4c0',5,1200,110,0,-6); ridge(170,30,'#aebcd4',2,900,80,0,-6)
     for i in range(3):
         J=lib('nadal').gi((0,0,0),0,i+1,h=1.76-.03*i); C=mat(('#6d6850','#5f5d4a','#777058')[i]); loft([ring_z(-.34,.27,.21),ring_z(.0,.25,.19),ring_z(.44,.28,.185),ring_z(.56,.14,.12)],C,None,J['body']); walk(J,lambda t,i=i:(-1.9+i*1.55+.55*t,13.6+.35*i,z(-1.9+i*1.55+.55*t,13.6+.35*i)-.05,-pi/2+.25),i*1.8,.8,.36)
-    lib('fike').snowfall(150,((-5,5),(2,15),(0,8)),3); return lambda t:aim(s.camera,V((-.5+.18*t,3.2,1.9)),V((.05,14,3.0)),32,.0)
+    lib('fike').snowfall(150,((-5,5),(2,15),(0,8)),3); return lambda t:aim(s.camera,V((-.5+.18*t,3.2,1.9)),V((.05,14,2.85)),42,.0)
 def s05():   # a winter street, one bag
     s=reset(WINTER); box((70,320,.1),mat('#c9ced8'),None,(0,100,-.05)); [box((3.2,320,.18),mat('#e9eef6'),None,(x,100,.0)) for x in (-5.4,5.4)]; K=lib('fike')
     for i in range(7): K.brick(-11.3,6+i*11,10.4,9,(9.5,11,9,12,10,9.5,11)[i],('#96584a','#a86a54','#80483e','#b07a5c')[i%4],pi/2,shop=False); K.brick(11.3,2+i*11,10.4,9,(11,9.5,12,9,11,10,9)[i],('#a86a54','#80483e','#b07a5c','#96584a')[i%4],-pi/2,shop=False)
@@ -224,24 +224,24 @@ def track(look,grass=900,seed=3,y=(0,40),far=True):   # a red track through gree
     if far: jungle([(sx*(17+(i*7)%13),16+i*6.5,.2,7+(i*5)%5) for i in range(13) for sx in (-1,1)],seed); ridge(420,80,'#8fa39c',3,1700,150,0,-6)
     return s
 def s07():   # from above: a tank, and men strung out behind it
-    s=track(GREEN,900,3,(4,44)); v=lambda t:1.5*t; J=m48(v); drive(J,0,21,v); [walk(mar(i,radio=i==4),lambda t,i=i:((-.5,.7,-.9,.8,-.6,.7,-.8)[i],16.2-i*2.1+1.5*t,.05,0),i*1.7,1.05,.46) for i in range(7)]; soft((0,17.5,.2),-.6,14,3,.8,seed=2,life=(3,5),size=(.3,.7)); on(J['turret'],lambda t:setattr(J['turret'],'rotation_euler',(0,0,.22*math.sin(t*.8))))
+    s=track(GREEN,900,3,(4,44)); v=lambda t:1.5*t; J=m48(v); drive(J,0,21,v); [walk(mar(i,radio=i==4),lambda t,i=i:((-.5,.7,-.9,.8,-.6,.7,-.8)[i],16.2-i*2.1+1.5*t,.05,0),i*1.7,1.05,.46) for i in range(7)]; [soft((sx*1.45,17.6+.4*i,.1),-.6+.55*i,8,.8,.4,seed=2+i,life=(1.2,2),size=(.07,.20)) for i in range(6) for sx in (-1,1)]; on(J['turret'],lambda t:setattr(J['turret'],'rotation_euler',(0,0,.22*math.sin(t*.8))))
     return lambda t:aim(s.camera,V((-5.2+.5*t,3.5+1.5*t,9.2-.9*t)),V((.2,19+1.5*t,.0)),31,.0)
 def point(J,y0,v,x=-.25): walk(J,lambda t:(x,y0+v*t,.05,0),.3,1.05,.44,head=lambda t:(-.02,0,.35*math.sin(t*1.1)))
 def s08():   # low, beside him, keeping step
-    s=track(GREEN,800,5,(3,30)); v=lambda t:1.25*t; J=m48(v); drive(J,.25,11.4,v); K=mar(1); point(K,5.7,1.25); [walk(mar(i+2),lambda t,i=i:((.9,-.8)[i],2.6-i*2+1.25*t,.05,0),i*2,1.05,.44) for i in range(2)]; soft((.2,8.0,.1),-.5,12,1.8,.6,seed=3,life=(3,5),size=(.15,.4))
+    s=track(GREEN,800,5,(3,30)); v=lambda t:1.25*t; J=m48(v); drive(J,.25,11.4,v); K=mar(1); point(K,5.7,1.25); [walk(mar(i+2),lambda t,i=i:((.9,-.8)[i],2.6-i*2+1.25*t,.05,0),i*2,1.05,.44) for i in range(2)]; [soft((.25+sx*1.45,8.2+.7*i,.08),-.5+.5*i,7,.5,.3,seed=3+i,life=(1,1.7),size=(.05,.14)) for i in range(5) for sx in (-1,1)]
     return lambda t:aim(s.camera,V((-2.7+.1*t,1.6+1.25*t,1.0)),V((.35,9.6+1.25*t,1.12)),29,.0)
 def s09():   # steel, as wide as a wall
-    s=track(GREEN,500,6,(3,30)); v=lambda t:1.2*t; J=m48(v); drive(J,.0,8.3,v); K=mar(1); point(K,3.6,1.2,-.05); soft((0,5.6,.1),-.5,10,1.6,.5,seed=4,life=(3,5),size=(.12,.35)); return lambda t:aim(s.camera,V((.42,.2+1.28*t,1.62)),V((.0,7,1.20)),33,.0)
+    s=track(GREEN,500,6,(3,30)); v=lambda t:1.2*t; J=m48(v); drive(J,.0,8.3,v); K=mar(1); point(K,3.6,1.2,-.05); [soft((sx*1.45,5.2+.6*i,.08),-.5+.5*i,7,.45,.3,seed=4+i,life=(1,1.7),size=(.05,.13)) for i in range(4) for sx in (-1,1)]; return lambda t:aim(s.camera,V((.42,.2+1.28*t,1.62)),V((.0,7,1.20)),33,.0)
 def s10():   # the shell lands on the wrong side of the steel
     H=at('s10',HIT1); s=track(GREEN,600,5,(3,30)); v=lambda t:1.2*min(t,H+.25)+(.25*(1-math.exp(-3*max(0,t-H-.25)))); J=m48(v); drive(J,.25,11.2,v); K=mar(1); ports(K,(.10,.24,.10),(-.1,.35,.85)); y=lambda t:5.8+1.2*min(t,H)
     def fn(t):
         a=2*pi*1.05*min(t,H)+.3; k=ease((t-H-.02)/.38); q,c=math.sin(a),math.cos(a); pose(K,legL=(.44*q)*(1-k)+1.40*k,legR=-.44*q*(1-k)-.05*k,shinL=-.15-1.3*k,shinR=-.15-1.35*k,body=(-.07-.40*k,.10*k,-.30*k),head=(-.35*k,0,0)); K['root'].location=(-.25,y(t),.05-.44*k)
         if k>.3: reach(K,'R',(.10,.13,.56),(1,.1,-.6))
-    join(K,fn); lib('pirga').blast((2.9,8.6,.3),H,.30); lib('nadal').chunks((2.7,8.5,.4),H,3,18,8,.12,('#a87550','#6f7a4a','#8f5e40')); soft((2.6,8.5,.3),H+.06,20,3.0,1.4,seed=5,life=(1.1,2),size=(.3,.85)); L=mar(3); walk(L,lambda t:(1.0,2.6+1.2*min(t,H),.05-.0,0),2,1.05,.44)
+    join(K,fn); lib('pirga').blast((2.9,8.6,.3),H,.30); lib('nadal').chunks((2.7,8.5,.4),H,3,18,8,.12,('#a87550','#6f7a4a','#8f5e40')); soft((2.6,8.5,.3),H+.06,34,2.6,1.7,seed=5,life=(.9,1.8),size=(.12,.38)); L=mar(3); walk(L,lambda t:(1.0,2.6+1.2*min(t,H),.05-.0,0),2,1.05,.44)
     return lambda t:aim(s.camera,V((-2.7,1.7+1.0*min(t,H),1.05))+shake(t,.012+(.35*math.exp(-3.4*(t-H)) if t>H else 0),13),V((.35,9.0+1.0*min(t,H),1.10)),29,.02)
 def s10b():   # a hand on his shoulder
     s=track({**GREEN,'fogd':60},500,7,(6,30)); J=m48(); J['root'].location=(1.2,13.5,0); K=mar(1,(-.10,5.2,.05),pi*.80,rifle=False); kneel(K,.05,-.50); reach(K,'R',(.09,.13,.57),(1,.1,-.6)); reach(K,'L',(-.16,.34,.02)); C=mar(2,(.62,5.0,.05),pi*.42,rifle=False); kneel(C,.05,-.30); reach(C,'L',(-.05,.55,.42)); on(C['foreR'],lambda t:reach(C,'R',(.16,.50+.02*math.sin(t*6),.34+.03*math.sin(t*7)))); still_(C['armR']); box((.34,.20,.26),mat('#5c6440'),None,(.95,4.35,.19),(0,0,.4)); on(K['head'],lambda t:setattr(K['head'],'rotation_euler',(-.42+.30*ease((t-.75)/.7),0,.1)))
-    [soft((x,y,.2),-1.2,12,3,1.2,seed=i,life=(3.5,5),size=(.4,1.0)) for i,(x,y) in enumerate(((3.2,10),(-3,12)))]; lib('nadal').m16(None,False,(-.9,4.5,.12),(0,pi/2,.7)); return lambda t:aim(s.camera,V((-.35+.08*t,1.7+.12*t,1.25)),V((.18,5.5,.62)),31,.0)
+    column((4.0,13,.1),7,.8,20,3,('#8f7f6c','#a08e78','#7d6f60'),(.35,.05),.12,fire=False); lib('nadal').m16(None,False,(-.9,4.5,.12),(0,pi/2,.7)); return lambda t:aim(s.camera,V((-.35+.08*t,1.7+.12*t,1.25)),V((.18,5.5,.62)),31,.0)
 # ---------------------------------------------------------------- the hill
 def hz(x,y): return 9*math.exp(-(((x-1)/24)**2+((y-46)/22)**2)**1.4)
 def hill(look,seed=4,b=9,men=6):
@@ -250,12 +250,11 @@ def hill(look,seed=4,b=9,men=6):
     for i,(x,y,r_) in enumerate(P): bunk((x,y,hz(x,y)-.25),r_,seed=i+3,det=False)
     [wirey(-34,34,y,hz(0,y)-9+.0 if 0 else 0,.5,seed=i,step=.5) for i,y in enumerate((8,10.5))]
     for i in range(men): J=mar(i,(P[i%len(P)][0]+1.8+rd.uniform(-.4,.6),P[i%len(P)][1]-2.6,0),rd.uniform(-2,2)); J['root'].location.z=hz(*J['root'].location[:2])+.05; ports(J)
-    J=m48(); J['root'].location=(-5.4,25.5,hz(-5.4,25.5)+.1); J['root'].rotation_euler=(0,0,.5); tube((2.5,46,hz(2.5,46)),(2.5,46,hz(2.5,46)+6),.07,.05,mat('#8a7a68'),None,5); tube((2.5,46,hz(2.5,46)+6),(2.5,46,hz(2.5,46)+9),.02,.01,mat('#3a3430'),None,4); return s
+    J=m48(); J['root'].location=(-7.6,26.5,hz(-7.6,26.5)+.1); J['root'].rotation_euler=(0,0,.5); tube((2.5,46,hz(2.5,46)),(2.5,46,hz(2.5,46)+6),.07,.05,mat('#8a7a68'),None,5); tube((2.5,46,hz(2.5,46)+6),(2.5,46,hz(2.5,46)+9),.02,.01,mat('#3a3430'),None,4); return s
 def s11():   # up over the wire
     s=hill(CLAY); lib('nadal').fly(lib('nadal').huey(text=False),lambda t:V((13-3.2*t,52+2*t,17+.5*t)),lambda t:(-.08,.05,.95)); return lambda t:aim(s.camera,V((-3.6+.6*t,2.6+1.4*t,1.5+2.6*ease(t/2.5))),V((.4,40,5.6)),30,.0)
 def s12():   # from high up, light on it, and the north beyond
     s=hill({**CLAY,'fogd':900},men=0); quads([((-60,250,-2.4),(26,0,0),(8,120,0)),((60,430,-2.3),(150,0,0),(-10,9,0))],mat('#8fb6d0')); jungle([(random.Random(i).uniform(-90,90),random.Random(i+99).uniform(95,240),-3,random.Random(i+7).uniform(7,11)) for i in range(70)],3,('#5f7a4a','#6d8853','#547044'),under=0); C=[cloud(20,i,None,(0,0,0),mat('#ffffff'),5,.32) for i in range(4)]; [on(c,lambda t,c=c,i=i:setattr(c,'location',(-120+i*85+3*t,330+30*(i%2),52+9*(i%3)))) for i,c in enumerate(C)]
-    for i in range(4): q=obj('ray',[(-46+i*17,120,95),(-41+i*17,120,95),(-9+i*8,70,0),(-20+i*8,70,0)],[(0,1,2,3)],mat('#fff0c8',1.0,.10,False)); q.visible_shadow=False
     return lambda t:aim(s.camera,V((-18+3*t,-16+1.5*t,31-.8*t)),V((.5,58,3)),31,-.02)
 def s13():   # they walk across the hill
     s=hill(SIEGE,men=0); B=((-7,27,.25,1.7),(6,29,.55,1.6),(-2,35,.85,1.9),(9,37,1.15,1.7),(-10,41,1.40,1.9),(1.5,26,1.70,1.6)); [burst(x,y,t0,k,hz(x,y),i) for i,(x,y,t0,k) in enumerate(B)]; smokes([(-16,58,26,4),(12,64,30,5),(0,70,24,4)],2)
@@ -271,10 +270,10 @@ def s13b():   # and all you can do is get low
     for i,(x,y,k) in enumerate(((3.6,10,1.0),(-3.9,13,1.2),(3.4,15,1.2))): burst(x,y,hs[i],k,.2,i+2)
     return lambda t:aim(s.camera,V((-.12+.05*t,1.0+.10*t,.62))+shake(t,.015+sum(.16*math.exp(-4*(t-h)) for h in hs if t>h),13),V((.05,7.4,-.42)),31,.0)
 def s14():   # one nail, too many names
-    s=reset({**EVE,'sun':(-.60,-.52,.42),'fogd':60}); [tube((x,1.6,-1),(x,1.6,3),.21,.21,mat(TIM[i%3]),None,9) for i,x in enumerate((-.86,-.43,.0,.43,.86))]; tube((.0,1.42,1.92),(.0,1.24,1.96),.014,.014,mat('#3a3432'),None,6)
+    s=reset({**EVE,'sun':(-.60,-.52,.42),'fogd':60}); [tube((x,1.6,-1),(x,1.6,3),.21,.21,mat(TIM[i%3]),None,9) for i,x in enumerate((-.86,-.43,.0,.43,.86))]; box((3,.1,5),mat('#3a2620'),None,(0,1.75,1)); tube((.0,1.42,1.92),(.0,1.24,1.96),.014,.014,mat('#3a3432'),None,6)
     for i in range(9):
         L=.34+.055*((i*4)%7); e=empty('tag',None,(.0,1.27+.008*i-.03,1.94)); a=(i-4)*.115; M=mat(('#b9bec4','#a7adb5','#c8ccd0')[i%3]); [tube((sx*.004,0,0),(sx*.030,0,-L),.0035,.0035,mat('#8a8f96'),e,4) for sx in (-1,1)]
-        for j in (0,1): loft([[(x*.052,-.004-.008*j,-L-.02+z*.10) for x,z in ((-1,-.15),(-.7,0),(.7,0),(1,-.15),(1,-.95),(.7,-1.1),(-.7,-1.1),(-1,-.95))],[(x*.052,.002-.008*j,-L-.02+z*.10) for x,z in ((-1,-.15),(-.7,0),(.7,0),(1,-.15),(1,-.95),(.7,-1.1),(-.7,-1.1),(-1,-.95))]],M,None,e); quads([((0,-.0055-.008*j,-L-.055-.017*k),(.034,0,0),(0,0,.0028)) for k in range(4)],mat('#6d747c'),e)
+        for j in (0,1): loft([[(x*.050,-.004-.008*j,-L-.02+z*.13) for x,z in ((-1,-.15),(-.7,0),(.7,0),(1,-.15),(1,-.95),(.7,-1.1),(-.7,-1.1),(-1,-.95))],[(x*.050,.002-.008*j,-L-.02+z*.13) for x,z in ((-1,-.15),(-.7,0),(.7,0),(1,-.15),(1,-.95),(.7,-1.1),(-.7,-1.1),(-1,-.95))]],M,None,e); quads([((0,-.0055-.008*j,-L-.055-.022*k),(.034,0,0),(0,0,.0028)) for k in range(4)],mat('#6d747c'),e)
         on(e,lambda t,e=e,a=a,i=i:setattr(e,'rotation_euler',(0,-a+.030*math.sin(t*1.9+i*.8),.12*math.sin(t*1.3+i))))
     motes(30,((-.5,.5),(.6,1.4),(1.0,2.2)),3,(.002,.005)); return lambda t:aim(s.camera,V((-.10+.03*t,-.05+.05*t,1.60)),V((.0,1.4,1.50)),37,.0)
 def s15():   # hands, bags, more bags
@@ -292,41 +291,42 @@ def s16():   # signature: down through bags, earth and timber, to the men
     s=reset({**INB,'sun':(-.45,-.70,.50),'sunp':2.3,'amb_up':'#a29aa6','amb_dn':'#86705f','sky_top':'#7f9cc4','sky_hor':'#f0d2ac'}); B=Batch(); rd=random.Random(6); W=1.75; H=2.0
     for k in range(4): bagrow(B,(-3.4+.12*k,-.02),(3.4-.12*k,-.02),2.98+.19*k,rd,k); bagrow(B,(-3.4+.12*k,.45),(3.4-.12*k,.45),2.98+.19*k,rd,k)
     Q=lambda x0,x1,z0,z1,c,y=.16:box((x1-x0,.5,z1-z0),mat(c),None,((x0+x1)/2,y+.25,(z0+z1)/2)); Q(-4,4,2.66,2.98,RED[0]); Q(-4,4,2.34,2.66,RED[2]); [B.blob((rd.uniform(-2.6,2.6),.15,rd.uniform(2.42,2.92)),rd.uniform(.03,.09),rd.choice(('#c98a64','#7d4530','#d9a880')),rd) for _ in range(46)]
-    for i in range(14): x=-2.05+i*.315; box((.30,.7,.30),mat(TIM[i%3]),None,(x,.30,2.17)); [B.add([(x+r*math.cos(a),-.055-.002*j,2.17+r*math.sin(a)) for a in [2*pi*m/10 for m in range(10)]],[tuple(range(10))],c) for j,(r,c) in enumerate(((.105,'#b58a5e'),(.070,'#94693f'),(.035,'#b58a5e')))]
-    [Q(sx*2.9-1.12,sx*2.9+1.12,-1.6,2.34,RED[i]) for i,sx in enumerate((-1,1))]; Q(-1.9,1.9,-1.6,-.04,RED[2]); box((4,.1,2.3),mat('#7d4733'),None,(0,3.0,1.0)).visible_shadow=False; box((4,3,.1),mat('#8f5540'),None,(0,1.6,-.04)); [bagrow(B,(-1.8,2.8),(1.8,2.8),0,rd,rows=6)]
+    for i in range(14): x=-2.05+i*.315; box((.314,.7,.30),mat(TIM[i%3]),None,(x,.30,2.17)); [B.add([(x+r*math.cos(a),-.055-.002*j,2.17+r*math.sin(a)) for a in [2*pi*m/10 for m in range(10)]],[tuple(range(10))],c) for j,(r,c) in enumerate(((.105,'#b58a5e'),(.070,'#94693f'),(.035,'#b58a5e')))]
+    [Q(sx*2.9-1.12,sx*2.9+1.12,-1.6,2.34,RED[i]) for i,sx in enumerate((-1,1))]; Q(-1.9,1.9,-1.6,-.04,RED[2]); box((4,.1,2.3),mat('#7d4733'),None,(0,3.0,1.0)).visible_shadow=False; box((4,3,.1),mat('#8f5540'),None,(0,1.6,-.04)); [setattr(box((.2,3,2.4),mat('#8a4c36'),None,(sx*1.88,1.7,1.0)),'visible_shadow',False) for sx in (-1,1)]; box((4,2.9,.1),mat(TIM[1]),None,(0,1.85,2.10)).visible_shadow=False; Q(-6,6,-6,-1.55,RED[1]); [Q(sx*5-1.0,sx*5+1.0,-6,2.34,RED[1]) for sx in (-1,1)]; [bagrow(B,(-1.8,2.8),(1.8,2.8),0,rd,rows=6)]
     for sx in (-1,1): B.tube((sx*1.55,.35,0),(sx*1.55,.35,2.02),.10,.10,TIM[1],7); B.tube((sx*1.55,2.4,0),(sx*1.55,2.4,2.02),.10,.10,TIM[1],7)
     [B.blob((sx*rd.uniform(1.95,3.6),.14,rd.uniform(-1.2,2.2)),rd.uniform(.04,.12),rd.choice(('#c98a64','#7d4530')),rd) for sx in (-1,1) for _ in range(20)]; o=B.done(); lantern(.0,1.5,1.52); crate_(-.78,1.6,.1); crate_(.80,1.7,-.1,'#7d7348')
     J=mar(1); sitting(J,-.72,1.5,-pi/2+.55,-.40); ports(J,(.05,.30,.0),(.9,.2,.6)); K=mar(2,rifle=False); sitting(K,.78,1.6,pi/2-.45,-.42); reach(K,'R',(.10,.42,.16)); reach(K,'L',(-.10,.42,.16)); box((.09,.09,.11),mat('#8f9488'),K['body'],(0,.45,.20)); on(J['head'],lambda t:setattr(J['head'],'rotation_euler',(-.12+.50*ease((t-1.25)/.4),0,.1))); fallers((1.2,1.7),24,3,(-1.3,1.3),(.7,2.2)); d=ease
-    return lambda t:aim(s.camera,V((.0,-4.9+.55*d(t/1.9),4.55-3.25*d((t-.05)/1.65))),V((.0,.6,4.15-3.45*d((t-.05)/1.65))),31,.0)
+    return lambda t:aim(s.camera,V((.0,-4.9+1.35*d(t/1.9),4.75-3.45*d((t-.05)/1.65))),V((.0,.6,4.45-3.60*d((t-.05)/1.65))),31,.0)
 # ---------------------------------------------------------------- the direct hit
 def s17():   # flashes beyond the wire
     s,f=clay({**SIEGE,'fogd':75},6,craters=((2.6,9,1.2,.5),(-4,14,1.5,.6))); wirey(-16,16,11,0,.5,step=.4); wirey(-16,16,13.2,0,.5,seed=2,step=.4); B=Batch(); rd=random.Random(2); bagrow(B,(-4,4.6),(4,4.6),0,rd,rows=4); B.done(); jungle([(-30+i*4.6,44+(i*5)%8,0,7+i%3) for i in range(14)],4,('#6d6a4e','#7a7356','#5f5e48'),under=1); N=lib('nadal'); N.flashes([(-13,41,1.4),(-6,42,1.2),(1,41,1.6),(8,42,1.3),(14,41,1.4),(-2,43,2)],3,size=.75); N.tracers([(-6,41,1.4),(1,41,1.5),(8,41,1.4),(-13,41,1.4)],(0,1,1.6),12,.28,.09,3,spread=5); burst(-3.4,19,.25,1.1,0,4); burst(4.6,24,.85,1.3,0,6); smokes([(-10,52,18,3),(12,56,20,3.4)],4)
     return lambda t:aim(s.camera,V((-.4+.2*t,1.6+.2*t,1.35))+shake(t,.03+sum(.12*math.exp(-4*(t-h)) for h in (.25,.85) if t>h),12),V((.2,20,1.55)),31,.0)
 def slit(look):
-    s=reset(look); B=Batch(); rd=random.Random(3); g=lambda a,b,z:-1.0<a<1.0 and .92<z<1.42; bagrow(B,(-3,3.4),(3,3.4),-.2,rd,rows=12,gap=g); bagrow(B,(-3,3.75),(3,3.75),-.2,rd,1,rows=12,gap=g); [B.tube((-1.5,y,1.50),(1.5,y,1.50),.10,.10,TIM[0],6) for y in (3.35,3.7)]; [B.tube((-2,.3+i*.29,2.05),(2,.3+i*.29,2.05),.135,.135,TIM[i%3],6) for i in range(11)]; [B.tube((sx*1.5,3.0,-.2),(sx*1.5,3.0,2.0),.09,.09,TIM[1],7) for sx in (-1,1)]; o=B.done(); o.visible_shadow=False; box((6,4,.1),mat(RED[2]),None,(0,2,-.1)); return s
+    s=reset(look); B=Batch(); rd=random.Random(3); g=lambda a,b,z:-1.0<a<1.0 and .95<z<1.62; bagrow(B,(-3,3.4),(3,3.4),-.2,rd,rows=12,gap=g); bagrow(B,(-3,3.75),(3,3.75),-.2,rd,1,rows=12,gap=g); [B.tube((-1.5,y,1.74),(1.5,y,1.74),.10,.10,TIM[0],6) for y in (3.35,3.7)]; [B.tube((-2,.3+i*.29,2.05),(2,.3+i*.29,2.05),.135,.135,TIM[i%3],6) for i in range(11)]; [B.tube((sx*1.5,3.0,-.2),(sx*1.5,3.0,2.0),.09,.09,TIM[1],7) for sx in (-1,1)]; o=B.done(); o.visible_shadow=False; box((6,4,.1),mat(RED[2]),None,(0,2,-.1)); return s
 def s17b():   # behind the slit
     s=slit({**INB,'fog':'#e0b48e','fogd':0}); q=quads([((0,30,0),(40,0,0),(0,0,12))],mat('#f0cfa6',1.0,1,False)); q.visible_shadow=False; g=quads([((0,24,-6.4),(40,0,0),(0,0,7))],mat('#b9785a',1.0,1,False)); g.visible_shadow=False; N=lib('nadal'); N.flashes([(-3.0,20,1.5),(-.6,21,1.4),(1.7,20,1.6),(3.4,21,1.5)],5,size=.30)
     K=mar(1,(.15,2.35,-.06),0); N.aimed(K,(.12,.36,.40),(.0,0,0)); pose(K,legL=.18,legR=-.12,shinL=-.1); ks=(.15,.42,.69,.96,1.23); on(K['body'],lambda t:setattr(K['body'],'rotation_euler',(-.16+.05*sum(math.exp(-16*(t-h)) for h in ks if t>h),0,0))); lib('craig').flash((.27,3.65,1.36),ks,.11,d=.05); fallers((.3,.9),24,5,(-1.2,1.2),(1.6,3.1)); motes(36,((-1,1),(1,3.1),(.5,1.9)),4)
-    return lambda t:aim(s.camera,V((-.55+.05*t,-.1,1.55))+shake(t,.02,14),V((.12,3.2,1.10)),31,.0)
+    return lambda t:aim(s.camera,V((-.62+.05*t,-.1,1.42))+shake(t,.02,14),V((.08,3.2,1.12)),31,.0)
 def s18():   # inside, everyone looks up
     s=room(INB); q=lantern(.0,3.3,1.55); crate_(-.75,2.7,.1); crate_(.95,2.9,-.1,'#7d7348'); J=mar(1); sitting(J,-.72,2.6,pi+.9,-.30); ports(J,(.08,.30,.0),(.9,.25,.55)); K=mar(2); sitting(K,.85,2.9,pi-.9,-.35); ports(K,(.08,.30,.0),(.9,.25,.55)); [on(X['head'],lambda t,X=X,i=i:setattr(X['head'],'rotation_euler',(-.20+.75*ease((t-.40-.08*i)/.22),0,0))) for i,X in enumerate((J,K))]; fallers((.3,.55,.8),40,7)
     return lambda t:aim(s.camera,V((.04,-.55+.30*t,1.22))+shake(t,.02+.05*ease(t/1.2),13),V((.02,3.2,.98+.10*ease((t-.4)/.4))),30,.0)
 def s18b():   # the first frame again, and then not
-    H=at('s18b',HIT2); s,(e,F)=hillside(SIEGE,loose=True); simulate(F,2.4,0,[dict(t=H,pos=(.1,9.1,1.35),radius=3.0,speed=10)]); lib('pirga').blast((.05,8.7,1.0),H,.40); lib('nadal').chunks((0,8.7,1.4),H,4,26,9,.17,RED+(TIM[0],)); soft((0,8.7,.5),H+.06,34,4.6,2.6,seed=6,life=(1.6,2.6),size=(.55,1.5)); [box((.14,1.6,.14),mat(TIM[i%3]),None,(0,0,-9)) for i in range(0)]
+    H=at('s18b',HIT2); s,(e,F)=hillside(SIEGE,loose=True); simulate(F,2.4,0,[dict(t=H,pos=(.1,9.1,1.35),radius=3.0,speed=10)]); lib('pirga').blast((.05,8.7,1.0),H,.40); lib('nadal').chunks((0,8.7,1.4),H,4,26,9,.17,RED+(TIM[0],)); soft((0,9.3,.6),H+.05,110,3.6,3.4,seed=6,life=(1.3,2.5),size=(.14,.46)); [box((.14,1.6,.14),mat(TIM[i%3]),None,(0,0,-9)) for i in range(0)]
+    mo=[c for c in e.children if c.name.startswith('mound')]; [on(c,lambda t,c=c:setattr(c,'scale',(1,1,1) if t<H else (.0001,)*3)) for c in mo]
     P=[tube((0,-.8,0),(0,.8,0),.09,.08,mat(TIM[i%3]),None,6) for i in range(5)]
     for i,o in enumerate(P):
         d=V(((-2.6,2.2,-1,3.2,.6)[i],(-1.6,-2.2,-3,.6,-1.2)[i],(6.5,7.2,5.4,6,8.4)[i])); on(o,lambda t,o=o,d=d,i=i:(setattr(o,'location',V((-.8+.4*i,8.9,1.6))+d*max(0,t-H)+V((0,0,-4.9))*max(0,t-H)**2 if t>H else (0,0,-9)),setattr(o,'rotation_euler',(3*t+i,2*t,i+2*t))))
     return lambda t:pcam(s,t,.12,.012+(.42*math.exp(-3*(t-H)) if t>H else 0))
 def ruinroom(look):
     s=room(look,hole=True); [tube(a,b,.13,.12,mat(TIM[i%3]),None,6) for i,(a,b) in enumerate((((-1.5,2.2,2.0),(-.05,3.5,.12)),((1.6,2.6,1.9),(.50,3.9,.10)),((-1.0,3.6,1.9),(1.0,3.1,.42))))]; B=Batch(); rd=random.Random(5); [bag(B,(rd.gauss(.1,.65),3.3+rd.gauss(0,.45),.10+.18*rd.random()*max(0,1.4-abs(i%7-3)*.4)),rd.uniform(0,3),i,rd=rd) for i in range(26)]; B.done()
-    for q,al in ((1.0,.10),(.62,.10),(.32,.10)): o=obj('beam',[(-.55*q-.25,2.2,2.6),(.55*q-.25,2.2,2.6),(.55*q-.25,3.2,2.6),(-.55*q-.25,3.2,2.6),(-.75*q+.10,2.5,.02),(.75*q+.10,2.5,.02),(.75*q+.10,3.6,.02),(-.75*q+.10,3.6,.02)],[(0,1,5,4)],mat('#ffe6b8',1.0,al,False)); o.visible_shadow=False
+    for q,al in ((1.0,.05),(.72,.05),(.46,.05),(.24,.05)): o=obj('beam',[(-.55*q-.25,2.2,2.6),(.55*q-.25,2.2,2.6),(.55*q-.25,3.2,2.6),(-.55*q-.25,3.2,2.6),(-.75*q+.10,2.5,.02),(.75*q+.10,2.5,.02),(.75*q+.10,3.6,.02),(-.75*q+.10,3.6,.02)],[(0,1,5,4)],mat('#ffe6b8',1.0,al,False)); o.visible_shadow=False
     q=quads([((-.1,2.7,3.4),(1.6,0,0),(0,1.4,0))],mat('#ffe9c2',1.05,1,False)); q.visible_shadow=False; return s
 QUIET={**INB,'sun':(-.10,-.35,.92),'sunp':2.2,'amb_up':'#837c8c','amb_dn':'#6c584e'}
 def s19():   # near silence. Light where there was a roof
     s=ruinroom(QUIET); motes(130,((-1.2,1.2),(1.0,3.8),(.05,2.4)),4,(.004,.012),(.02,.01,-.06)); h=empty('h',None,(-.55,2.35,.07),(.2,.15,.8)); lib('nadal').m1(h,-.02,1.05); return lambda t:aim(s.camera,V((-.05+.04*t,-.35+.13*t,1.18)),V((.05,3.2,.80)),30,.01)
 def s20():   # a hand, and it closes
     s=reset({**QUIET,'sun':(-.45,-.45,.75),'sunp':2.8,'amb_up':'#928a98'}); box((4,4,.1),mat(RED[0]),None,(0,1,-.05)); B=Batch(); rd=random.Random(7); [bag(B,(rd.uniform(-.9,.9),1.05+rd.uniform(0,.8),.10+.17*(i%3)),rd.uniform(-.6,.6),i,rd=rd) for i in range(15)]; [B.blob((rd.uniform(-.7,.7),rd.uniform(.15,1.0),.01),rd.uniform(.01,.045),rd.choice(RED),rd) for _ in range(46)]; B.done(); tube((-1.3,1.15,.62),(.9,1.0,.10),.10,.10,mat(TIM[0]),None,7)
-    f,fs=lib('leavey').hand(None,(.08,.62,.075),(.10,.12,2.75),'#b98b6a','#5d6644',1.75); on(f,lambda t:lib('leavey').grip(fs,.12+.75*ease((t-.25)/.6))); [still_(*[x for x in q if x]) for q in fs]; motes(50,((-.7,.7),(.1,1.3),(.05,.9)),5,(.0015,.005),(.01,.01,-.03)); return lambda t:aim(s.camera,V((-.10+.03*t,-.30+.05*t,.88)),V((.03,.62,.13)),36,.0)
+    f,fs=lib('leavey').hand(None,(.08,.62,.075),(.10,.12,2.75),lib('leavey').SKN,'#5d6644',1.75); on(f,lambda t:lib('leavey').grip(fs,.12+.75*ease((t-.25)/.6))); [still_(*[x for x in q if x]) for q in fs]; motes(50,((-.7,.7),(.1,1.3),(.05,.9)),5,(.0015,.005),(.01,.01,-.03)); return lambda t:aim(s.camera,V((-.10+.03*t,-.30+.05*t,.88)),V((.03,.62,.13)),36,.0)
 # ---------------------------------------------------------------- afterwards
 def s21():   # out of uniform, out of the gate
     s=reset({**PARADE,'sun':(.35,.70,.40),'sunc':'#ffe2b0','sunp':2.6,'amb_up':'#a6b4d8','fog':'#f0dcbc','sky_hor':'#ffe8c0','fogd':260}); terrain(400,24,.05,20,('#8ea862','#9ab36c','#829c58'),(0,120,-.08),3); quads([((0,90,.0),(2.4,0,0),(0,110,0))],mat('#b9b0a2')); [box((1.0,1.0,3.4),mat('#d9cdb4'),None,(sx*3.0,13,1.7)) for sx in (-1,1)]; [box((1.25,1.25,.25),mat('#b8ab90'),None,(sx*3.0,13,3.45)) for sx in (-1,1)]; box((6,.35,.45),mat('#5f6a48'),None,(0,13,3.9)); [barracks(20,9,2,None,(sx*20,34,0),0,wall='#efe8d6',eave='#7a8a6a') for sx in (-1,1)]; [tree((x,y,0),h,i,('#7f9a4a','#8fa854','#6f8a44')) for i,(x,y,h) in enumerate(((-7,24,8),(7.4,28,9),(-9,44,10),(10,52,10)))]
@@ -338,11 +338,11 @@ def s22():   # below the street, a wall of names
         for j in range(7):
             x,z=-1.575+i*cw,.98+j*ch
             for k in range(rd.choice((0,1,2,3))): L.add([(x-.13,3.80+.02*k,z-.10+.018*k),(x+.12,3.80+.02*k,z-.10+.018*k),(x+.12,4.05,z-.10+.018*k),(x-.13,4.05,z-.10+.018*k),(x-.13,3.80+.02*k,z-.088+.018*k),(x+.12,3.80+.02*k,z-.088+.018*k),(x+.12,4.05,z-.088+.018*k),(x-.13,4.05,z-.088+.018*k)],[(0,1,5,4),(4,5,6,7)],rd.choice(('#f2ead6','#e6dcc2','#d9e0e6','#f0dcc0')))
-    [box((.022,.42,1.92),mat('#8a6242'),None,(-1.75+i*cw,3.98,1.79)) for i in range(11)]; [box((3.5,.42,.022),mat('#96704c'),None,(0,3.98,.845+j*ch)) for j in range(8)]; L.done(); box((3.8,.75,.07),mat('#a07a54'),None,(0,3.35,.78)); [box((.08,.6,.78),mat('#7d5a3c'),None,(sx*1.75,3.35,.39)) for sx in (-1,1)]; box((.42,.30,.20),mat('#efe6d2'),None,(-.62,3.28,.92),(0,0,.1)); box((.40,.28,.14),mat('#d9e0e6'),None,(.95,3.3,.89),(0,0,-.1))
-    tube((.0,3.0,3.4),(.0,3.0,2.92),.012,.012,mat('#2c2420'),None,4); loft([ring_z(2.70,.24,.24,10),ring_z(2.90,.06,.06,10)],mat('#4f6a5a'),None); q=ico(.07,mat('#fff0c0',1.5,1,False),None,(0,3,2.70),1); q.visible_shadow=False
-    J=fig('#e6dfd0','#4a4550',SKV,'#241b14',h=1.76); J['root'].location=(.12,2.72,0); lib('leavey'); loft([ring_z(.0,.206,.150),ring_z(.25,.224,.160),ring_z(.44,.250,.150)],mat('#6d5f56'),None,J['body']); e=box((.23,.012,.13),mat('#f6efdc'),None); X=((-.30,1.60),(.42,1.86),(-.05,1.33)); W=.9
+    [box((.022,.42,1.92),mat('#8a6242'),None,(-1.75+i*cw,3.98,1.79)) for i in range(11)]; [box((3.5,.42,.022),mat('#96704c'),None,(0,3.98,.845+j*ch)) for j in range(8)]; L.done(); box((3.8,.50,.07),mat('#a07a54'),None,(0,3.52,.78)); [box((.08,.45,.78),mat('#7d5a3c'),None,(sx*1.75,3.52,.39)) for sx in (-1,1)]; box((.42,.30,.20),mat('#efe6d2'),None,(-.66,3.46,.92),(0,0,.1)); box((.40,.28,.14),mat('#d9e0e6'),None,(.98,3.46,.89),(0,0,-.1))
+    tube((.0,3.0,3.4),(.0,3.0,2.92),.012,.012,mat('#2c2420'),None,4); loft([ring_z(2.72,.26,.26,10),ring_z(2.92,.06,.06,10)],mat('#4f6a5a'),None,loc=(0,3.0,0)); q=ico(.07,mat('#fff0c0',1.5,1,False),None,(0,3,2.70),1); q.visible_shadow=False
+    J=fig('#e6dfd0','#4a4550',SKV,'#241b14',h=1.76); J['root'].location=(.12,3.02,0); lib('leavey'); loft([ring_z(.0,.206,.150),ring_z(.25,.224,.160),ring_z(.44,.250,.150)],mat('#6d5f56'),None,J['body']); e=box((.23,.012,.13),mat('#f6efdc'),None); X=((.66,1.60),(.74,1.90),(.62,1.38)); W=.9
     def fn(t):
-        i=int(t/W)%3; u=(t%W)/W; k=ease(u/.45); b=ease((u-.62)/.38); g=k*(1-b); x,z=X[i]; p=V((.16,.40,.05)).lerp(V((x-.12,.78,(z-.98))),g); p.y=min(p.y,.60); reach(J,'R',p,(1,-.3,-.7)); reach(J,'L',(-.16,.36,.0),(-1,-.3,-.7)); pose(J,body=(-.05-.05*g,0,-.10*g*(1 if x>0 else -1)),head=(-.22+.20*g,0,-.25*x*g)); bpy.context.view_layer.update(); w=J['foreR'].matrix_world@V((0,0,-.36)); e.location=w+V((0,.08,.02)) if u<.55 else (0,0,-9); e.rotation_euler=(1.2,0,0)
+        i=int(t/W)%3; u=(t%W)/W; k=ease(u/.45); b=ease((u-.62)/.38); g=k*(1-b); x,z=X[i]; p=V((.16,.40,.05)).lerp(V((x-.10,.62,(z-.98))),g); p.y=min(p.y,.60); reach(J,'R',p,(1,-.3,-.7)); reach(J,'L',(-.16,.36,.0),(-1,-.3,-.7)); pose(J,body=(-.05-.05*g,0,-.14*g),head=(-.22+.20*g,0,-.25*x*g)); bpy.context.view_layer.update(); w=J['foreR'].matrix_world@V((0,0,-.36)); e.location=w+V((0,.08,.02)) if u<.55 else (0,0,-9); e.rotation_euler=(1.2,0,0)
     join(J,fn); still_(e); motes(40,((-1.5,1.5),(1,3.6),(.4,2.6)),4,(.002,.006),(.02,.01,-.01)); return lambda t:aim(s.camera,V((-.72+.12*t,-.35+.14*t,1.62)),V((.0,3.6,1.36)),31,.0)
 def s23():   # up the outside, floor by floor
     s=reset(CITY); quads([((0,60,-.05),(300,0,0),(0,200,0))],mat('#a9a8b0')); B=Batch(); rd=random.Random(3); F=16; fh=3.6; T_=7.2
@@ -373,7 +373,7 @@ def s24b():   # shoulder to shoulder
     return lambda t:aim(s.camera,V((-.9+.35*t,1.2+.2*t,1.75)),V((.05,8,1.62)),31,.0)
 def heart(par,loc,k,m,y=0): n=24; return obj('heart',[(loc[0]+k*.92*16*math.sin(a)**3/17,loc[1]+y,loc[2]+k*(13*math.cos(a)-5*math.cos(2*a)-2*math.cos(3*a)-math.cos(4*a))/16) for a in [2*pi*i/n for i in range(n)]],[tuple(range(n))],m,None,par)
 def sign(loc,rot=0,k=1):   # a plain road sign of our own drawing
-    e=empty('sign',None,loc,(0,0,rot)); e.scale=(k,)*3; P,W,G=mat('#5a3590'),mat('#f4efe6'),mat('#8f8a86'); [box((.10,.08,2.9),G,e,(sx*.95,.08,1.45)) for sx in (-1,1)]; box((3.0,.05,1.30),W,e,(0,0,2.45)); box((2.90,.05,1.20),P,e,(0,-.012,2.45)); heart(e,(-1.03,-.045,2.45),.30,mat('#e6b550')); heart(e,(-1.03,-.052,2.45),.24,mat('#7a4fc0')); L=mat('#fbf7ee'); letters('PURPLE HEART',.36,L,e,(.38,-.05,2.66)); letters('COUNTY',.36,L,e,(.38,-.05,2.24)); return e
+    e=empty('sign',None,loc,(0,0,rot)); e.scale=(k,)*3; P,W,G=mat('#5a3590'),mat('#f4efe6'),mat('#8f8a86'); [box((.10,.08,2.9),G,e,(sx*.95,.08,1.45)) for sx in (-1,1)]; box((3.0,.05,1.30),W,e,(0,0,2.45)); box((2.90,.05,1.20),P,e,(0,-.012,2.45)); heart(e,(-1.03,-.045,2.45),.30,mat('#e6b550')); heart(e,(-1.03,-.052,2.45),.24,mat('#7a4fc0')); L=mat('#fbf7ee'); letters('PURPLE HEART',.46,L,e,(.34,-.05,2.70)); letters('COUNTY',.46,L,e,(.34,-.05,2.20)); return e
 def desert(look=DESERT,seed=3,road=True):
     s=reset(look); terrain(1600,60,1.2,70,('#cf9f78','#d9ab84','#c2916c'),(0,560,-1.0),seed); ridge(900,150,'#a87a72',5,3200,260,0,-10); ridge(620,60,'#bd8c7c',8,2600,170,0,-8); rd=random.Random(seed); B=Batch()
     if road: quads([((3.8,250,.04),(2.6,0,0),(0,260,0))],mat('#8f8480')); quads([((3.8,4+i*9,.055),(.07,0,0),(0,1.6,0)) for i in range(40)],mat('#f0d27a'))
@@ -387,9 +387,9 @@ def s25():   # two of them put it up
     for i,X in enumerate((J,K)): sd='R' if i==0 else 'L'; sg=1 if i==0 else -1; on(X['arm'+sd],lambda t,X=X,sd=sd,sg=sg,i=i:reach(X,sd,(sg*(.22+.015*math.sin(t*7+i)),.42,.86+.02*math.sin(t*7+i)),(sg,-.2,-.5))); still_(X['fore'+sd]); pose(X,head=.22)
     return lambda t:aim(s.camera,V((-1.25+.30*t,1.7+.1*t,1.45)),V((-.10,8.4,1.75)),31,.0)
 def s26():   # the bunker's frame a last time
-    s,_=hillside({**EVE,'sun':(-.65,-.25,.36),'sunp':2.6},ruin=True); smokes([(-.5,11.2,7,.9)],7,('#7a6470','#8c7480','#6a5866')); return lambda t:pcam(s,t,.10)
+    s,_=hillside({**EVE,'sun':(-.65,-.25,.36),'sunp':2.6},ruin=True); smokes([(-.5,11.2,8,.42)],7,('#7a6470','#8c7480','#6a5866')); return lambda t:pcam(s,t,.10)
 def s27():   # nothing over him but sky
-    s=desert({**DESERT,'fogd':1300},road=True); sign((-3.4,17,0),.25,.95); J=vet(0,(.05,8.2,0),.05,1.78); A=lib('anderson-james'); [A.bird(lambda t,i=i:(-9+2.4*t+i*1.5,46+i*3,17+.5*i+.4*t),i,.7) for i in range(3)]; [cloud(34,i,None,(-190+i*120,760,170+36*(i%2)),mat('#ffeedd'),5,.30) for i in range(4)]; on(J['head'],lambda t:setattr(J['head'],'rotation_euler',(.10*ease(t/2.5),0,.10*math.sin(t*.6))))
+    s=desert({**DESERT,'fogd':1300},road=True); sign((-3.4,17,0),.25,.95); J=vet(0,(.05,8.2,0),.05,1.78); A=lib('anderson-james'); [A.bird(lambda t,i=i:(-9+2.4*t+i*1.5,46+i*3,17+.5*i+.4*t),i,.7) for i in range(3)]; [cloud(34,i,None,(-190+i*120,760,170+36*(i%2)),mat('#ffeedd'),5,.30) for i in range(4)]; [setattr(o,'visible_shadow',False) for o in bpy.data.objects if o.type=='MESH' and o.location.y>700]; on(J['head'],lambda t:setattr(J['head'],'rotation_euler',(.10*ease(t/2.5),0,.10*math.sin(t*.6))))
     return lambda t:aim(s.camera,V((-.45-.05*t,3.9-1.5*ease(t/3.9)-.35*t,1.45+1.0*ease(t/3.9))),V((.05,9.2,1.35+.55*ease(t/3.9))),31,.0)
 COUNT_SHOTS=()
 LABELS=[(0,3.0,['TRUE STORY'],285),(6.45,7.9,['CPL. VINCENT PALMIERI JR.','1ST BATTALION, 9TH MARINES'],1465),(8.05,10.2,['KOREA'],285),(10.4,12.4,['JANUARY 1966'],285),(18.0,21.2,['MARCH 1967','QUANG TRI PROVINCE, VIETNAM'],285),(28.95,33.3,['JULY 1967','CON THIEN, VIETNAM'],285),(62.9,66.2,['LAS VEGAS, NEVADA','MILITARY ORDER OF THE PURPLE HEART'],285),(71.5,75.0,['CPL. VINCENT PALMIERI JR.','UNITED STATES MARINE CORPS'],1465)]
