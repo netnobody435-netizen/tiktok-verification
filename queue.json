@@ -274,6 +274,72 @@
    "scheduled_for": null,
    "post_ids": {},
    "notes": "Hook from the list page only; read the story first."
+  },
+  {
+   "slug": "kaczmarek",
+   "name": "Walter Kaczmarek",
+   "war": "Vietnam",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/us-marine-corps-corporal-walter-kaczmarek-vietnam",
+   "hook": "2/5 Marines, two Purple Hearts",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": "Hook from the list page only; read the story first."
+  },
+  {
+   "slug": "teunissen",
+   "name": "Kenneth Teunissen",
+   "war": "Vietnam",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-staff-sergeant-kenneth-teunisse-vietnam",
+   "hook": "Hit in the leg while giving cover fire, February 1970",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": "Hook from the list page only; read the story first."
+  },
+  {
+   "slug": "carmona",
+   "name": "Daniel Carmona",
+   "war": "Vietnam",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-specialist-daniel-carmona-vietnam",
+   "hook": "173rd Airborne, booby trap, November 1968",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": "Hook from the list page only; read the story first."
+  },
+  {
+   "slug": "durante",
+   "name": "Angelo Durante",
+   "war": "WWII",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-private-angelo-durante",
+   "hook": "180th Infantry, wounded in July and again in October 1943",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": "Hook from the list page only; read the story first."
+  },
+  {
+   "slug": "bailey",
+   "name": "Doyle Charles Bailey",
+   "war": "WWII",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/wwii-bailey-private-first-class-doyle-bailey",
+   "hook": "Medical detachment, 362nd Infantry, wounded in the Apennines, September 1944",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": "Hook from the list page only; read the story first."
+  },
+  {
+   "slug": "poles",
+   "name": "Richard Poles",
+   "war": "WWII",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-pfc-richard-poles-ww2",
+   "hook": "407th Infantry, wounded April 11, 1945",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": "Hook from the list page only; read the story first."
   }
  ]
 }

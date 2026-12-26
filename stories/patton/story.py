@@ -323,7 +323,7 @@ def brickchurch(loc,rot=0):   # an old brick church with a square tower and step
 def s20b():   # Smithfield, Virginia
     s=reset(VIRG); terrain(300,40,.10,14,('#6f9f4c','#7dac57','#639143'),(0,80,-.12),3); brickchurch((2.8,31,0),-.25); I=lib('isom'); rd=random.Random(4); [tree((x,y,0),h,i,I.SUM) for i,(x,y,h) in enumerate(((-9,30,12),(13,36,13),(-15,42,14),(-5,50,13)))]
     for i in range(18): x,y=(i%6-2.5)*2.3+rd.uniform(-.3,.3),10+(i//6)*3.2; box((rd.uniform(.5,.8),.14,rd.uniform(.7,1.1)),mat(rd.choice(('#b9b7ae','#c9c6bb','#a8a79f'))),None,(x,y,.42))
-    I.headstone(-.05,5.6,'PATTON',1.15); I.minif(.42,5.45,3); return lambda t:aim(s.camera,V((-.75+.14*t,1.6+.12*t,1.0)),V((.35,7.5,1.25)),33,.0)
+    I.headstone(-.05,5.6,'PATTON',1.15); I.minif(.42,5.45,3); return lambda t:aim(s.camera,V((-.75+.14*t,1.6+.12*t,1.05)),V((.35,7.5,.02)),33,.0)
 def carton(loc,rot=0,k=1,open_=0,sz=(.62,.46,.42),lids=True,tape=True):
     """a cardboard box, flaps on X sides. open_ 0..1 may be a function of t"""
     e=empty('carton',None,loc,(0,0,rot)); e.scale=(k,)*3; C,C2,I_=mat('#b98f5e'),mat('#a97f50'),mat('#8f6b44'); x,y,z=sz; box((x,y,.012),I_,e,(0,0,.006)); [box((.014,y,z),C,e,(sx*x/2,0,z/2)) for sx in (-1,1)]; [box((x,.014,z),C2,e,(0,sy*y/2,z/2)) for sy in (-1,1)]
@@ -337,7 +337,7 @@ def s21():   # the lid closes, and that is the last of it
 def s22():   # a shelf of boxes, and light that keeps passing
     s=reset({**SHELF,'sunp':.9}); box((5,.1,4),mat('#7d6c6a'),None,(0,.75,1.2)); [box((3.4,.8,.06),mat('#5d4634'),None,(0,.3,z)) for z in (.28,1.10,1.92)]; [box((.08,.8,3.4),mat('#5d4634'),None,(x,.3,1.2)) for x in (-1.35,1.35)]
     for i,(x,z,k,r_) in enumerate(((-.72,.31,1.05,.06),(.05,.31,.95,-.05),(.80,.31,1.0,.08),(-.85,1.13,.9,-.04),(-.02,1.13,1.15,.03),(.86,1.13,.85,-.1),(-.55,1.95,1.0,.05),(.45,1.95,1.1,-.06))): carton((x,.25,z),r_,k)
-    w=quads([((x,z_,y_),(.30,0,0),(.10,0,.42)) for x in (-.36,.36) for z_,y_ in ((0,-.46),(0,.46))],mat('#ffe2a4',1.0,.30,False)); w.visible_shadow=False; moves(w,lambda t:(-2.6+((t*3.4)%1.0)*5.2,-.24,1.25+.2*math.sin(((t*3.4)%1)*pi)))
+    w=quads([((x,z_,y_),(.30,0,0),(.10,0,.42)) for x in (-.36,.36) for z_,y_ in ((0,-.46),(0,.46))],mat('#ffe2a4',1.0,.13,False)); w.visible_shadow=False; moves(w,lambda t:(-2.6+((t*3.4)%1.0)*5.2,-.24,1.25+.2*math.sin(((t*3.4)%1)*pi)))
     lib('leavey').dust(50,((-1.3,1.3),(-1.2,-.2),(.3,2.4)),3,(.003,.008),('#ffe6b0','#c9b494'),(.04,0,-.02)); return lambda t:aim(s.camera,V((.05,-3.0+.28*t,1.35)),V((0,.3,1.12)),33,.0)
 def s23():   # rooms being emptied
     s=reset(APT); F=mat('#b58c62'); box((8,9,.1),F,None,(0,3,-.05)); quads([((-4+.25*i,3,.003),(.006,0,0),(0,4.5,0)) for i in range(33)],mat('#a37c55')); W=mat('#e6ded0'); box((8,.2,1.0),W,None,(0,6.6,.5)); box((8,.2,.6),W,None,(0,6.6,3.0)); [box((w,.2,1.8),W,None,(x,6.6,1.8)) for x,w in ((-2.9,2.2),(0,.5),(2.9,2.2))]; [box((.05,.08,1.7),mat('#f6f2e8'),None,(x,6.55,1.8)) for x in (-1.0,1.0)]; [box((1.6,.08,.05),mat('#f6f2e8'),None,(x,6.55,1.75)) for x in (-1.02,1.02)]; box((.2,9,3.3),mat('#d6ccbb'),None,(-2.6,3,1.65)); box((.2,9,3.3),mat('#dcd3c3'),None,(2.6,3,1.65))
@@ -382,7 +382,7 @@ LABELS=[(0,3.0,['TRUE STORY'],285),(7.1,10.5,['STAFF SGT. CURTIS R. PATTON','COM
 SOURCE=(72.4,'SOURCE: NATIONAL PURPLE HEART HONOR MISSION')
 HITS=[(HIT1,3),(HIT2,3)]
 FLASHES=[(HIT1,.10),(HIT2,.10)]
-INSERTS=[(60.05,61.8,'years',dict(points=[(1968,'KILLED'),(2026,'FOUND')],at=1))]
+INSERTS=[(60.05,61.8,'years',dict(points=[(1968,'KILLED'),(2026,'58 YEARS')],at=1))]
 def _lean(f):   # same picture, less render time
     def g(): c=f(); lean(); return c
     return g
