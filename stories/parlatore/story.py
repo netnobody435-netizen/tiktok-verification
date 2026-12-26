@@ -344,7 +344,7 @@ def s09b():   # two canopies, two seats, then nothing but wind
 # ---------------------------------------------------------------- 3. the bait
 def s10():   # from under his boots, up the lines to the silk
     s=place({**NEAR,'fogd':300},None,seed=3,grass=0); J,p=hanging(rot=pi+.5); join(J,lambda t:hurt(J,t,(.62-.50*ease((t-.45)/.45),0,.25-.3*ease((t-.6)/.5)))); leaves(((-11,-7.5),(-.8,2),(3,10)),16,3,.7,.10)
-    return lambda t:aim(s.camera,V((-7.9-.10*t,-1.7+.08*t,2.2+.10*t)),V((-9.1,.55,6.1)),27,.30-.12*t)
+    return lambda t:aim(s.camera,V((-7.9-.10*t,-1.7+.08*t,2.2+.10*t)),V((-9.1,.55,5.0)),27,.30-.12*t)
 def s10b():  # and then what is under him
     s=place({**PIT,'fogd':400,'sun':(-.45,-.3,.8)},None,seed=3); J,p=hanging(rot=pi/2-.3); join(J,lambda t:hurt(J,t,(.55,0,.1)))
     return lambda t:aim(s.camera,V((-9.75,-1.15,8.3+.45*t)),V((-8.75,.35,-.6)),25,.15+.08*t)
@@ -353,7 +353,7 @@ def s11():
     def fn(t):
         hurt(J,t,(.25+.12*ease((t-.2)/.4),0,-.35*ease((t-.25)/.4)+.55*ease((t-1.45)/.4))); a=.16*ease((t-.4)/.25)*(1-ease((t-.8)/.18)); J['armR'].rotation_euler=(.04+a,.05,0); reach(J,'L',V((-.30,.10,-.10)).lerp(V((.10,.21,.34)),ease((t-.75)/.4)),(-.7,-.2,-.7))
     join(J,fn); leaves(((-11,-7.5),(-2,2),(2,8)),10,4)
-    return lambda t:aim(s.camera,V((-8.6-.10*t,-3.4+.12*t,4.9-.12*t)),V((-9.2,.6,4.75-.25*ease((t-1.2)/.8))),34,-.02)
+    return lambda t:aim(s.camera,V((-8.6-.10*t,-3.4+.12*t,4.9-.12*t)),V((-9.2,.6,4.38-.20*ease((t-1.2)/.8))),34,-.02)
 def trim(h):   # a ragged hairline instead of the straight front of crop_hair
     for o in list(h.children):
         if o.name.startswith('box') and abs(o.location.z-.318)<.002: bpy.data.objects.remove(o)
@@ -402,7 +402,7 @@ def s15():   # out of the door
             else: v=u-f; x=x0-1.5-3.6*v; b=running(J,t,i*1.5); cr=.30*max(0,1-v/.25); J['root'].location=(x,y-.2*v,zg(x,y)+b-cr*.6)
             J['root'].rotation_euler=(0,0,pi/2)
         join(J,fn)
-    return lambda t:aim(s.camera,V((-6.3,-5.6+.2*t,.35+.1*t))+shake(t,.05,9),V((-1.2-.7*t,.1,-.85-.35*ease(t/1.2))),27,.03)
+    return lambda t:aim(s.camera,V((-6.3,-5.6+.2*t,.35+.1*t))+shake(t,.05,9),V((-1.2-.7*t,.1,-1.5-.35*ease(t/1.2))),27,.03)
 def s15b():  # one up on the branch stub letting out line, one below with his arms up
     s=place(NEAR,None,seed=3); dr=lambda t:1.2+2.35*ease(t/1.15); J,p=hanging(rot=pi+.3,swing=lambda t:(.02*math.sin(t*2),-.02,.05),drop=dr); join(J,lambda t:(hurt(J,t,(.35,0,.35)),reach(J,'L',(-.20,.08,.98),(-1,-.1,0))))
     x,y=-9.0,-.05; A=crewman(0,(x,y,zg(x,y)),.15); join(A,lambda t:(pose(A,body=.02,head=(.45-.25*ease(t),0,0),legL=.12,legR=-.15,shinL=-.05,shinR=-.10),reach(A,'L',(-.17,.28,.98-.42*ease(t/1.1)),(-1,-.2,-.3)),reach(A,'R',(.17,.28,.98-.42*ease(t/1.1)),(1,-.2,-.3))))
@@ -421,7 +421,7 @@ def s16():
     s=place({**NEAR,'fogd':140},(-8,-26),seed=3,fl=FL,flon=lambda t:t>1.35); H=hu(); fly(H,lambda t:V((HX+.6,HY+.6,HZ+.1*math.sin(t*3))),lambda t:(0,.03*math.sin(t*2.3)+.03*(t>1.5)*math.sin(t*19),.02)); wash(-2,14)
     X=lambda t:(-8.4+1.35*t,-1.0-.25*t); carry(X,lambda t:-pi/2-.12); lib('nadal').tracers([(-12,21,1.6),(-6,22,2.4),(1,22.5,1.4)],(-3.5,-1.2,.0),9,.16,.13,3,'#c8ff9a',2.6,2.6,.03,1.4,9)
     for i,(x,y) in enumerate(((-4.6,-3.0),(-6.2,-2.6),(-2.6,-3.6),(-5.6,1.2))): lib('nadal').dirt((x,y,zg(x,y)),1.55+.2*i,i,9,1.2,('#8c5138','#b07a50'))
-    return lambda t:aim(s.camera,V((-5.4+1.0*t,-6.0+.1*t,.45-.10*t))+shake(t,.05+.06*(t>1.4),8),V((-7.7+1.30*t,-.6,-.85-.20*t)),29,.02)
+    return lambda t:aim(s.camera,V((-5.4+1.0*t,-6.0+.1*t,.45-.10*t))+shake(t,.05+.06*(t>1.4),8),V((-7.7+1.30*t,-.6,-1.75-.20*t)),29,.02)
 def s17():   # the tail swings, the nose drops
     s=place({**PIT,'fogd':150},(20,-24),seed=3,fl=FL,grass=0); H=hu(); q=.25; fly(H,lambda t:V((HX-.4*t,HY+.3*t,HZ+.4+2.6*ease(t/.7)-1.6*max(0,t-.8)**2))+shake(t,.18*(t>q),6),lambda t:(.12*math.sin(t*4),-.10-.20*ease((t-q)/.6)+.10*math.sin(t*9)*(t>q),.15+1.25*max(0,t-q)**1.6)); spinner(H,lambda t:13.7*t-2.2*max(0,t-q)**2)
     lib('nadal').tracers([(-12,21,1.6),(6,21.5,2.8),(1,22.5,1.4),(12,20,1.7)],(HX,HY,2.4),12,.18,.10,3,'#c8ff9a',1.3,3.0,.04,-1,9)
@@ -476,7 +476,7 @@ def wreck():
 def s20():
     c2=(-17,-27); s=place(WIDE,c2,seed=3,grass=1100); wreck(); L=loh(); k=lambda t:ease(t/2.15); fly(L,lambda t:V((LX+1.5-1.5*k(t),LY-9+9*k(t),zg(LX,LY)+.05+17*(1-k(t))**1.35)),lambda t:(.10*(1-k(t)),.05*math.sin(t*2)*(1-k(t)),.35*(1-k(t))+.1)); wash(1.0,20,-3,(LX,LY)); silk()
     J,A,B=down(0,0); A['root'].rotation_euler=(-.05,0,-2.2); A['root'].location=(-6.4,-.2,zg(-6.4,-.2)); lib('nadal').kneel(A,-.05); pose(A,head=.5); reach(A,'R',(.42,.05,.95),(1,.1,-.2)); f=hu(); fly(f,lambda t:(22-3*t,26-2*t,17),lambda t:(.03,.06,.9))
-    A0,B0=V((-15,-25,17)),V((-10.2,-13.8,6.0)); return lambda t:aim(s.camera,A0.lerp(B0,ease(t/2.6)),V((-2.6,-1.6,5.5-6.2*ease(t/2.0))),29,0)
+    A0,B0=V((-15,-25,17)),V((-10.2,-13.8,6.0)); return lambda t:aim(s.camera,A0.lerp(B0,ease(t/2.6)),V((-2.6,-1.6,5.5-8.6*ease(t/2.0))),29,0)
 def s21():   # up and out, he is in it
     s=place({**PIT,'fogd':260},(-20,-20),seed=3,grass=600); wreck(); L=loh(); J=flyman(L,(-.10,-.10,.16),pi/2+.45); pose(J,legL=1.25,shinL=-1.0,legR=1.15,shinR=-.55,body=(.10,0,0),head=(.08,0,.25),armR=(.25,0,-.1),foreR=.5); reach(J,'L',(-.36,.22,.62),(-1,-.2,-.4)); J['root'].scale=(.84,)*3
     C=crewman(1); C['root'].parent=L; C['root'].location=(-.22,-.42,.12); C['root'].rotation_euler=(0,0,pi/2-.5); pose(C,legL=1.3,legR=1.3,shinL=-1.3,shinR=-1.3,body=-.1); C['root'].scale=(.88,)*3; reach(C,'R',(.38,.26,.45),(1,-.2,-.5))
@@ -531,7 +531,7 @@ def s27():
     for i,(x,y,z) in enumerate(((-13,34,4.5),(12.5,40,6),(-22,56,9),(22,62,10.5))): h=hu(gunner=i<2); moves(h,lambda t,x=x,y=y,z=z,i=i:V((x,y+9*t,z))+shake(t+i*4,.5,.7),lambda t,i=i:(-.10,.04*math.sin(t+i),.0))
     return lambda t:aim(s.camera,V((-1.8-1.0*q(t),6.0-7*q(t),2.4+2.2*q(t))),V((.2,30,.6+.2*q(t))),30,0)
 COUNT_SHOTS=()
-LABELS=[(0,2.55,['TRUE STORY'],285),(6.5,9.6,['SEPTEMBER 3, 1968','SOUTH VIETNAM'],285),(10.0,12.0,['1ST LT. CARL P. PARLATORE','F-4C PHANTOM, BACK SEAT'],1465),(37.2,40.1,['UH-1 HUEY','U.S. ARMY'],285),(54.4,56.6,['LOH-6 CAYUSE','U.S. ARMY'],285),(60.95,62.4,['MAJ. TOM ASSALONE','FRONT SEAT'],1465),(72.7,75.0,['COL. CARL P. PARLATORE','U.S. AIR FORCE, RETIRED 1992'],1465)]
+LABELS=[(0,2.55,['TRUE STORY'],285),(6.5,9.6,['SEPTEMBER 3, 1968','SOUTH VIETNAM'],285),(10.0,12.0,['1ST LT. CARL P. PARLATORE','F-4C PHANTOM, BACK SEAT'],1465),(38.65,40.25,['UH-1 HUEY','U.S. ARMY'],285),(54.4,56.6,['LOH-6 CAYUSE','U.S. ARMY'],285),(60.95,62.4,['MAJ. TOM ASSALONE','FRONT SEAT'],1465),(72.7,75.0,['COL. CARL P. PARLATORE','U.S. AIR FORCE, RETIRED 1992'],1465)]
 SOURCE=(72.7,'SOURCE: NATIONAL PURPLE HEART HONOR MISSION')
 HITS=[(HIT1,2),(HIT2,3)]
 FLASHES=[(HIT1,.08)]
