@@ -124,7 +124,7 @@ def patch(look,night=True,helm=True,rice=True):
     if helm: h=empty('h',None,(.05,3.55,HZ),(.10,.10,.5)); h.scale=(1.05,)*3; N.m1(h,-.02,1.05); loft([ring_z(-.055,.17,.195,12),ring_z(-.02,.15,.17,12)],mat('#3a3d2c'),None,h)
     return s
 HZ=.165
-PCAM=(V((-.34,.55,.82)),V((.16,5.2,.36)))
+PCAM=(V((-.34,.55,.82)),V((.16,5.2,.20)))
 def pcam(s,t,push=.10): aim(s.camera,PCAM[0]+V((.02*t,push*t,0)),PCAM[1],32,0)
 # ---------------------------------------------------------------- the walk out
 def nightfield(seed=1,rice=1300,lamps=True,**k): return paddy({**NIGHT},rice=rice,seed=seed,night=True,**k)
