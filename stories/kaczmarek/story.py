@@ -143,13 +143,13 @@ def soft(loc,t0,n=26,r=2,rise=1.2,seed=1,life=(1,2),size=(.1,.3),a=.20,cols=('#c
 # ---------------------------------------------------------------- the hook: a fist of straws
 def s01():
     s=reset({**CLOSE,'fogd':14,'sun':(-.50,-.45,.72)}); box((40,60,.1),mat('#8f8a8c'),None,(0,20,-.9)); house(-3.4,7,6,4,7,3,col='#cdb98e'); house(4.4,8.5,7,4,7,5,col='#b8a898'); H=lib('leavey')
-    for i,(x,y,r) in enumerate(((-.62,1.75,pi-.35),(.60,1.85,pi+.35))): J=mar(i+1,(x,y,-1.30),r,rifle=False); pose(J,body=-.30,head=(-.42,0,0),armL=.5,armR=.5,foreL=.9,foreR=.9)
+    for i,(x,y,r) in enumerate(((-.50,1.95,pi-.30),(.70,2.05,pi+.35))): J=mar(i+1,(x,y,-1.62),r,rifle=False); pose(J,body=-.16,head=(-.35,0,0),armL=.5,armR=.5,foreL=.9,foreR=.9)
     f,fs=H.hand(None,(.0,.62,-.02),(0,-pi/2,.55),SKW,'#5f6a45',1.55); H.grip(fs,.86); K=mat('#e8cf86'); K2=mat('#c9a95c'); S=[]
     for i,(x,y) in enumerate(((-.060,.020),(-.020,-.005),(.022,.012),(.062,-.008))):
         e=empty('straw',None,(x+.02,.70+y,.0)); L=-.10 if i!=2 else .06; tube((0,0,L),(0,0,.235+.006*(i%2)),.0078,.0078,K,e,7); tube((0,0,.2352+.006*(i%2)),(0,0,.2365+.006*(i%2)),.0050,.0050,K2,e,6); e.rotation_euler=(.03*(i-1.5),.05*(i-1.5),0); S.append(e)
     g,gs=H.hand(None,(0,0,0),(0,0,0),SKW,'#59643f',1.45); H.grip(gs,.52); [still_(*[x for x in q if x]) for q in gs]
     def fn(t):
-        a=ease((t-.15)/.55); u=ease((t-.98)/.55); z=.31+.19*u; g.location=V((.30,.30,.62)).lerp(V((.045,.545,z)),a)+V((.03*u,-.10*u,0)); g.rotation_euler=(-.55+.1*u,.25,.10); H.grip(gs,.30+.32*a)
+        a=ease((t-.15)/.55); u=ease((t-.98)/.55); z=.31+.19*u; g.location=V((.30,.30,.62)).lerp(V((.106,.560,z-.022)),a)+V((.03*u,-.10*u,0)); g.rotation_euler=(-.55+.1*u,.25,.10); H.grip(gs,.30+.32*a)
         S[2].location=(.042+.03*u,.712-.10*u,.0+.19*u)
     on(g,fn); still_(S[2]); return lambda t:aim(s.camera,V((-.06+.03*t,-.42+.05*t,.60)),V((.055,.72,.075)),34,.0)
 def stack(n=5,x0=1.9,v=0,ph=0):   # a squad along the wall, on the street side
