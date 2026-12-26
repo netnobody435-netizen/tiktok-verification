@@ -280,7 +280,7 @@ def s14():   # one nail, too many names
         L=.34+.055*((i*4)%7); e=empty('tag',None,(.0,1.27+.008*i-.03,1.94)); a=(i-4)*.115; M=mat(('#b9bec4','#a7adb5','#c8ccd0')[i%3]); [tube((sx*.004,0,0),(sx*.030,0,-L),.0035,.0035,mat('#8a8f96'),e,4) for sx in (-1,1)]
         for j in (0,1): loft([[(x*.050,-.004-.008*j,-L-.02+z*.13) for x,z in ((-1,-.15),(-.7,0),(.7,0),(1,-.15),(1,-.95),(.7,-1.1),(-.7,-1.1),(-1,-.95))],[(x*.050,.002-.008*j,-L-.02+z*.13) for x,z in ((-1,-.15),(-.7,0),(.7,0),(1,-.15),(1,-.95),(.7,-1.1),(-.7,-1.1),(-1,-.95))]],M,None,e); quads([((0,-.0055-.008*j,-L-.055-.022*k),(.034,0,0),(0,0,.0028)) for k in range(4)],mat('#6d747c'),e)
         on(e,lambda t,e=e,a=a,i=i:setattr(e,'rotation_euler',(0,-a+.030*math.sin(t*1.9+i*.8),.12*math.sin(t*1.3+i))))
-    motes(30,((-.5,.5),(.6,1.4),(1.0,2.2)),3,(.002,.005)); return lambda t:aim(s.camera,V((-.10+.03*t,-.05+.05*t,1.60)),V((.0,1.4,1.50)),37,.0)
+    motes(30,((-.5,.5),(.6,1.4),(1.0,2.2)),3,(.002,.005)); return lambda t:aim(s.camera,V((-.10+.03*t,-.12+.05*t,1.52)),V((.0,1.4,1.41)),37,.0)
 def s15():   # hands, bags, more bags
     s,f=clay(CLAY,5,craters=((4,17,1.4,.5),)); bunk((0,9.6,0),.0,seed=8,det=False); bunk((-9,20,0),.3,seed=6,det=False); 
     A=mar(1,(-1.75,6.6,0),-pi/2+.2,rifle=False,flak=False); C=mar(2,(-.35,6.6,0),pi/2-.1,rifle=False,flak=False); U=mar(3,(.55,8.9,2.1),pi+.15,rifle=False,flak=False); kneel(U,2.12,-.45); b=Batch(); bag(b,(0,0,0),0,0); q=b.done(name='mv'); b=Batch(); bag(b,(0,0,0),0,2); q2=b.done(name='mv2'); W=1.3
