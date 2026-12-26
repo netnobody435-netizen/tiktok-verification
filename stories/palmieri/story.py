@@ -57,8 +57,8 @@ SIEGE=dict(sun=(-.50,-.55,.55),sunc='#ffd9a8',sunp=2.6,amb_up='#a9a3ae',amb_dn='
 CLAY=dict(sun=(-.55,-.40,.62),sunc='#ffecc8',sunp=2.9,amb_up='#a4b8dc',amb_dn='#96705a',fog='#e2d3bd',fogd=420,sky_top='#5b98d2',sky_hor='#f3e4c8',sky_bot='#d9c5a6',ao=.9)
 EVE=dict(sun=(-.70,.40,.30),sunc='#ffb27a',sunp=2.4,amb_up='#9a94b4',amb_dn='#8a6660',fog='#d9a78e',fogd=160,sky_top='#6d6f9c',sky_hor='#f0b893',sky_bot='#d9a78e',ao=.4)
 INB=dict(sun=(-.45,-.62,.55),sunc='#ffd29a',sunp=2.1,amb_up='#8f8790',amb_dn='#7a6254',fog='#4a3a34',fogd=0,sky_top='#f0d2ac',sky_hor='#f0d2ac',sky_bot='#e0b890',ao=.4)
-GREEN=dict(sun=(-.50,-.45,.68),sunc='#f8efd6',sunp=2.1,amb_up='#a9bac0',amb_dn='#7c8462',fog='#c9d5c4',fogd=190,sky_top='#94a9b6',sky_hor='#dfe5d4',sky_bot='#c9d5c4',ao=.8)
-WALK=dict(sun=(.12,.90,.16),sunc='#ff9a5a',sunp=2.6,amb_up='#6a5a7c',amb_dn='#4a3444',fog='#e58a5e',fogd=70,sky_top='#5d4a78',sky_hor='#ffb070',sky_bot='#e58a5e',ao=.4)
+GREEN=dict(sun=(-.50,-.45,.68),sunc='#f8efd6',sunp=2.1,amb_up='#a9bac0',amb_dn='#7c8462',fog='#c9d5c4',fogd=190,sky_top='#94a9b6',sky_hor='#dfe5d4',sky_bot='#c9d5c4',ao=.8,r14=True)
+WALK=dict(r14=True,sun=(.12,.90,.16),sunc='#ff9a5a',sunp=2.6,amb_up='#6a5a7c',amb_dn='#4a3444',fog='#e58a5e',fogd=70,sky_top='#5d4a78',sky_hor='#ffb070',sky_bot='#e58a5e',ao=.4)
 KOREA=dict(sun=(.55,.55,.40),sunc='#dfe8ff',sunp=1.8,amb_up='#93a3c4',amb_dn='#7c88a6',fog='#c3cede',fogd=120,sky_top='#7f91ae',sky_hor='#dbe3ee',sky_bot='#c3cede',ao=.4)
 WINTER=dict(sun=(-.45,-.45,.42),sunc='#ffe6c4',sunp=2.3,amb_up='#a6b6d2',amb_dn='#928c96',fog='#d3d9e4',fogd=150,sky_top='#86a2c8',sky_hor='#efe9e2',sky_bot='#d3d9e4',ao=.8)
 PARADE=dict(sun=(-.50,-.50,.60),sunc='#fff2d2',sunp=2.9,amb_up='#a6c4ec',amb_dn='#9a8f76',fog='#e3e8de',fogd=380,sky_top='#4f97dc',sky_hor='#f1f0d6',sky_bot='#d5d0b8',ao=.8)
@@ -69,9 +69,14 @@ DESERT=dict(sun=(-.60,-.35,.36),sunc='#ffd49a',sunp=3.0,amb_up='#a4b2e0',amb_dn=
 RED=('#a85a3e','#b56647','#994f36'); BAG=('#b8925f','#a98454','#c4a06c','#9c784c'); TIM=('#7d5a3c','#6d4d33','#8a6645'); FLAK='#69714c'
 # ---------------------------------------------------------------- Marines
 def mar(i,loc=(0,0,0),rot=0,rifle=True,radio=False,flak=True,**k):
-    J=lib('nadal').gi(loc,rot,i,radio,rifle,**k)
+    J=lib('nadal').gi(loc,rot,i,radio,rifle and not LOOK.get('r14'),**k)
+    if rifle and LOOK.get('r14'): J['rifle']=m14(J['body'])
     if flak: loft([ring_z(.0,.215,.163),ring_z(.25,.236,.176),ring_z(.44,.262,.166),ring_z(.545,.165,.128)],mat((FLAK,'#5f6845')[i%2]),None,J['body']); loft([ring_z(.52,.125,.115),ring_z(.60,.115,.105)],mat('#59613f'),None,J['body'])
     return J
+def m14(parent=None,loc=(0,0,0),rot=(0,0,0),mag=True):   # wood and steel: the Marines still carried it in March 1967. mag=False: the M1 of Korea
+    e=empty('m14',parent,loc,rot); W,K=mat('#6d4a2c'),mat('#2b2b2c'); loft([[(-.022,-.06,.075),(.022,-.06,.075),(.018,-.06,.015),(-.018,-.06,.015)],[(-.022,-.36,.055),(.022,-.36,.055),(.022,-.36,-.075),(-.022,-.36,-.075)]],W,None,e); box((.046,.62,.055),W,e,(0,.22,.035),(0,0,0)); box((.034,.26,.03),K,e,(0,.08,.075)); tube((0,.50,.045),(0,.74,.045),.012,.010,K,e,5); box((.012,.03,.05),K,e,(0,.66,.07))
+    if mag: box((.028,.07,.12),K,e,(0,.13,-.05))
+    return e
 def ports(J,*a): lib('nadal').ports(J,*a)
 def walk(J,path,ph=0,rate=.95,stride=.42,head=None): march(J,path,rate,ph,stride,head=head); ports(J,(.10,.24,.10),(-.1,.35,.85))
 def soft(*a,**k): lib('parlatore').dust(*a,**k)   # soft red dust
@@ -96,7 +101,7 @@ def bunk(loc=(0,0,0),rot=0,W=4.2,D=3.4,seed=1,loose=False,ruin=False,det=True):
     if not det: bagrow(B,(-x,-y),(x,-y),0,rd,rows=8,gap=door); [bagrow(B,(s*x,-y),(s*x,y),0,rd,rows=8) for s in (-1,1)]
     else: bagrow(B,(-x,-y),(x,-y),0,rd,rows=8,gap=lambda a,b,z:door(a,b,z) or hole(a,b,z)); [bagrow(B,(s*x,-y),(s*x,y),0,rd,rows=8,gap=hole) for s in (-1,1)]
     if not ruin:
-        for i in range(9): u=-x+.1+i*(W-.2)/8; B.tube((u,-y-.45,1.62),(u,y+.2,1.62),.11,.11,TIM[i%3],6)
+        for i in range(9): u=-x+.1+i*(W-.2)/8; B.tube((u,-y-.45,1.62),(u,y+.2,1.62),.11,.11,TIM[i%3],6); B.add([(u+.11*math.cos(pi*m/3),-y-.452,1.62+.11*math.sin(pi*m/3)) for m in range(6)],[tuple(range(6))],'#a57f56')
         for k in range(3):
             q=.12+.26*k
             for j in range(5):
@@ -175,12 +180,12 @@ def vest(b): F=mat(FLAK); loft([ring_z(-.92,.35,.235,10),ring_z(-.35,.375,.245,1
 def helm(h): lib('nadal').m1(h,.27,1.14); loft([ring_z(.10,.157,.172,12),ring_z(.22,.166,.182,12),ring_z(.31,.160,.176,12)],mat('#2b2018'),None,h,loc=(0,-.012,0))
 def s04():   # who he was, seen from behind: no picture of him could be read
     s=reset({**GREEN,'sun':(-.70,.10,.55),'sunp':2.6,'ao':.4}); lib('nadal').ground(260,lambda x,y:-3+.8*noise.noise(V((x*.03,y*.03,1))),('#7f9a56','#8ca55f','#728c4a'),40,3,(0,120)); jungle([(-40+i*5.5,60+(i*7)%22,-3,8+i%4) for i in range(16)],3,under=0); ridge(420,90,'#8ba0a0',3,1700,150,0,-6); ridge(300,40,'#7b9480',6,1500,120,0,-6); [cloud(26,i,None,(-140+i*95,520,120+20*(i%2)),mat('#eef0e8'),5,.35) for i in range(4)]
-    b,h=bust(None,OD,None,'#241b14',None,chev=0,skin=SKV); b.location=(.05,2.0,.72); b.rotation_euler=(0,0,.42); vest(b); helm(h); on(h,lambda t:setattr(h,'rotation_euler',(.02,0,.34-.30*ease((t-.2)/1.1)))); lib('nadal').m16(b,False,(-.30,-.21,-.10),(1.35,0,.25))
+    b,h=bust(None,OD,None,'#241b14',None,chev=0,skin=SKV); b.location=(.05,2.0,.72); b.rotation_euler=(0,0,.42); vest(b); helm(h); on(h,lambda t:setattr(h,'rotation_euler',(.02,0,.34-.30*ease((t-.2)/1.1)))); m14(b,(-.30,-.23,-.05),(1.35,0,.25)).scale=(1.15,)*3
     return lambda t:aim(s.camera,V((-.35+.12*t,.35+.05*t,1.20)),V((.06,2.1,.98)),33,.0)
 def s04b():   # three men on a white ridge
     s=reset(KOREA); z=lambda x,y:2.4*math.exp(-((y-15)/9)**2)+.25*noise.noise(V((x*.2,y*.2,1)))+.04*x; lib('nadal').ground(160,z,('#e6edf8','#d8e2f0','#f0f4fb'),64,3,(0,40),.3); ridge(260,70,'#93a4c0',5,1200,110,0,-6); ridge(170,30,'#aebcd4',2,900,80,0,-6)
     for i in range(3):
-        J=lib('nadal').gi((0,0,0),0,i+1,h=1.76-.03*i); C=mat(('#6d6850','#5f5d4a','#777058')[i]); loft([ring_z(-.34,.27,.21),ring_z(.0,.25,.19),ring_z(.44,.28,.185),ring_z(.56,.14,.12)],C,None,J['body']); walk(J,lambda t,i=i:(-1.9+i*1.55+.55*t,13.6+.35*i,z(-1.9+i*1.55+.55*t,13.6+.35*i)-.05,-pi/2+.25),i*1.8,.8,.36)
+        J=lib('nadal').gi((0,0,0),0,i+1,rifle=False,h=1.76-.03*i); J['rifle']=m14(J['body'],mag=False); C=mat(('#6d6850','#5f5d4a','#777058')[i]); loft([ring_z(-.34,.27,.21),ring_z(.0,.25,.19),ring_z(.44,.28,.185),ring_z(.56,.14,.12)],C,None,J['body']); walk(J,lambda t,i=i:(-1.9+i*1.55+.55*t,13.6+.35*i,z(-1.9+i*1.55+.55*t,13.6+.35*i)-.05,-pi/2+.25),i*1.8,.8,.36)
     lib('fike').snowfall(150,((-5,5),(2,15),(0,8)),3); return lambda t:aim(s.camera,V((-.5+.18*t,3.2,1.9)),V((.05,14,2.85)),42,.0)
 def s05():   # a winter street, one bag
     s=reset(WINTER); box((70,320,.1),mat('#c9ced8'),None,(0,100,-.05)); [box((3.2,320,.18),mat('#e9eef6'),None,(x,100,.0)) for x in (-5.4,5.4)]; K=lib('fike')
@@ -241,7 +246,7 @@ def s10():   # the shell lands on the wrong side of the steel
     return lambda t:aim(s.camera,V((-2.7,1.7+1.0*min(t,H),1.05))+shake(t,.012+(.35*math.exp(-3.4*(t-H)) if t>H else 0),13),V((.35,9.0+1.0*min(t,H),1.10)),29,.02)
 def s10b():   # a hand on his shoulder
     s=track({**GREEN,'fogd':60},500,7,(6,30)); J=m48(); J['root'].location=(1.2,13.5,0); K=mar(1,(-.10,5.2,.05),pi*.80,rifle=False); kneel(K,.05,-.50); reach(K,'R',(.09,.13,.57),(1,.1,-.6)); reach(K,'L',(-.16,.34,.02)); C=mar(2,(.62,5.0,.05),pi*.42,rifle=False); kneel(C,.05,-.30); reach(C,'L',(-.05,.55,.42)); on(C['foreR'],lambda t:reach(C,'R',(.16,.50+.02*math.sin(t*6),.34+.03*math.sin(t*7)))); still_(C['armR']); box((.34,.20,.26),mat('#5c6440'),None,(.95,4.35,.19),(0,0,.4)); on(K['head'],lambda t:setattr(K['head'],'rotation_euler',(-.42+.30*ease((t-.75)/.7),0,.1)))
-    column((4.0,13,.1),7,.8,20,3,('#8f7f6c','#a08e78','#7d6f60'),(.35,.05),.12,fire=False); lib('nadal').m16(None,False,(-.9,4.5,.12),(0,pi/2,.7)); return lambda t:aim(s.camera,V((-.35+.08*t,1.7+.12*t,1.25)),V((.18,5.5,.62)),31,.0)
+    column((4.0,13,.1),7,.8,20,3,('#8f7f6c','#a08e78','#7d6f60'),(.35,.05),.12,fire=False); m14(None,(-.9,4.5,.10),(0,pi/2,.7)); return lambda t:aim(s.camera,V((-.35+.08*t,1.7+.12*t,1.25)),V((.18,5.5,.62)),31,.0)
 # ---------------------------------------------------------------- the hill
 def hz(x,y): return 9*math.exp(-(((x-1)/24)**2+((y-46)/22)**2)**1.4)
 def hill(look,seed=4,b=9,men=6):
