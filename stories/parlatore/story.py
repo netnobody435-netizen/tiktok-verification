@@ -535,7 +535,7 @@ LABELS=[(0,2.55,['TRUE STORY'],285),(6.5,9.6,['SEPTEMBER 3, 1968','SOUTH VIETNAM
 SOURCE=(72.7,'SOURCE: NATIONAL PURPLE HEART HONOR MISSION')
 HITS=[(HIT1,2),(HIT2,3)]
 FLASHES=[(HIT1,.08)]
-INSERTS=[(66.75,68.85,'number',dict(to=330,label='COMBAT MISSIONS, AND MORE'))]
+INSERTS=[(66.75,68.85,'number',dict(to=330,label='COMBAT MISSIONS'))]
 from lp import _dense,_rg,_panel
 def _lean(f):   # same picture, less render time
     def g(): c=f(); lean(); return c
