@@ -228,7 +228,7 @@ def struggle(J,amp=1):   # one hand at the collar of the armor, the other lookin
     def f(t): pose(J,head=(.20+.06*math.sin(t*5),0,.25*math.sin(t*2.7)),body=(.05,0,.05*math.sin(t*4)),legL=1.45+.10*math.sin(t*6)*amp,legR=1.62-.10*math.sin(t*6+1)*amp,shinL=-1.05,shinR=-1.25); reach(J,'R',(.07+.02*math.sin(t*9),.22,.50),(1,.1,-.4)); reach(J,'L',(-.36-.05*math.sin(t*3.1),.24+.08*math.sin(t*4),.52),(-1,-.2,.2))
     join(J,f)
 def s02():   # the wrong way up
-    s,_=shell(); J=seated(); struggle(J); return lambda t:look_at(s.camera,V((.42-.10*t,-2.15+.16*t,.92)),V((-.44,-.35,.84)),slerp(UP,(.86,.0,-.5),t/1.6),27)
+    s,_=shell(); J=seated(); struggle(J); return lambda t:look_at(s.camera,V((.20-.10*t,-2.15+.16*t,1.10)),V((-.66,-.35,1.02)),slerp(UP,(.86,.0,-.5),t/1.6),27)
 def s02b():
     s,_=shell(); b,h,P=face(vest=.17); strap(b,.10); on(h,lambda t:setattr(h,'rotation_euler',(.16+.05*math.sin(t*7),0,.16*math.sin(t*3.3)))); m=P['mouth']; m.hide_render=False; on(m,lambda t:setattr(m,'scale',(1,1,.5+.4*abs(math.sin(t*4.4)))))
     return lambda t:look_at(s.camera,V((.24-.05*t,-.78,1.10)),V((-.66,-.35,1.10)),UP,31)
@@ -283,13 +283,13 @@ def s12():   # he thinks he is sitting up
     s,_=shell(); b,h,P=face(vest=.15); strap(b,.10); w=at('s12',28.95); shut(P,w); on(h,lambda t:setattr(h,'rotation_euler',(-.20+.32*ease((t-w+.1)/.35),0,-.22+.30*ease((t-w-.2)/.5)))); k=lambda t:ease((t-w-.10)/1.05)
     return lambda t:look_at(s.camera,V((.30-.06*t,-.62,1.12)),V((-.66,-.35,1.10)),Matrix.Rotation(math.radians(140)*k(t),3,'X' if 0 else V((1,-.25,0)).normalized())@V((0,0,1)),32)
 def s13():   # boots first, then all the way down to his face
-    s,_=shell(); J=seated(); struggle(J,.6); k=lambda t:ease((t-.35)/1.15); return lambda t:look_at(s.camera,V((.05,-1.75+.05*t,.55)).lerp(V((-.25,-1.55,1.15)),k(t)),V((-.16,-.35,.22)).lerp(V((-.62,-.35,1.08)),k(t)),UP,30)
+    s,_=shell(); J=seated(); struggle(J,.6); k=lambda t:ease((t-.35)/1.15); return lambda t:look_at(s.camera,V((.05,-1.75+.05*t,.55)).lerp(V((-.42,-1.55,1.28)),k(t)),V((-.16,-.35,.22)).lerp(V((-.78,-.35,1.21)),k(t)),UP,30)
 def s13b():   # the armor and the hand that pulls at it
     s,_=shell(); b,h,P=face(vest=.20); strap(b,.13); on(h,lambda t:setattr(h,'rotation_euler',(.26+.04*math.sin(t*8),0,.10*math.sin(t*4)))); H=lib('leavey'); e,fs=H.hand(b,(.10,.40,.02),(.25,0,.10),'#dca57e',ACU,1.25); H.grip(fs,.55); m=P['mouth']; m.hide_render=False; on(m,lambda t:setattr(m,'scale',(1,1,.35+.3*abs(math.sin(t*5))))); on(e,lambda t:(setattr(e,'location',(.06,.37+.02*math.sin(t*7),.20-.035*abs(math.sin(t*3.6)))),setattr(e,'rotation_euler',(1.15,.1,.35))))
-    return lambda t:look_at(s.camera,V((.10,-.82+.04*t,1.00)),V((-.60,-.35,.96)),UP,31)
+    return lambda t:look_at(s.camera,V((-.02,-.86+.04*t,1.09)),V((-.70,-.35,1.05)),UP,25)
 def s14():   # up front, in the ring: two legs
     s,_=shell(); G=gi(5,(0,.80,.55),0,None); G['body'].location.z=.95; pose(G,legL=(.12,1.18,0),legR=(-.10,1.50,0),shinL=(-.35,0,0),shinR=(-.25,.35,0)); noshade(box((.02,.02,.02),mat('#57482f'),None,(0,2,1)))
-    return lambda t:look_at(s.camera,V((-.42+.03*t,-1.05+.22*t,1.02)),V((-.18,.80,1.00)),slerp(UP,(.70,0,-.72),t/2),27)
+    return lambda t:look_at(s.camera,V((-.50+.03*t,-1.20+.22*t,1.10)),V((-.42,.80,1.20)),slerp(UP,(.70,0,-.72),t/2),27)
 def s15():   # the buckle
     s,_=shell(); b,h,P=face(vest=.02); strap(b,0); B=mat('#26282a'); box((.62,.03,.075),B,b,(0,.292,-.44)); q=box((.13,.05,.12),mat('#8d8f92'),b,(0,.318,-.42)); box((.07,.02,.055),mat('#b3402e'),b,(0,.348,-.42)); H=lib('leavey'); e,fs=H.hand(b,(.02,.47,-.36),(0,0,0),'#dca57e',ACU,1.15); H.grip(fs,.30)
     on(e,lambda t:(setattr(e,'location',(.10+.01*math.sin(t*20),.53-.045*max(0,math.sin(t*13)),-.28)),setattr(e,'rotation_euler',(-2.2,0,2.75)))); return lambda t:look_at(s.camera,V((.22,-.66+.05*t,.60))+shake(t,.012,14),V((-.46,-.36,.44)),UP,34)
