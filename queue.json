@@ -345,10 +345,10 @@
    "war": "WWII",
    "url": "https://www.purpleheartmission.org/stories-of-valor/wwii-bailey-private-first-class-doyle-bailey",
    "hook": "Medical detachment, 362nd Infantry, wounded in the Apennines, September 1944",
-   "status": "todo",
+   "status": "skipped",
    "scheduled_for": null,
    "post_ids": {},
-   "notes": "Page read 2027-01-01: 773 characters. Medic, wounded 11 September 1944, farmer, then 37 years at the Millington air station. Thin; needs unit history."
+   "notes": "Too thin: 773 characters; no account of how he was wounded, and a search found no independent source for him (2027-01-01)."
   },
   {
    "slug": "poles",
@@ -375,7 +375,7 @@
    "status": "todo",
    "scheduled_for": null,
    "post_ids": {},
-   "notes": "Hook from the list page only; read the story first."
+   "notes": "Read 2027-01-01. Good second sources (army.mil/article/222035; Modern War Institute podcast pages: Bagram, 2013), but only one short paragraph on the fight itself. First Purple Heart: bomb on foot patrol, 2010. Use the facts there; may be thin for 65 s."
   },
   {
    "slug": "stasney",
@@ -383,10 +383,10 @@
    "war": "GWOT",
    "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-oef-cole-stasney",
    "hook": "A 500-pound bomb under the third truck on Highway 1, Ghazni, 1 May 2010",
-   "status": "todo",
+   "status": "making",
    "scheduled_for": null,
    "post_ids": {},
-   "notes": "Hook from the list page only; read the story first."
+   "notes": "Started 2027-01-01 ~10:15 ET."
   },
   {
    "slug": "blair",
@@ -397,7 +397,7 @@
    "status": "todo",
    "scheduled_for": null,
    "post_ids": {},
-   "notes": "Hook from the list page only; read the story first."
+   "notes": "Read 2027-01-01: about 190 words. Thin."
   },
   {
    "slug": "burdette",
@@ -408,7 +408,7 @@
    "status": "todo",
    "scheduled_for": null,
    "post_ids": {},
-   "notes": "Hook from the list page only; read the story first."
+   "notes": "Read 2027-01-01: about 320 words; rocket went through his left leg and exploded behind him; retired 24 Dec 2014; boat captain, fishing with veterans, drove the Purple Heart Truck 2017 and 2018. Needs a second source."
   }
  ]
 }
