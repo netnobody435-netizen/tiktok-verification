@@ -307,10 +307,10 @@
    "war": "Vietnam",
    "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-staff-sergeant-kenneth-teunisse-vietnam",
    "hook": "Hit in the leg while giving cover fire, February 1970",
-   "status": "todo",
+   "status": "skipped",
    "scheduled_for": null,
    "post_ids": {},
-   "notes": "Page and press release read 2026-12-26: drafted 1969, leg wound while giving cover fire, February 1970; no unit or place. Probably too thin."
+   "notes": "Too thin: page and press release give only draft year, leg wound under cover fire in February 1970; no unit or place (read 2026-12-26)."
   },
   {
    "slug": "carmona",
@@ -318,10 +318,10 @@
    "war": "Vietnam",
    "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-specialist-daniel-carmona-vietnam",
    "hook": "173rd Airborne, booby trap, November 1968",
-   "status": "todo",
+   "status": "skipped",
    "scheduled_for": null,
    "post_ids": {},
-   "notes": "Hook from the list page only; read the story first."
+   "notes": "Too thin: one trail, third in line, a booby trap, 1 November 1968; nothing else about the man and no independent source (2027-01-01)."
   },
   {
    "slug": "durante",
@@ -329,7 +329,7 @@
    "war": "WWII",
    "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-private-angelo-durante",
    "hook": "180th Infantry, wounded in July and again in October 1943",
-   "status": "todo",
+   "status": "making",
    "scheduled_for": null,
    "post_ids": {},
    "notes": "Page read 2026-12-26; second source https://tracesofwar.com/persons/106838/Durante-Angelo-Joseph.htm (180th Infantry, wounded 17 July 1943 near Biscari and 13 October 1943 in Italy). Enough for a film."
@@ -343,14 +343,58 @@
    "status": "todo",
    "scheduled_for": null,
    "post_ids": {},
-   "notes": "Hook from the list page only; read the story first."
+   "notes": "Page read 2027-01-01: 773 characters. Medic, wounded 11 September 1944, farmer, then 37 years at the Millington air station. Thin; needs unit history."
   },
   {
    "slug": "poles",
    "name": "Richard Poles",
    "war": "WWII",
    "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-pfc-richard-poles-ww2",
-   "hook": "407th Infantry, wounded April 11, 1945",
+   "hook": "Riding on a tank when a Panzerfaust hits; the two friends beside him are killed",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": "Page read 2027-01-01: rich first-person account, Company F, 407th Infantry, 11 April 1945 near Hannover; mortar squad; Sgt. Leonard Acker and PFC Martin Mulloy killed beside him. Possible second sources: ABMC entry for Martin J. Mulloy, oxfordleader.com article. Died 10 March 2021. Take this one next."
+  },
+  {
+   "slug": "walsh",
+   "name": "Tyson Walsh",
+   "war": "GWOT",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-major-tyson-walsh-afghanistan",
+   "hook": "Alone on a road inside the base before sunrise, he finds an insurgent slipping through a gate",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": "Hook from the list page only; read the story first."
+  },
+  {
+   "slug": "stasney",
+   "name": "Cole Stasney",
+   "war": "GWOT",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-oef-cole-stasney",
+   "hook": "A 500-pound bomb under the third truck on Highway 1, Ghazni, 1 May 2010",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": "Hook from the list page only; read the story first."
+  },
+  {
+   "slug": "blair",
+   "name": "Stephen Blair",
+   "war": "GWOT",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-sgm-stephen-blair-operation-enduring-freedom",
+   "hook": "Gunner in a vehicle hit by a bomb in Zabul, July 2012",
+   "status": "todo",
+   "scheduled_for": null,
+   "post_ids": {},
+   "notes": "Hook from the list page only; read the story first."
+  },
+  {
+   "slug": "burdette",
+   "name": "Justin Burdette",
+   "war": "GWOT",
+   "url": "https://www.purpleheartmission.org/stories-of-valor/sgt-justin-burdette-united-states-army-operation-enduring-freedom",
+   "hook": "Hit by a 107 mm rocket on foot patrol, Wardak, 9 June 2013",
    "status": "todo",
    "scheduled_for": null,
    "post_ids": {},
