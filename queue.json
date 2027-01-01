@@ -382,11 +382,16 @@
    "name": "Cole Stasney",
    "war": "GWOT",
    "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-oef-cole-stasney",
-   "hook": "A 500-pound bomb under the third truck on Highway 1, Ghazni, 1 May 2010",
-   "status": "making",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Started 2027-01-01 ~10:15 ET."
+   "hook": "He shuts the truck door; the next thing he knows he is upside down and cannot breathe",
+   "status": "scheduled",
+   "scheduled_for": "2027-02-01T18:00:00-05:00",
+   "post_ids": {
+    "tiktok_metricool": 498044248,
+    "tiktok_uuid": "4707766381458113405",
+    "youtube_metricool": 498044287,
+    "youtube_uuid": "-3198405496179440186"
+   },
+   "notes": "75.0 s. January full. February now has 6 of 20 posts. Next free slots: 2 February 10:00 ET, 12:00 ET. Second source: Companions for Heroes, June 2012 (date, place, 500-pound bomb, unit, brain injury, shelter animal). Sgt. Doohen's part, the fourth truck and the position in the truck rest on Stasney's own account. The animal's species is not given and not shown; the page writes her name Io in the text and Lo in the heading. The two sources count the wounded flown to Bagram differently, so no number. Faces invented; how Doohen's name is spoken is a guess."
   },
   {
    "slug": "blair",

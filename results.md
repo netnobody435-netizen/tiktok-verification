@@ -20,5 +20,6 @@
 | kaczmarek | 75 s | 2027-01-04 10:00 ET | 3 HITS, pixelfx blast (mortar), see-through smoke, spiked flares, no card, lean | not public yet |
 | durante | 75 s | 2027-02-01 10:00 ET | REAL layer, pop-up book, pixelfx blast, tank model instanced 17 times, 2 HITS, 1 INSERT (17) | not public yet |
 | poles | 75 s | 2027-02-01 12:00 ET | REAL layer, beech wood by scatter, riders on a Sherman, 1 HIT, 1 INSERT (27), no physics | not public yet |
+| stasney | 75 s | 2027-02-01 18:00 ET | REAL layer, turned camera inside a wreck, tumbling truck, Rapier road pieces, 2 HITS, 1 INSERT (500) | not public yet |
 
 TikTok figures from Metricool, 1 January 2027 (views / likes / comments / shares). The two Medal of Honor films from before this pipeline: Adams 403 / 32, Agerholm 274 / 21. Best so far: Capers, Hackford, Pirga. The posts sent late in the evening of 24 December did worst (12 and 18 views).
