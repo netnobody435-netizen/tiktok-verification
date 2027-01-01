@@ -215,14 +215,14 @@ def seated(w=0,z=.05):
     J=(cole if w==0 else doohen)((-.70,-.35,0) if w==0 else (.70,-.35,0),-pi/2 if w==0 else pi/2); seat(J,z,.06,1.45); belts(J); return J
 # ================================================================ the shots
 def doorshot(t0,speed=1,who=True,look=INSIDE):   # from inside: the right-hand door swings shut at t0
-    s,J=cab(look); box((60,60,.1),mat('#cdb384'),None,(0,-32,-1.0)); [box((3,2,2.2),mat('#b39c74'),None,(x,-16,.1)) for x in range(-12,13,3)]; J['d'][0].rotation_euler=(0,0,0); d=J['d'][1]
-    a=lambda t:1.45*(1-ease(max(0,(t-t0+.95*speed)/(.95*speed))**1.5)); on(d,lambda t:setattr(d,'rotation_euler',(0,0,a(t)))); motes(30,((-1,1),(-2,1),(.2,1.8)),3); return s,J,d,a
+    s,J=cab(look); lamp((.35,.7,1.05),'#ffe0b0',4.2,4.4,beam=.2,shadow=False); box((60,60,.1),mat('#cdb384'),None,(0,-32,-1.0)); [box((3,2,2.2),mat('#b39c74'),None,(x,-16,.1)) for x in range(-12,13,3)]; J['d'][0].rotation_euler=(0,0,0); d=J['d'][1]
+    a=lambda t:1.45*(1-ease(max(0,(t-t0+.95*speed)/(.95*speed))**1.5)); on(d,lambda t:setattr(d,'rotation_euler',(0,0,-a(t)))); motes(30,((-1,1),(-2,1),(.2,1.8)),3); return s,J,d,a
 def s01():   # the door, his arm, the last daylight
-    s,J,d,a=doorshot(1.30); C=cole((.22,-1.42,0),pi,True)
+    s,J,d,a=doorshot(1.30); C=cole((.24,-1.62,0),pi,True)
     def f(t):
-        k=ease((t-1.45)/.6); C['root'].rotation_euler=(0,0,pi+1.15*k); pose(C,body=(-.18-.10*k,0,0),head=(.10,0,.10),legL=.16+.5*k,legR=.10+.7*k,shinL=-.2-.6*k,shinR=-.2-.8*k); C['root'].location=(.22-.10*k,-1.42+.12*k,-.03-.16*k); w=V((.75-.64*math.cos(a(t)),-2.18-.64*math.sin(a(t)),.72)); bpy.context.view_layer.update(); h=C['body'].matrix_world.inverted()@w
+        k=ease((t-1.45)/.6); C['root'].rotation_euler=(0,0,pi+1.15*k); pose(C,body=(-.18-.10*k,0,0),head=(.10,0,.10),legL=.16+.5*k,legR=.10+.7*k,shinL=-.2-.6*k,shinR=-.2-.8*k); C['root'].location=(.24-.06*k,-1.62+.25*k,-.03-.16*k); w=V((-.75+.64*math.cos(a(t)),-2.18-.64*math.sin(a(t)),.80)); bpy.context.view_layer.update(); h=C['body'].matrix_world.inverted()@w
         if h.length>.95: h=h*(.95/h.length)
-        reach(C,'L',h.lerp(V((-.25,.18,.05)),k),(-1,-.3,-.6)); reach(C,'R',(.28,.16,.05),(1,-.4,-.5))
+        reach(C,'R',h.lerp(V((.25,.18,.05)),k),(1,-.3,-.6)); reach(C,'L',(-.28,.16,.05),(-1,-.4,-.5))
     join(C,f); return lambda t:aim(s.camera,V((-.22+.05*t,1.30-.16*t,1.42))+shake(t,.05*math.exp(-max(0,t-1.3)*8)*(t>1.3),16),V((.12,-1.9,1.02)),27,0)
 def struggle(J,amp=1):   # one hand at the collar of the armor, the other looking for something to hold
     def f(t): pose(J,head=(.20+.06*math.sin(t*5),0,.25*math.sin(t*2.7)),body=(.05,0,.05*math.sin(t*4)),legL=1.45+.10*math.sin(t*6)*amp,legR=1.62-.10*math.sin(t*6+1)*amp,shinL=-1.05,shinR=-1.25); reach(J,'R',(.07+.02*math.sin(t*9),.22,.50),(1,.1,-.4)); reach(J,'L',(-.36-.05*math.sin(t*3.1),.24+.08*math.sin(t*4),.52),(-1,-.2,.2))
@@ -246,7 +246,7 @@ def yard(look=PLAIN,truck=True):
 def s04():   # Cole
     s=yard({**PLAIN,'sun':(.50,-.62,.50)}); b,h,P=face('cole',(.02,2.05,.72),pi,1.0,0,True,True); on(h,lambda t:setattr(h,'rotation_euler',(.02*math.sin(t*1.5),0,.50-.50*ease((t-.35)/.9)))); on(b,lambda t:setattr(b,'location',(.02,2.05,.72+.005*math.sin(t*2)))); motes(24,((-1.5,1.5),(.8,3),(.6,2.2)),3,(.002,.006)); return lambda t:aim(s.camera,V((.34-.10*t,.18+.05*t,1.28)),V((.03,2.05,1.10)),35,.01)
 def s05():   # from high up: one road, four trucks
-    s=highway({**PLAIN,'ao':2},5,yr=(-120,420),stones=300); convoy(11,20,gap=19); [on(o,lambda t:None) for o in ()]; k=lambda t:ease(t/3.3); return lambda t:aim(s.camera,V((-25+9*k(t),-50+9*t,33-15*k(t))),V((1.5,-3+11*t,1.0+1*k(t))),36,.02-.02*k(t))
+    s=highway({**PLAIN,'ao':2},5,yr=(-120,420),stones=300); convoy(11,20,gap=19); [on(o,lambda t:None) for o in ()]; k=lambda t:ease(t/3.3); return lambda t:aim(s.camera,V((-27+7*k(t),-62+9.5*t,36-14*k(t))),V((1.5,-10.5+11*t,1.0+1*k(t))),35,.02-.02*k(t))
 def s06():   # they pass: one, two
     s=highway({**PLAIN,'sun':(-.55,-.50,.50)},6,stones=1300); convoy(12,17,gap=15.5); return lambda t:aim(s.camera,V((-4.9,3.2,1.05))+shake(t,.05,9),V((1.5,13.5-3.4*ease(t/1.6),1.55)),27,.01)
 def s06b():   # the third
@@ -328,7 +328,7 @@ def s20():   # air
 def silh(x,y,rot,i,arms=None): J=gi(i,(x,y,-.95),rot,arms); return J
 def s21(k0=.35):   # the other side of the same door
     s,J=cab({**INSIDE,'sun':(.25,-.80,.42),'sunp':4.4,'amb_up':'#8f8c94','amb_dn':'#7c7674','beams':.9}); box((80,60,.1),mat('#cdb384'),None,(0,-32,-1.0)); ridge_=lib('fike'); M=[silh(.55,-4.0,.10,3),silh(-.70,-4.5,-.15,6)]
-    for i,sx in enumerate((-1,1)): d=J['d'][i]; on(d,lambda t,d=d,sx=sx,i=i:setattr(d,'rotation_euler',(0,0,sx*2.0*ease((t-k0-.16*(1-i))/.75)))); 
+    for i,sx in enumerate((-1,1)): d=J['d'][i]; on(d,lambda t,d=d,sx=sx,i=i:setattr(d,'rotation_euler',(0,0,-sx*2.0*ease((t-k0-.16*(1-i))/.75)))); 
     for i,Q in enumerate(M): join(Q,lambda t,Q=Q,i=i:(pose(Q,body=-.38-.1*i,head=(.2,0,0),legL=.2,legR=-.15,shinL=-.15,shinR=-.1),reach(Q,'R',(.20,.56,.40+.12*ease((t-.9)/.6)),(.25,-.3,-1)),reach(Q,'L',(-.20,.50,.38),(-.25,-.3,-1)),setattr(Q['root'],'location',(Q['root'].location.x,(-4.0-.5*i)+.9*ease((t-.7)/1.2),-.95))))
     motes(50,((-1,1),(-2.2,1),(.2,1.8)),3,(.003,.009)); return lambda t:aim(s.camera,V((-.15,1.20-.30*t,1.28)),V((.0,-2.2,1.02)),27,.05-.05*ease(t/1.5))
 def s22():   # out, one after another
