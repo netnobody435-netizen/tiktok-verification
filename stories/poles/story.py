@@ -38,7 +38,7 @@ T={'s01':(0,1.85),'s01b':(1.85,3.6),'s02':(3.6,6.35),'s03':(6.35,9.1),'s04':(9.1
 HIT1=40.20
 surface('wood','#7a5638','#8a6a48')
 _reset=reset
-def reset(look): s=_reset(look); c=s.cycles; c.use_adaptive_sampling=True; c.adaptive_min_samples=2; c.adaptive_threshold=.02; return s
+def reset(look): s=_reset(look); c=s.cycles; c.use_adaptive_sampling=True; c.adaptive_min_samples=2; c.adaptive_threshold=.02; c.samples=3; LOOK["beam_rays"]=6; return s
 import importlib.util as _iu
 def lib(n):   # models already built for earlier films
     k='_lib_'+n.replace('-','_')
@@ -338,7 +338,7 @@ def s21():   # lying where a man was
 def s21b():   # one shot, slowed down
     s=wood({**STILL,'sun':(.40,.55,.60),'fogd':95},37,180,0,(-4,60),26,1.9,None,2400,lambda x,y:hz(x,y,7,.10),.18,False); J=dead((.2,33,0),pi/2,hatch=False); e=faust(); e.scale=(1.5,)*3; f=lambda t:4+6.2*t; [setattr(o,'hide_render',True) for o in list(e.children)[:5]]; B=mat('#8c8468'); [box((.004,.16,.09),B,e,(.045*math.cos(a),.02,.045*math.sin(a)),(0,pi/2-a,0)) for a in (.78,2.36,3.93,5.5)]; tube((0,-.05,0),(0,.36,0),.018,.022,B,e,8)
     on(e,lambda t:(setattr(e,'location',(0,f(t),1.52-.05*t)),setattr(e,'rotation_euler',(-.02,2.2*t,0)))); [soft((0,4+k*1.5,1.5),.24*k,7,.22,.22,seed=k+5,life=(.6,1.2),size=(.03,.11)) for k in range(7)]
-    return lambda t:aim(s.camera,V((-.95+.12*t,f(t)-1.75-.30*t,1.78)),V((-.05,f(t)+1.5,1.30)),29,.05)
+    return lambda t:aim(s.camera,V((-.95+.12*t,f(t)-1.75-.30*t,1.78)),V((.12,f(t)+1.5,1.30)),27,.05)
 def s22():   # the hatch is open. Nobody comes out
     s=wood({**STILL,'sun':(-.45,.60,.52),'beams':.35,'fogd':75},39,150,1.9,(-6,60),26,3.0,lambda x,y:-5<x<0 and y<8,2400,hz,.2,False); dead((.35,9.0,0),pi+.42); soft((.3,8.8,2.9),-1.5,16,.8,3.4,seed=4,life=(2.2,3.6),size=(.14,.5),cols=('#8a867c','#9a958a','#7c786e','#aaa498')); motes(40,((-3,3),(2,9),(.4,4)),4,(.004,.010)); return lambda t:aim(s.camera,V((-2.5+.16*t,.3+.22*t,1.30)),V((.85,8.6,1.55)),29,0)
 def s23():   # the same place behind the tank. Three spaces
