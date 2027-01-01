@@ -160,3 +160,13 @@ This branch is public. Do not commit any file from the seven repos to it.
 - Smoke from `column` looks like rocks: give its lumps a see-through material (`burning` does it).
 - Story pages sometimes have a follow-up elsewhere (his shelter animal was on a charity's page of 2012): search the name with the charity words, "dog", "adopted", "student".
 - About 2660 frames in 165 minutes (cabin 4 to 6 s a frame, blast and dust 9 to 13 s).
+
+## Learned while making Walsh (2027-01-01), REAL=True
+- New models in stories/walsh/story.py, call with `lib('walsh')`: `gate` (motor pool gate at night: chain link leaves, lamp, parked trucks, sign; `locked=True`), `lane_` (perimeter road with concrete walls and lamp posts), `turnback` (a runner slows, stops, turns round), `runner` + `runp` (run with a strength from 1 to 0), `stranger` (work clothes, cap, scarf: no face), `grapple` (two men fighting on the ground), `chest` (coat pulled open over a vest), `caps_hand`, `dangle` + `links` + `padlock` (chain and lock), `sneaker` + `reshoe`, `bagram` (big air base from the air, night or first light), `twalls`, `mesh_`, `to` (hand to a point in the world), classroom in s24.
+- A fight or a death: put a lamp low behind the men and film only their shadows on a wall (s19).
+- Never make an attacker's skin dark to hide his face: use cap, scarf and gloves, and light him.
+- `soft` puffs near people still look like stones at night: leave dust out there, and leave out breath.
+- `crop_hair` has a fringe box that sticks out like a cap peak in three-quarter view: scale it (.66,.7,.6).
+- Shoes need the ankle 2.5 cm lower than the old box boots, or they float.
+- A written summary of a podcast can hold what the story page leaves out: search the name with "podcast" and the place.
+- 2250 frames took about 115 minutes, the whole run about 140. Free slots in February start at 2 February 12:00.
