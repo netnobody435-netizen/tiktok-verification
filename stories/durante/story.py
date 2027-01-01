@@ -67,8 +67,7 @@ ROOM=dict(sun=(.25,-.72,.50),sunc='#fff0d0',sunp=2.8,amb_up='#a8a8b8',amb_dn='#8
 OLV=('#8a9868','#7c8b5c','#98a676'); PIN=('#3f6a48','#4a7852','#365e42'); DRY=('#cdb173','#c4a668','#d8bf84'); MUD=('#6e5d4a','#786652','#635340')
 # ---------------------------------------------------------------- people
 def ang(loc=(0,0,0),rot=0,gun=True,hat='m1',i=1):
-    J=lib('davis').soldier(loc,rot,i,None if hat=='cap' else hat,gun)
-    if hat=='cap': hat_on(J['head'],'garrison',.06,.94,'#6d6540')
+    J=lib('davis').soldier(loc,rot,i,'overseas' if hat=='cap' else hat,gun)
     return J
 def gi(i,loc=(0,0,0),rot=0,gun=True,hat='m1'): return lib('davis').soldier(loc,rot,i,hat,gun)
 def go(J,path,rate=5.2,ph=0,gun=True,amp=.42): lib('davis').march(J,path,rate,ph,not gun,amp)
