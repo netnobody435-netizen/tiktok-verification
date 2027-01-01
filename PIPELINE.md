@@ -1,7 +1,7 @@
 # War story shorts: one run = one new short, made and scheduled
 
 Owner's instruction (2026-12-23): make as many videos as possible and post them automatically.
-Account: TikTok `thisisntirl`, Metricool brand 5561970, timezone America/New_York.
+Account: TikTok `thisisntirl` (its address is now @herosofhistory3: the December posts carry it), Metricool brand 5561970, timezone America/New_York.
 Also YouTube channel Heros of the Past (@HerosofthePast3, UCZnImzWx1ex05npIVO65_Rw), same Metricool brand, linked 2026-12-23. Every new video goes to both. If one network is missing from getBrandSettings, post to the other and say so in the report.
 Work on branch `war-stories` only. Never touch `main` (TikTok's verification files).
 

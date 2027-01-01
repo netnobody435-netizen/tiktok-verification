@@ -2,14 +2,14 @@
 | Story | Length | Posts | Tools used | Views / likes / comments / shares |
 |---|---|---|---|---|
 | mchenry | 50 s | 2027-01-01 12:00 ET | none (before the toolkit) | not public yet |
-| pirga | 72 s | 2026-12-24 12:05 ET | Rapier collapse, pixelfx blasts, 2 HITS, years card, contact shadow | not public yet |
-| capers | 73 s | 2026-12-24 18:19 ET | toolkit | just posted |
-| hackford | 75 s | 2026-12-24 18:21 ET | toolkit | just posted |
-| davis | 75 s | 2026-12-24 18:23 ET | toolkit | just posted |
-| anderson-james | 74 s | TikTok 2026-12-24 20:14 ET, YouTube 2026-12-25 10:00 ET | toolkit | just posted |
-| nadal | 76 s | TikTok 2026-12-24 22:00 ET, YouTube 2026-12-25 12:00 ET | toolkit | just posted |
+| pirga | 72 s | 2026-12-24 12:05 ET | Rapier collapse, pixelfx blasts, 2 HITS, years card, contact shadow | TikTok 219 / 19 / 0 / 2 (1 Jan 2027); YouTube no figures |
+| capers | 73 s | 2026-12-24 18:19 ET | toolkit | TikTok 482 / 35 / 0 / 0 (1 Jan 2027); YouTube no figures |
+| hackford | 75 s | 2026-12-24 18:21 ET | toolkit | TikTok 290 / 19 / 0 / 0 (1 Jan 2027); YouTube no figures |
+| davis | 75 s | 2026-12-24 18:23 ET | toolkit | TikTok 113 / 6 / 0 / 0 (1 Jan 2027); YouTube no figures |
+| anderson-james | 74 s | TikTok 2026-12-24 20:14 ET, YouTube 2026-12-25 10:00 ET | toolkit | TikTok 18 / 1 / 0 / 0 (1 Jan 2027); YouTube no figures |
+| nadal | 76 s | TikTok 2026-12-24 22:00 ET, YouTube 2026-12-25 12:00 ET | toolkit | TikTok 12 / 1 / 0 / 0 (1 Jan 2027); YouTube no figures |
 | leavey | 75 s | 2027-01-01 10:00 ET | toolkit | not public yet |
-| fike | 74 s | 2026-12-25 05:05 ET | Rapier roof pieces, pixelfx blast, 1 HIT, 2 INSERTS (years, number), contact shadow, lean | not public yet |
+| fike | 74 s | 2026-12-25 05:05 ET | Rapier roof pieces, pixelfx blast, 1 HIT, 2 INSERTS (years, number), contact shadow, lean | TikTok 51 / 0 / 0 / 0 (1 Jan 2027); YouTube no figures |
 | isom | 73 s | 2027-01-01 18:00 ET | pixelfx blasts, 1 HIT, 1 INSERT (years), contact shadow, lean | not public yet |
 | craig | 75 s | 2027-01-02 10:00 ET | Rapier gear, pixelfx blasts, 3 HITS, 1 INSERT (14 hours), moving sea, lean | not public yet |
 | pixler | 75 s | 2027-01-02 12:00 ET | pixelfx blasts, Rapier armour plates, 1 HIT, 1 INSERT (3 days), real star map, lean | not public yet |
@@ -18,3 +18,6 @@
 | patton | 75 s | 2027-01-03 12:00 ET | pixelfx blasts, Rapier sandbags, 2 HITS, 1 INSERT (1968 to 2026), lean | not public yet |
 | palmieri | 75 s | 2027-01-03 18:00 ET | pixelfx blasts, Rapier roof bags, 2 HITS, 1 INSERT (700), lean | not public yet |
 | kaczmarek | 75 s | 2027-01-04 10:00 ET | 3 HITS, pixelfx blast (mortar), see-through smoke, spiked flares, no card, lean | not public yet |
+| durante | 75 s | see queue.json | REAL layer, pop-up book, pixelfx blast, tank model instanced 17 times, 2 HITS, 1 INSERT (17) | not public yet |
+
+TikTok figures from Metricool, 1 January 2027 (views / likes / comments / shares). The two Medal of Honor films from before this pipeline: Adams 403 / 32, Agerholm 274 / 21. Best so far: Capers, Hackford, Pirga. The posts sent late in the evening of 24 December did worst (12 and 18 views).
