@@ -66,11 +66,11 @@ def sneaker(par=None,loc=(0,0,0),rot=(0,0,0),k=1.0,a='#3f8fd0',b='#f4f1e8',c='#f
     loft([R(-.135,.030,.012,.034),R(-.10,.040,.0,.036),R(0,.037,.0,.030),R(.08,.047,.0,.028),R(.135,.036,.010,.030),R(.155,.018,.018,.030)],B,None,e,'sole')
     up=lambda y,w,zt,t:[(-w,y,.028),(w,y,.028),(w*.96,y,.028+(zt-.028)*.55),(w*t,y,zt),(-w*t,y,zt),(-w*.96,y,.028+(zt-.028)*.55)]
     loft([up(-.128,.028,.094,.7),up(-.10,.037,.100,.72),up(-.045,.037,.092,.78),up(.0,.036,.088,.62),up(.05,.040,.070,.6),up(.10,.040,.052,.6),up(.145,.022,.040,.5)],[A,B],lambda p:1 if p.center.y>.095 and p.normal.z>.1 else 0,e,'upper')
-    for sx in (1,-1): quads([((sx*.0400,-.01+.028*i,.052+.002*i),(0,.008,.0),(0,.012,.017)) for i in range(3)],C,e); box((.006,.045,.030),C,e,(sx*.036,-.105,.060))
+    for sx in (1,-1): quads([((sx*.0400,-.01+.028*i,.052+.002*i),(0,.008,.0),(0,.012,.017)) for i in range(3)],C,e); box((.006,.034,.020),C,e,(sx*.0335,-.10,.056))
     [box((.046,.007,.006),B,e,(0,.012+.019*i,.086-.0075*i),(-.35,0,.18*(-1)**i)) for i in range(4)]; [tube((0,.008,.09),(sx*.030,.022,.083),.004,.003,B,e,4) for sx in (1,-1)]; tube((0,-.055,.075),(0,-.06,.115),.034,.036,K,e,8); return e
 def reshoe(J,**k):
     for s in 'LR':
-        [bpy.data.objects.remove(o) for o in list(J['shin'+s].children) if o.name.startswith('box')]; sneaker(J['shin'+s],(0,.03,-.495),(0,0,0),1.08,**k)
+        [bpy.data.objects.remove(o) for o in list(J['shin'+s].children) if o.name.startswith('box')]; sneaker(J['shin'+s],(0,.03,-.522),(0,0,0),1.08,**k)
 def runner(loc=(0,0,0),rot=0):
     J=fig(PT,PT2,SK,HR,None,PT,loc=loc,rot=rot,h=1.80); reshoe(J,a='#5a606c',b='#d8d8d4',c='#aab0b8'); loft([ring_z(.02,.207,.156),ring_z(.085,.209,.158)],mat('#d9f24c',.72),None,J['body'],'belt'); return J
 def runp(J,ph,k=1,head=(0,0,0)):   # k: 1 running, 0 standing
@@ -144,7 +144,8 @@ def grapple(c=(0,0,0),yaw=0,still_=99,seed=0,amp=1.0,g='R'):
         W['root'].location=w(.05*n(11),.16+.04*n(12),-.45); W['root'].rotation_euler=(0,0,yaw+pi+.16*n(13)); pose(W,body=(-.62*k-.30*(1-k)+.10*n(14),.06*n(15),0),head=(-.05+.1*n(16)-.25*(1-k),0,.1*n(17)),legL=(.10,.42,0),legR=(.10,-.42,0),shinL=(-1.62,0,0),shinR=(-1.62,0,0))
         fist=w(-.42+.10*n(21),-.62+.10*n(22),.42+.16*n(23)); to(M,g,fist*k+w(-.55,-.35,.10)*(1-k)); to(W,'R' if g=='R' else 'L',(fist+V((0,0,-.02)))*k+w(-.30,.0,.45)*(1-k)); col=w(.08+.04*n(24),-.38,.36); to(W,'L' if g=='R' else 'R',col*k+w(.28,.05,.45)*(1-k)); to(M,'L' if g=='R' else 'R',w(.36+.06*n(26),-.10+.06*n(27),.60+.1*n(25))*k+w(.5,-.3,.10)*(1-k))
     join(W,f); [on(M[n],lambda t:None) for n in ('root','body','head','armL','armR','foreL','foreR','legL','legR','shinL','shinR')]; return W,M
-def kick(c,seed=1,n=5,a=.16): [soft((c[0]+.3*math.sin(i*2.1),c[1]+.3*math.cos(i*3),.03),-.5+.45*i,16,.9,.35,seed=seed*10+i,life=(.5,1.1),size=(.02,.09),a=a*.8,cols=('#a89a84','#8d8070','#bfb29a','#7c7264')) for i in range(n)]
+def kick(c,seed=1,n=5,a=.16): return   # puffs on the two men look like stones
+def _kick(c,seed=1,n=5,a=.16): [soft((c[0]+.3*math.sin(i*2.1),c[1]+.3*math.cos(i*3),.03),-.5+.45*i,16,.9,.35,seed=seed*10+i,life=(.5,1.1),size=(.02,.09),a=a*.8,cols=('#a89a84','#8d8070','#bfb29a','#7c7264')) for i in range(n)]
 # ---------------------------------------------------------------- close: his face; the man's coat with the vest under it; hands
 def wface(loc=(0,0,0),rot=0,k=1.0):
     F=lib('fike'); b,h=F.fikebust((PT,),False); b.location=loc; b.rotation_euler=(0,0,rot); b.scale=(k,)*3; [setattr(q,'scale',(.97,.45,.45)) for q in h.children if q.name.startswith('box') and abs(q.location.z-.318)<.004]; P=dict(lids=[box((.058,.020,.040),mat(SK),h,(x*.058,.161,.194),(0,0,-x*.25)) for x in (-1,1)]); [setattr(q,'hide_render',True) for q in P['lids']]; return b,h,P
