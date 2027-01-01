@@ -1,0 +1,161 @@
+{
+ "lines": [
+  {
+   "shot": "s01",
+   "text": "A shell throws him into the air.",
+   "start": 0.05,
+   "end": 1.539
+  },
+  {
+   "shot": "s02",
+   "text": "He wakes up in a field, half a mile away.",
+   "start": 2.439,
+   "end": 4.504
+  },
+  {
+   "shot": "s03",
+   "text": "Somebody dragged him here.",
+   "start": 4.854,
+   "end": 6.145
+  },
+  {
+   "shot": "s04",
+   "text": "Frank Volock. A farm boy from Orange County, New York.",
+   "start": 6.845,
+   "end": 10.025
+  },
+  {
+   "shot": "s05",
+   "text": "Black dirt. He works it on his hands and knees.",
+   "start": 10.375,
+   "end": 12.998
+  },
+  {
+   "shot": "s06",
+   "text": "And he hates it.",
+   "start": 13.349,
+   "end": 14.037
+  },
+  {
+   "shot": "s07",
+   "text": "At fifteen, he tells the army he's eighteen.",
+   "start": 14.487,
+   "end": 16.593
+  },
+  {
+   "shot": "s08",
+   "text": "His father finds out. Back to the farm.",
+   "start": 16.893,
+   "end": 18.995
+  },
+  {
+   "shot": "s09",
+   "text": "December 1951. He joins up. This time, he gets away.",
+   "start": 19.445,
+   "end": 23.481
+  },
+  {
+   "shot": "s10",
+   "text": "Korea. He's a machine gunner. And home is a hole in the dirt.",
+   "start": 23.931,
+   "end": 27.213
+  },
+  {
+   "shot": "s11",
+   "text": "And something in here keeps stealing his candy.",
+   "start": 27.663,
+   "end": 29.703
+  },
+  {
+   "shot": "s12",
+   "text": "Rats. So he rigs up a grenade.",
+   "start": 30.203,
+   "end": 31.718
+  },
+  {
+   "shot": "s13",
+   "text": "He gets the rat.",
+   "start": 32.668,
+   "end": 33.474
+  },
+  {
+   "shot": "s14",
+   "text": "Cans of pebbles hang on the wire. If they rattle, someone's out there.",
+   "start": 33.974,
+   "end": 37.789
+  },
+  {
+   "shot": "s15",
+   "text": "But nothing rattles before a shell.",
+   "start": 38.239,
+   "end": 39.843
+  },
+  {
+   "shot": "s16",
+   "text": "One day, a man is bringing them food. He's hit.",
+   "start": 40.343,
+   "end": 42.814
+  },
+  {
+   "shot": "s17",
+   "text": "Frank goes to run. Somebody grabs him, and pulls him back.",
+   "start": 43.214,
+   "end": 46.301
+  },
+  {
+   "shot": "s18",
+   "text": "The next shell was meant for him.",
+   "start": 47.251,
+   "end": 48.669
+  },
+  {
+   "shot": "s19",
+   "text": "Then comes the day it finds him.",
+   "start": 49.369,
+   "end": 50.845
+  },
+  {
+   "shot": "s20",
+   "text": "Half a mile. His story never says who dragged him.",
+   "start": 52.845,
+   "end": 55.534
+  },
+  {
+   "shot": "s21",
+   "text": "He wakes again in Japan. Four months in hospital.",
+   "start": 56.034,
+   "end": 58.903
+  },
+  {
+   "shot": "s23",
+   "text": "He hitchhikes home. He tells no one he's coming.",
+   "start": 59.303,
+   "end": 61.768
+  },
+  {
+   "shot": "s22",
+   "text": "His Purple Heart comes fifteen years late.",
+   "start": 62.218,
+   "end": 64.275
+  },
+  {
+   "shot": "s24",
+   "text": "The war itself keeps coming back. For years.",
+   "start": 64.725,
+   "end": 67.189
+  },
+  {
+   "shot": "s25",
+   "text": "But there's one place he feels safe.",
+   "start": 67.739,
+   "end": 69.262
+  },
+  {
+   "shot": "s26",
+   "text": "On the farm. In the black dirt.",
+   "start": 69.762,
+   "end": 71.207
+  }
+ ],
+ "total": 72.80679166666667
+}
