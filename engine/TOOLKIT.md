@@ -139,3 +139,12 @@ This branch is public. Do not commit any file from the seven repos to it.
 - Several foreground waits in one message run side by side, not one after the other.
 - tracesofwar.com refuses the web reader; the US Army histories on army.mil and ibiblio.org open once a search has returned them.
 - Metricool now shows TikTok views (see results.md); YouTube rows still have no figures.
+
+## Learned while making Poles (2027-01-01), REAL=True
+- New models in stories/poles/story.py, call with `lib('poles')`: `wood` (a beech wood in first leaf with a track, hills each side, leaves, grass; `near=` keeps grass away from the lens), `treekit` (trees for `scatter`, 5200 of them in `hills`, a wooded valley from the air), `man(w)` (soldier with webbing; 0 has sergeant's stripes), `perch` (sit on an edge, legs over the side), `trio` + `others` (riders on a Sherman), `drive` (roll a tank by any distance function), `rear` (back plate of a Sherman), `dead` (stopped tank), `mortar` + `squad` (US 60 mm), `raft` (assault boat with paddlers in s08), pontoon bridge in s09, `faust` (Panzerfaust), `medic`, `tent`, `bench`, `elder`, `park`, war cemetery in s24.
+- A forest at REAL took 5 s a frame. `c.samples=3` and `LOOK['beam_rays']=6` in `reset` bring it to about 3.5 s and look the same once captions.py has cleaned the frame.
+- `surface('metal')` and `@metal` give rust spots: only for old or wrecked things.
+- Woods get milky fast: fogd 115 to 135 and beams .25 to .4, not 70 and .65.
+- `sync` wants nothing loud in the half second before the hit: no incoming whistle under a HIT.
+- https://www.interment.net lists every man in the Netherlands American Cemetery with unit and date of death: a good second source.
+- The web reader only opens an address after a search has returned it: search the man's name first, then fetch.
