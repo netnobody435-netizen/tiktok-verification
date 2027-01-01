@@ -315,7 +315,7 @@ def s20b():   # over him
     join(J,f); [on(M[n],lambda t:None) for n in ('root','body','head','armL','armR','foreL','foreR','legL','legR','shinL','shinR')]; return lambda t:aim(s.camera,V((-1.15+.15*t,.55+.1*t,.98))+shake(t,.14*math.exp(-max(0,t-h)*5)*(t>=h),15),V((.10,3.9,.72)),30,.03)
 def s21():   # what is left lying there; the sky has begun to change
     s=gate({**FIRST,'fogd':70},True,.4,2,stones=2400,fill=0,stars=False); p=(.03,3.2,.035); C=empty('c',None,p); M=mat('#d3dae2'); links(C,[(-.34+.045*i*.8+.02*math.sin(i*1.1),.10*math.sin(i*.62),.004*(i%2)) for i in range(17)],M,.0072,.034,.013); padlock(C,(.27,-.05,.008),(pi/2-.05,0,.7),1.35); lamp((.5,2.5,1.0),'#ffd9b8',1.6,2.6,beam=0,shadow=False)
-    return lambda t:aim(s.camera,V((-.18+.06*t,2.20+.05*t,.46)),V((.0,3.25,-.02)),33,.0)
+    return lambda t:aim(s.camera,V((-.08+.06*t,2.12+.05*t,.47)),V((.06,3.25,-.02)),33,.0)
 def s22():   # the whole base, and what was planned for it
     s=bagram({**FIRST,'fogd':4200,'ao':3,'beams':0,'fog':'#b6a4bc','sunp':2.6,'sun':(-.62,.45,.30)},glow=False); R=mat('#ff4a34',1.5,1,False); G=mat('#ff6a4c',.9,.22,False); B=mat('#ff5a40',1.1,.30,False); P=[(-60,150),(32,185),(-120,90),(92,300),(-16,60),(-150,260),(32,320),(-80,330),(92,120),(-190,170),(-16,420),(-110,440),(140,240)]
     for i,(x,y) in enumerate(P):
@@ -331,7 +331,7 @@ def s24():   # a full board
     motes(40,((-2,2),(0,5),(.8,2.8)),4,(.003,.007)); return lambda t:aim(s.camera,V((-.55+.14*t,-1.75+.20*t,1.72)),V((-.10,5.0,1.30)),29,.0)
 def s25():   # the shoes again; behind them, someone runs by, and stops
     s=gate({**CLOSE,'fogd':70},False,.05,11,stones=1500); M=stranger((.60,4.6,0),pi+.2); pose(M,legL=.05,legR=-.06); J=runner(rot=-pi/2); twalls_=None; lamp((.2,6.6,1.2),'#ffd09a',3.0,4.2,beam=0,shadow=False); P=[merge([box((1.46,.30,3.7),mat(c+'@block'),None,(0,0,1.85)),box((1.46,.9,.35),mat(c+'@block'),None,(0,0,.17))]) for c in ('#a8a49a','#9b988f','#b0aca0')]; scatter(kit(*P),[(i%3,(-9+1.5*i,-4.6,0),(0,0,0),1) for i in range(13)],'twalls')
-    v=3.4; y=lambda t:-4.15+v*(t if t<.75 else .75+(1-math.exp(-(t-.75)*4))/4); join(J,lambda t:(setattr(J['root'],'location',(y(t),.6,.03)),runp(J,8.4*(t if t<.75 else .75+(1-math.exp(-(t-.75)*4))/4),1-ease((t-.75)/.5),(0,0,.9*ease((t-1.1)/.4))))); return lambda t:aim(s.camera,V((.55-.06*t,5.75,.30)),V((.10,1.9,.08+.06*t)),29,.0)
+    v=3.4; y=lambda t:-4.15+v*(t if t<.75 else .75+(1-math.exp(-(t-.75)*4))/4); join(J,lambda t:(setattr(J['root'],'location',(y(t),.6,.03)),runp(J,8.4*(t if t<.75 else .75+(1-math.exp(-(t-.75)*4))/4),1-ease((t-.75)/.5),(0,0,.9*ease((t-1.1)/.4))))); return lambda t:aim(s.camera,V((.55-.06*t,5.75,.30)),V((.10,1.9,-.28+.06*t)),28,.0)
 def s26():   # the last picture is the turn
     s,J=turnback({**FIRST,'fogd':150,'sun':(-.40,.80,.14),'sunp':1.8,'beams':.45},.75,1.55,3.4,2,stars=False); return lambda t:aim(s.camera,V((-.55+.08*t,.55-.38*t,1.10+.10*t)),V((.05,7.0,1.30)),29,.0)
 COUNT_SHOTS=()
