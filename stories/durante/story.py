@@ -199,7 +199,7 @@ def s03b():   # right hands up
         join(J,fn)
     motes(40,((-3,3),(1,7),(.5,3.4)),3,(.004,.010)); return lambda t:aim(s.camera,V((-.85+.16*t,.75+.24*t,1.52)),V((-.28,6.0,1.50)),36,0)
 def s04():   # the camp stands up out of the page
-    s,b=album(PAPER,True,None); ink(b,'CAMP CROFT',.64,-.60,.17); extras(); campmini(b,.30); k=lambda t:ease(t/1.85)
+    s,b=album(PAPER,True,None); ink(b,'CAMP CROFT',.64,-.745,.15); extras(); campmini(b,.30); k=lambda t:ease(t/1.85)
     return lambda t:aim(s.camera,V((.30+.28*k(t),-2.05+.52*k(t),1.75-.56*k(t))),V((.60+.05*k(t),.02+.06*k(t),.05)),32,0)
 def mg(par=None,hi=False):   # air-cooled .30 calibre on a tripod; points +Y. Returns root and the part that swings
     e=empty('mg',par); K,G=mat('#2c2d2f'),mat('#4f5138'); z=1.25 if hi else .62; a=empty('sw',e,(0,0,z)); box((.10,.42,.15),K,a,(0,-.10,.06)); tube((0,.10,.07),(0,.72,.07),.034,.034,K,a,8); tube((0,.72,.07),(0,.80,.07),.016,.016,K,a,6); box((.05,.05,.13),K,a,(0,-.34,.0),(.3,0,0)); box((.22,.13,.16),G,a,(-.19,-.02,.0))
