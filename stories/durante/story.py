@@ -348,7 +348,7 @@ def s14():   # out of the tent, back into the light
     tree((-4.5,22,0),4.5,3,OLV); tree((5,27,0),5,4,OLV); ridge(430,75,'#c9ae84',4,1900,170,0,-8); T2=lib('loren-anderson').truck(3.4,17,.3); motes(50,((-2,2),(2,8),(.4,2.6)),4,(.004,.010)); return lambda t:aim(s.camera,V((.35-.05*t,-.3+.55*t,1.45)),V((-.05,8,1.20)),35,0)
 def s15():   # one man, a long road, the mountains
     s=whiteroad({**LOWSUN,'sun':(.45,.72,.28),'fogd':210},11,1.35); ridge(300,105,'#9a7c86',9,1500,140,-40,-6); ridge(420,170,'#b89498',12,1900,160,80,-8); J=ang((0,0,0)); go(J,lambda t:(.05,5.6+1.15*t,0),5.0,0,True,.40)
-    [soft((-60+i*38,290,40+8*(i%2)),.4+.55*i,7,5,3,seed=i,life=(.7,1.4),size=(2,5),cols=('#ffdca0','#f0c088','#ffe8b8','#e0a878')) for i in range(4)]; return lambda t:aim(s.camera,V((.35,1.1+.5*t,1.35+1.15*ease(t/2.5))),V((.03,24,2.35)),33,0)
+    return lambda t:aim(s.camera,V((.35,1.1+.5*t,1.35+1.15*ease(t/2.5))),V((.03,24,2.35)),33,0)
 def valley(look=RAIN,seed=4,skip=3.1,house=True):
     s=reset({**look}); terrain(360,110,.45,12,MUD,(0,120,-.25),seed); quads([((0,0,-9),(1,0,0),(0,1,0))],mat(MUD[0])); litter('stones',700,(-15,15),(1,40),seed=2,skip=lambda x,y:abs(x)<skip,cols=('#77716a','#68625c','#857f76')); litter('tufts',2600,(-18,18),(1,55),seed=3,skip=lambda x,y:abs(x)<skip,cols=('#7c8456','#6c744a','#8c8e62')); litter('branches',160,(-12,12),(2,30),seed=6)
     for i in range(9):
