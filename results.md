@@ -18,6 +18,6 @@
 | patton | 75 s | 2027-01-03 12:00 ET | pixelfx blasts, Rapier sandbags, 2 HITS, 1 INSERT (1968 to 2026), lean | not public yet |
 | palmieri | 75 s | 2027-01-03 18:00 ET | pixelfx blasts, Rapier roof bags, 2 HITS, 1 INSERT (700), lean | not public yet |
 | kaczmarek | 75 s | 2027-01-04 10:00 ET | 3 HITS, pixelfx blast (mortar), see-through smoke, spiked flares, no card, lean | not public yet |
-| durante | 75 s | see queue.json | REAL layer, pop-up book, pixelfx blast, tank model instanced 17 times, 2 HITS, 1 INSERT (17) | not public yet |
+| durante | 75 s | 2027-02-01 10:00 ET | REAL layer, pop-up book, pixelfx blast, tank model instanced 17 times, 2 HITS, 1 INSERT (17) | not public yet |
 
 TikTok figures from Metricool, 1 January 2027 (views / likes / comments / shares). The two Medal of Honor films from before this pipeline: Adams 403 / 32, Agerholm 274 / 21. Best so far: Capers, Hackford, Pirga. The posts sent late in the evening of 24 December did worst (12 and 18 views).

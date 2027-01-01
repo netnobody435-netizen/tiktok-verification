@@ -328,11 +328,16 @@
    "name": "Angelo Durante",
    "war": "WWII",
    "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-private-angelo-durante",
-   "hook": "180th Infantry, wounded in July and again in October 1943",
-   "status": "making",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Page read 2026-12-26; second source https://tracesofwar.com/persons/106838/Durante-Angelo-Joseph.htm (180th Infantry, wounded 17 July 1943 near Biscari and 13 October 1943 in Italy). Enough for a film."
+   "hook": "His sister's scrapbook stops before the war; 17 Tiger tanks hit his battalion on its first day",
+   "status": "scheduled",
+   "scheduled_for": "2027-02-01T10:00:00-05:00",
+   "post_ids": {
+    "tiktok_metricool": 497467089,
+    "tiktok_uuid": "6147950850126989463",
+    "youtube_metricool": 497467132,
+    "youtube_uuid": "-3113987895123358473"
+   },
+   "notes": "75.0 s. January full (20 of 20 waiting), so the first February slot. February now has 2 of 20 posts. Next free slots: 1 February 12:00 ET, 18:00 ET. The tanks are history of his battalion (1st of the 180th); where he himself stood that day is not known. His page alone gives the scrapbook, the clerk's job and the Bronze Star. His face is invented: no picture could be read."
   },
   {
    "slug": "bailey",

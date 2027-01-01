@@ -129,3 +129,13 @@ This branch is public. Do not commit any file from the seven repos to it.
 - `cloud()` returns a parent with parts: `inst()` on it shows nothing. Make the clouds one by one.
 - His own veterans' site and a day-by-day battle blog confirmed the story: search the unit's own site for the name.
 - 2250 frames took about 45 minutes, the whole run about 85. Metricool listed ten YouTube posts at 11:15 ET, still without view counts, and no TikTok rows.
+
+## Learned while making Durante (2027-01-01), the first film with REAL=True
+- New models in stories/durante/story.py, call with `lib('durante')`: `album` + `photo`, `ink`, `sheet` (soft page), stiff page leaves in s06b, `extras`, `handw` (a woman's hand) and `pop` (things that stand up out of a page; `campmini`, `warmini`), `tiger` + `roll`, `tigers17` (one tank, many copies), `sicily`, `whiteroad`, `wall` (dry stone), `valley` + `rainy` (mud, puddles, rain), `boats`, `boot` (shoe and legging close up), `mg`, `trainer` (plane), `brooklyn` (street, fire escapes, bridge), `civ`, `jerry`, `typewriter`, `cot`, `oakleaf`, `bstar` (Bronze Star without the V).
+- Before the full render, look at one frame a shot at full size. Three shots were rendered twice: heads seen from below look like rocks, `hat_on(garrison)` pokes through the hair (use helmet kind 'overseas'), and distant puffs look like balloons.
+- Rain boxes must start at least 2 m in front of the camera, or a streak fills the picture.
+- `soft` needs four colours. `ink` and other lettering on paper: no shadow.
+- Render two lists of shots at once. 2250 frames took about 110 minutes (rain and woods 8 to 10 s a frame), the whole run about 165.
+- Several foreground waits in one message run side by side, not one after the other.
+- tracesofwar.com refuses the web reader; the US Army histories on army.mil and ibiblio.org open once a search has returned them.
+- Metricool now shows TikTok views (see results.md); YouTube rows still have no figures.
