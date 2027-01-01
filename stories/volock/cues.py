@@ -81,7 +81,7 @@ def crick(a,b,g=.05):
     for x in np.arange(a,b,.62): t=T(.34); add(fx,np.sin(2*np.pi*4300*t)*(np.sin(2*np.pi*34*t)>0)*np.sin(np.pi*t/.34),x+rng.uniform(-.05,.05),g,.6)
 lane(wind,Z((0,2.4,.10),(2.45,6.7,.10),(6.7,13.1,.05),(16.75,23.7,.10),(23.75,27.5,.10),(33.8,40.2,.09),(40.2,51.0,.11),(52.9,55.8,.13),(59.15,62.1,.07),(67.55,75,.08)))
 lane(rumble,Z((0,2.4,.34),(23.75,27.5,.12),(38.05,40.2,.24),(40.2,51.0,.22),(49.15,51.0,.36),(64.55,67.5,.22)))
-lane(room,Z((14.35,16.7,.14),(27.5,33.8,.20),(55.85,59.1,.13),(62.1,64.5,.13),(64.55,67.5,.10))); lane(sea,Z((21.4,23.7,.10))); lane(rn,Z((64.55,67.55,.11)))
+lane(room,Z((14.35,16.7,.14),(27.5,33.8,.20),(55.85,59.1,.13),(62.1,64.5,.13),(64.55,67.5,.10))); lane(sea,Z((21.4,23.7,.10))); lane(rn,Z((64.55,67.55,.07)))
 # the hook
 mgun(.06,1.50,.20); shell_(.22,.34,True); shell_(.72,.42,True); shell_(1.22,.55,True)
 shell_(H1,1.6); add(fx,ring_(2.6),H1+.30,1.1)
@@ -108,13 +108,13 @@ add(fx,thud(1.2),POP,2.0); add(fx,bp(boom(.9,90),None,900),POP,1.1); add(fx,crum
 add(fx,paper(.3),33.2,.16,.4)
 # the tins
 crick(33.9,38.9,.05); add(fx,rattle(.7,20),34.72,.40,-.1); add(fx,rattle(.4,9),35.5,.22,.3); add(fx,rattle(.25,5),36.35,.14,-.5)
-shell_(39.32,.62); shell_(39.78,.50); add(fx,rattle(.8,34),39.40,.40,.2)
+shell_(39.32,.42); shell_(39.80,.55); add(fx,rattle(.8,34),39.40,.40,.2)
 # the man with the food
 for a in np.arange(40.3,42.3,.66): add(fx,tink(1400,.25),a,.10,.15); add(fx,step(200,1600,.7),a,.12,.15)
-shell_(H16,1.0); add(fx,tink(900,.7),H16+.35,.30,.3)
+shell_(H16,.50); add(fx,tink(900,.7),H16+.35,.30,.3)
 for a in (43.1,43.4,43.68,43.95,44.2,44.55): add(fx,foot(1),a,.36)
 huff(43.2,44.8,.18,.45); add(fx,scrape(.25),44.86,.55); add(fx,thud(1),44.92,1.1); add(fx,paper(.25),44.9,.5); add(fx,scrape(.5),45.15,.34); add(fx,foot(1),45.5,.4)
-shell_(H2,1.55); add(fx,ring_(1.8),H2+.3,.45); add(fx,crumble(1.6,18),H2+.5,.34)
+shell_(H2,1.35); add(fx,ring_(1.8),H2+.3,.45); add(fx,crumble(1.6,18),H2+.5,.34)
 # his turn
 shell_(49.40,.34,True); shell_(50.0,.40,True); shell_(50.5,.48,True)
 shell_(H3,1.9); add(fx,ring_(3.0),H3+.12,1.5); add(fx,bp(boom(1.6,40),None,90),H3+.5,.5)
@@ -128,7 +128,7 @@ add(fx,engine_(1.7)*np.linspace(.2,1,int(1.7*SR)+0)[:len(engine_(1.7))],59.2,.22
 for a in np.arange(60.8,62.05,.54): add(fx,step(200,2200,.9),a,.24)
 crick(60.8,62.1,.06); add(fx,paper(.35),62.2,.34); add(fx,latch(.5),62.6,.22); add(fx,wood(.5),63.3,.2)
 # thunder
-for a,g in ((65.10,1.0),(66.15,.9),(67.05,.55)): add(fx,bp(boom(2.0,60),None,500),a,g); add(fx,bp(blow(1.6,3),60,600),a+.05,.8*g)
+for a,g in ((65.10,.42),(66.15,.38),(67.16,.60)): add(fx,bp(boom(2.0,60),None,500),a,g); add(fx,bp(blow(1.6,3),60,600),a+.05,.8*g)
 add(fx,breath(.5,500,2200),65.5,.16)
 # the black dirt
 for a in np.arange(67.65,69.5,.55): add(fx,step(150,1700,.9),a,.22)
