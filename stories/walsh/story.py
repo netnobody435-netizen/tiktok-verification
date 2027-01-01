@@ -148,7 +148,7 @@ def kick(c,seed=1,n=5,a=.16): return   # puffs on the two men look like stones
 def _kick(c,seed=1,n=5,a=.16): [soft((c[0]+.3*math.sin(i*2.1),c[1]+.3*math.cos(i*3),.03),-.5+.45*i,16,.9,.35,seed=seed*10+i,life=(.5,1.1),size=(.02,.09),a=a*.8,cols=('#a89a84','#8d8070','#bfb29a','#7c7264')) for i in range(n)]
 # ---------------------------------------------------------------- close: his face; the man's coat with the vest under it; hands
 def wface(loc=(0,0,0),rot=0,k=1.0):
-    F=lib('fike'); b,h=F.fikebust((PT,),False); b.location=loc; b.rotation_euler=(0,0,rot); b.scale=(k,)*3; [setattr(q,'scale',(.97,.45,.45)) for q in h.children if q.name.startswith('box') and abs(q.location.z-.318)<.004]; P=dict(lids=[box((.058,.020,.040),mat(SK),h,(x*.058,.161,.194),(0,0,-x*.25)) for x in (-1,1)]); [setattr(q,'hide_render',True) for q in P['lids']]; return b,h,P
+    F=lib('fike'); b,h=F.fikebust((PT,),False); b.location=loc; b.rotation_euler=(0,0,rot); b.scale=(k,)*3; [setattr(q,'scale',(.66,.7,.6)) for q in h.children if q.name.startswith('box') and abs(q.location.z-.318)<.004]; P=dict(lids=[box((.058,.020,.040),mat(SK),h,(x*.058,.161,.194),(0,0,-x*.25)) for x in (-1,1)]); [setattr(q,'hide_render',True) for q in P['lids']]; return b,h,P
 def chest(open_,loc=(0,0,0),rot=(0,0,0)):
     """the man's chest, face out of the picture. Front +Y, up +Z. open_(t) 0..1 pulls one side of the coat away from the vest"""
     e=empty('chest',None,loc,rot); O,O2,K,T=mat('#5d6347'),mat('#6f7552'),mat('#2a2b26'),mat('#b9b09a'); loft([ring_z(-.75,.33,.20),ring_z(-.3,.35,.215),ring_z(.02,.37,.20),ring_z(.13,.32,.17),ring_z(.20,.13,.12)],mat('#8a8472'),None,e,'shirt'); loft([ring_z(-.55,.352,.222),ring_z(-.25,.364,.230),ring_z(.02,.366,.212)],O,None,e,'vest')
