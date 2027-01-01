@@ -356,10 +356,15 @@
    "war": "WWII",
    "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-pfc-richard-poles-ww2",
    "hook": "Riding on a tank when a Panzerfaust hits; the two friends beside him are killed",
-   "status": "making",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Page read 2027-01-01: rich first-person account, Company F, 407th Infantry, 11 April 1945 near Hannover; mortar squad; Sgt. Leonard Acker and PFC Martin Mulloy killed beside him. Possible second sources: ABMC entry for Martin J. Mulloy, oxfordleader.com article. Died 10 March 2021. Take this one next."
+   "status": "scheduled",
+   "scheduled_for": "2027-02-01T12:00:00-05:00",
+   "post_ids": {
+    "tiktok_metricool": 497725855,
+    "tiktok_uuid": "-3517443500761723689",
+    "youtube_metricool": 497725896,
+    "youtube_uuid": "4845537441333003433"
+   },
+   "notes": "75.0 s. January full (20 of 20 waiting). February now has 4 of 20 posts. Next free slots: 1 February 18:00 ET, 2 February 10:00 ET. Second source: the burial list of the Netherlands American Cemetery (both men, 407th Infantry, 11 April 1945). Not known: who sat on which side, the exact hill. Faces invented. The Oxford Leader article 'Sgt. stripes received 75 years later' could not be opened: not used."
   },
   {
    "slug": "walsh",

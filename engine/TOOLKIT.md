@@ -148,3 +148,5 @@ This branch is public. Do not commit any file from the seven repos to it.
 - `sync` wants nothing loud in the half second before the hit: no incoming whistle under a HIT.
 - https://www.interment.net lists every man in the Netherlands American Cemetery with unit and date of death: a good second source.
 - The web reader only opens an address after a search has returned it: search the man's name first, then fetch.
+- 2250 frames took about 130 minutes, the whole run about 175. Look at every small prop in flight up close: hiding parts by their order in `children` hid the wrong ones.
+- Forest films come out over 95 MB (this one 116): re-encode once at 8 Mbit/s, then run qc again.
