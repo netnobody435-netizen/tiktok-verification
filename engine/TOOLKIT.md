@@ -150,3 +150,13 @@ This branch is public. Do not commit any file from the seven repos to it.
 - The web reader only opens an address after a search has returned it: search the man's name first, then fetch.
 - 2250 frames took about 130 minutes, the whole run about 175. Look at every small prop in flight up close: hiding parts by their order in `children` hid the wrong ones.
 - Forest films come out over 95 MB (this one 116): re-encode once at 8 Mbit/s, then run qc again.
+
+## Learned while making Stasney (2027-01-01), REAL=True
+- New: `python engine/par.py <slug> [shots]` renders everything, two shots at a time, and prints errors. Use it instead of two hand-made lists.
+- New models in stories/stasney/story.py, call with `lib('stasney')`: `cougar` (Cougar MRAP, rear doors that open, turret, burnt version), `highway` (raised asphalt road on a dry plain, `crater=True`), `convoy`, `cab` + `chair` + `belts` (inside of the truck: real window holes, doors), `thrown` (a vehicle tumbling along a path to a fixed resting place), `wreck`, `burning`, `rpg`, `chunks`, `face` (portrait with lids, mouth, armor that rides up), `gap` (light round a door in the dark), `room_`, carrier and name tag in s25, `look_at` (camera with its own "up": build the upside-down room standing, turn only the camera and the sun).
+- Indoors, one `lamp` without shadow near the face (power 2.5, reach 2.8) turns a grey cabin into a warm one. Do this first.
+- A thing made with `quads` or `box` for a moving part needs that part as parent: a forgotten parent leaves it at the origin.
+- Captions cover 65 to 72% of the height. In turned pictures check where the face lies: four shots were rendered twice for that.
+- Smoke from `column` looks like rocks: give its lumps a see-through material (`burning` does it).
+- Story pages sometimes have a follow-up elsewhere (his shelter animal was on a charity's page of 2012): search the name with the charity words, "dog", "adopted", "student".
+- About 2660 frames in 165 minutes (cabin 4 to 6 s a frame, blast and dust 9 to 13 s).
