@@ -5,7 +5,7 @@ E=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(E); sys.path.
 slug,mode=sys.argv[1:3]; W=os.path.join(ROOT,'work',slug); os.makedirs(W,exist_ok=True); SD=os.path.join(ROOT,'stories',slug)
 sp=importlib.util.spec_from_file_location('story',os.path.join(SD,'story.py')); st=importlib.util.module_from_spec(sp); sp.loader.exec_module(st)
 FPS=st.FPS; T=st.T
-def nfr(n): return round(T[n][1]*FPS)-round(T[n][0]*FPS)
+def nfr(n): return round(T[n][1]*FPS)-round(T[n][0]*FPS) if n in T else 30
 REAL=getattr(st,"REAL",False) is True   # instancing, surfaces, wet ground, bloom and light beams: engine/real.py
 def build(n):
     import bpy,lp; from lp import ANIM; lp._REAL[0]=REAL
