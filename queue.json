@@ -1,511 +1,511 @@
 {
- "stories": [
-  {
-   "slug": "mchenry",
-   "name": "William S. McHenry Jr.",
-   "war": "WWII",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-2lt-william-mchenry-world-war-ii-",
-   "hook": "Pilot holds a burning B-24 steady so six can bail out",
-   "status": "scheduled",
-   "scheduled_for": "2027-01-01T12:00:00-05:00",
-   "post_ids": {
-    "tiktok_metricool": 483012072,
-    "uuid": "7835354289761173611"
-   },
-   "notes": "Private test published 2026-12-23 14:20 ET (Metricool 482989619). Moved from 30 December: the 20 December posts are used up."
-  },
-  {
-   "slug": "pirga",
-   "name": "Michael J. Pirga",
-   "war": "WWII",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/wwii/us-army-air-force-ssg-michael-pirga",
-   "hook": "Buried under a collapsed barracks at Pearl Harbor, dug out by comrades",
-   "status": "scheduled",
-   "scheduled_for": "2026-12-24T12:05:00-05:00",
-   "post_ids": {
-    "tiktok_metricool": 483957936,
-    "tiktok_uuid": "-2370137166355739932",
-    "youtube_metricool": 483957967,
-    "youtube_uuid": "1966304377517394776"
-   },
-   "notes": "71.9 s. Second source: Hickam casualty list (Air Force history, Appendix F). Moved up; published 2026-12-24 12:05 ET."
-  },
-  {
-   "slug": "fike",
-   "name": "Zachariah Fike",
-   "war": "GWOT",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/zachariah-fike-captain-united-states-army",
-   "hook": "A tarnished medal in an antique shop leads to a story",
-   "status": "scheduled",
-   "scheduled_for": "2026-12-25T05:05:00-05:00",
-   "post_ids": {
-    "metricool_tiktok": 485355270,
-    "uuid_tiktok": "-966195391688520639",
-    "uuid_youtube": "-2252188441609744799"
-   },
-   "notes": "73.8 s. Moved up from 1 January at the owner's request."
-  },
-  {
-   "slug": "leavey",
-   "name": "Megan Leavey",
-   "war": "GWOT",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/megan-leavey-corporal-united-states-marine-corps",
-   "hook": "Marine reunited with her military dog Rex",
-   "status": "scheduled",
-   "scheduled_for": "2027-01-01T10:00:00-05:00",
-   "post_ids": {
-    "metricool_tiktok": 485145747,
-    "metricool_youtube": 485145756
-   },
-   "notes": "Finished 2026-12-24; December posts were used up, so first January slot."
-  },
-  {
-   "slug": "hackford",
-   "name": "Richard Hackford Jr.",
-   "war": "Vietnam",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/vietnam-air-force-col-richard-hackford-jr",
-   "hook": "F-105 pilot shot down over Laos in 1966",
-   "status": "scheduled",
-   "scheduled_for": "2026-12-24T18:21:00-05:00",
-   "post_ids": {
-    "metricool": 484926612,
-    "uuid": "-4595439841664283520"
-   },
-   "notes": "Owner asked for it to go out at once, 2026-12-24. TikTok and YouTube in one post."
-  },
-  {
-   "slug": "anderson-james",
-   "name": "James Anderson Jr.",
-   "war": "Vietnam",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/us-marine-corps-pfc-james-anderson-vietnam",
-   "hook": "First Black Marine to receive the Medal of Honor for Vietnam service",
-   "status": "scheduled",
-   "scheduled_for": "2026-12-24T20:14:00-05:00",
-   "post_ids": {
-    "metricool_tiktok": 485018024,
-    "metricool_youtube": 485023215
-   },
-   "notes": "TikTok published 2026-12-24 20:14. YouTube failed on the daily upload quota, so it is set for 2026-12-25 10:00 ET. TikTok confirmed live."
-  },
-  {
-   "slug": "davis",
-   "name": "Ralph Lester Davis",
-   "war": "WWII",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/world-war-ii-army-ralph-davis",
-   "hook": "Tank shelled and burned in Holland, 1944",
-   "status": "scheduled",
-   "scheduled_for": "2026-12-24T18:23:00-05:00",
-   "post_ids": {
-    "metricool": 484926656,
-    "uuid": "1233885850798279468"
-   },
-   "notes": "Owner asked for it to go out at once, 2026-12-24. TikTok and YouTube in one post."
-  },
-  {
-   "slug": "isom",
-   "name": "Luther J. Isom",
-   "war": "WWII",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/world-war-ii-us-navy-seaman-first-class-luther-isom",
-   "hook": "Killed aboard USS Arizona",
-   "status": "scheduled",
-   "scheduled_for": "2027-01-01T18:00:00-05:00",
-   "post_ids": {
-    "metricool_tiktok": 485460519,
-    "uuid_tiktok": "4763785063341182512",
-    "metricool_youtube": 485460537,
-    "uuid_youtube": "2485411943778242027"
-   },
-   "notes": "73.4 s. December was at its 20 posts (18 published, 2 waiting), so first free January slot. The next free slot is 2 January 10:00 ET."
-  },
-  {
-   "slug": "capers",
-   "name": "James Capers Jr.",
-   "war": "Vietnam",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/us-marine-corpos-maj-james-capers-jr-medal-of-honor",
-   "hook": "Marine major, three Purple Hearts, Medal of Honor",
-   "status": "scheduled",
-   "scheduled_for": "2026-12-24T18:19:00-05:00",
-   "post_ids": {
-    "metricool": 484926564,
-    "uuid": "6440920093129526926"
-   },
-   "notes": "Owner asked for it to go out at once, 2026-12-24. TikTok and YouTube in one post."
-  },
-  {
-   "slug": "detommaso",
-   "name": "Dominick De Tommaso",
-   "war": "WWII",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/tech-sgt-dominick-detommaso-us-army-world-war-ii",
-   "hook": "Combat engineer, D-Day and the Bulge",
-   "status": "skipped",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Too thin: the page does not say how he was wounded, its service years disagree, and no independent source for his own story was found (2026-12-25)."
-  },
-  {
-   "slug": "oliver",
-   "name": "John D. Oliver",
-   "war": "WWII/Korea/Vietnam",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/wwii-korea-vietnam-cmsgt-john-d-oliver",
-   "hook": "Wounded on a 1944 bombing mission",
-   "status": "skipped",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Too thin: one short paragraph without date, unit, place or injury, and no independent source found (2026-12-25)."
-  },
-  {
-   "slug": "craig",
-   "name": "Warren Craig",
-   "war": "WWII",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/water-tender-second-class-warren-craig-united-states-navy-world-war-ii-a-story-of-valor",
-   "hook": "Injured near Guadalcanal, 1942",
-   "status": "scheduled",
-   "scheduled_for": "2027-01-02T10:00:00-05:00",
-   "post_ids": {
-    "metricool_tiktok": 485674060,
-    "uuid_tiktok": "-8660729355786694872",
-    "metricool_youtube": 485674082,
-    "uuid_youtube": "4521618453712095757"
-   },
-   "notes": "75.0 s. December full (20 of 20). The page's date for joining USS Shubrick is impossible (she was commissioned in February 1943), so the film gives none. Next free slot: 2 January 12:00 ET."
-  },
-  {
-   "slug": "nadal",
-   "name": "Ramon \"Tony\" Nadal",
-   "war": "Vietnam",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-col-ramon-tony-nadal-vietnam",
-   "hook": "7th Cavalry officer",
-   "status": "scheduled",
-   "scheduled_for": "2026-12-24T22:00:00-05:00",
-   "post_ids": {
-    "metricool_tiktok": 485091993,
-    "metricool_youtube": 485092018
-   },
-   "notes": "TikTok 2026-12-24 22:00, YouTube 2026-12-25 12:00 (daily upload quota). TikTok confirmed live."
-  },
-  {
-   "slug": "pixler",
-   "name": "Ross Pixler",
-   "war": "GWOT",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/ross-pixler-captain-united-states-army",
-   "hook": "Dropped at night with no weapon, he walks back to his men by the stars",
-   "status": "scheduled",
-   "scheduled_for": "2027-01-02T12:00:00-05:00",
-   "post_ids": {
-    "metricool_tiktok": 485947057,
-    "uuid_tiktok": "-3376169493182658615",
-    "metricool_youtube": 485947078,
-    "uuid_youtube": "-4135691036519936060"
-   },
-   "notes": "75.3 s. December full (20 published). January now has 10 of 20 posts. Next free slot: 2 January 18:00 ET."
-  },
-  {
-   "slug": "parlatore",
-   "name": "Carl Pio Parlatore",
-   "war": "Vietnam",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/us-air-force-carl-pio-parlatore-vietnam",
-   "hook": "Hung in a tree under fire, used as bait; the helicopter that came for him crashed",
-   "status": "scheduled",
-   "scheduled_for": "2027-01-02T18:00:00-05:00",
-   "post_ids": {
-    "metricool_tiktok": 486186431,
-    "uuid_tiktok": "-2393100776632399988",
-    "metricool_youtube": 486186257,
-    "uuid_youtube": "955420946058265591"
-   },
-   "notes": "75.0 s. December full (20 published). January now has 12 of 20 posts. Next free slot: 3 January 10:00 ET."
-  },
-  {
-   "slug": "biles",
-   "name": "Denzil \"Buster\" Biles",
-   "war": "WWII",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/army-pfc-denzil-biles",
-   "hook": "Anzio, February 1944",
-   "status": "skipped",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Too thin: the page gives no unit, date, place or injury, only \"wounded at Anzio\" (2026-12-25)."
-  },
-  {
-   "slug": "loren-anderson",
-   "name": "Loren Anderson",
-   "war": "WWII",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-corporal-loren-anderson-wwii",
-   "hook": "Under a church pew when a shell comes down the aisle",
-   "status": "scheduled",
-   "scheduled_for": "2027-01-03T10:00:00-05:00",
-   "post_ids": {
-    "metricool_tiktok": 486322987,
-    "uuid_tiktok": "-2364277312262419588",
-    "metricool_youtube": 486323002,
-    "uuid_youtube": "4094755872392497617"
-   },
-   "notes": "75.0 s. December full (20 published). January now has 14 of 20 posts. Next free slot: 3 January 12:00 ET. His own part in the chapel fight rests on the page alone; place, unit, night fighting there and Ohrdruf are confirmed elsewhere."
-  },
-  {
-   "slug": "reeff",
-   "name": "James Reeff",
-   "war": "Vietnam",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/us-marine-corps-lcpl-james-reeff-vietnam",
-   "hook": "Wounded in Operation Starlite, August 1965",
-   "status": "skipped",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Too thin: the page, a press release and a newspaper all say only that he was wounded in Operation Starlite, with no unit, place, action or injury (2026-12-26)."
-  },
-  {
-   "slug": "patton",
-   "name": "Curtis Ray Patton",
-   "war": "Vietnam",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/vietnam/us-army-staff-sergeant-curtis-ray-patton",
-   "hook": "Left behind in the sand near Hue; his Purple Heart turned up in Dallas 58 years later",
-   "status": "scheduled",
-   "scheduled_for": "2027-01-03T12:00:00-05:00",
-   "post_ids": {
-    "metricool_tiktok": 486473763,
-    "uuid_tiktok": "919476118139849616",
-    "metricool_youtube": 486473785,
-    "uuid_youtube": "670740268635540228"
-   },
-   "notes": "75.0 s. December full (20 published). January now has 16 of 20 posts. Next free slots: 3 January 18:00 ET, 4 January 10:00 ET; then January is full. His face is never shown: no picture or description could be read."
-  },
-  {
-   "slug": "palmieri",
-   "name": "Vincent Palmieri Jr.",
-   "war": "Vietnam",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/us-marine-corps-cpl-vincent-palmieri-jr-vietnam",
-   "hook": "Behind a tank, then inside a bunker: twice his cover did not hold",
-   "status": "scheduled",
-   "scheduled_for": "2027-01-03T18:00:00-05:00",
-   "post_ids": {
-    "metricool_tiktok": 486687846,
-    "uuid_tiktok": "-5695129220862686235",
-    "metricool_youtube": 486687880,
-    "uuid_youtube": "-2446042829896855749"
-   },
-   "notes": "75.0 s. December full (20 published). January now has 18 of 20 posts. Next free slot: 4 January 10:00 ET, the last one; after that January is full. His two wounds rest on the mission's own pages; battle, unit, retirement, bank career and veterans' work are confirmed elsewhere. His face is never shown: no picture or description could be read."
-  },
-  {
-   "slug": "kaczmarek",
-   "name": "Walter Kaczmarek",
-   "war": "Vietnam",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/us-marine-corps-corporal-walter-kaczmarek-vietnam",
-   "hook": "Draws the short straw, goes in first; flies home first class",
-   "status": "scheduled",
-   "scheduled_for": "2027-01-04T10:00:00-05:00",
-   "post_ids": {
-    "metricool_tiktok": 486951658,
-    "uuid_tiktok": "1640857799245710535",
-    "metricool_youtube": 486951683,
-    "uuid_youtube": "-5806519900037559401"
-   },
-   "notes": "75.0 s. December full (20 published). January is now full too (20 of 20 posts): do not make another video before 1 January unless the owner upgrades Metricool; from then on the first free slot is 1 February 10:00 ET. Sources differ on who took the flag down in Hue and when: one names him and Alan McDonald at 16:03, another Gunnery Sgt. Thomas and an unnamed Marine at about 14:00, so the film gives no hour. The straw, the rice, the three soldiers and the first-class seat rest on the summaries of his own filmed interviews. His face is never shown: no picture or description could be read."
-  },
-  {
-   "slug": "teunissen",
-   "name": "Kenneth Teunissen",
-   "war": "Vietnam",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-staff-sergeant-kenneth-teunisse-vietnam",
-   "hook": "Hit in the leg while giving cover fire, February 1970",
-   "status": "skipped",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Too thin: page and press release give only draft year, leg wound under cover fire in February 1970; no unit or place (read 2026-12-26)."
-  },
-  {
-   "slug": "carmona",
-   "name": "Daniel Carmona",
-   "war": "Vietnam",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-specialist-daniel-carmona-vietnam",
-   "hook": "173rd Airborne, booby trap, November 1968",
-   "status": "skipped",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Too thin: one trail, third in line, a booby trap, 1 November 1968; nothing else about the man and no independent source (2027-01-01)."
-  },
-  {
-   "slug": "durante",
-   "name": "Angelo Durante",
-   "war": "WWII",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-private-angelo-durante",
-   "hook": "His sister's scrapbook stops before the war; 17 Tiger tanks hit his battalion on its first day",
-   "status": "scheduled",
-   "scheduled_for": "2027-02-01T10:00:00-05:00",
-   "post_ids": {
-    "tiktok_metricool": 497467089,
-    "tiktok_uuid": "6147950850126989463",
-    "youtube_metricool": 497467132,
-    "youtube_uuid": "-3113987895123358473"
-   },
-   "notes": "75.0 s. January full (20 of 20 waiting), so the first February slot. February now has 2 of 20 posts. Next free slots: 1 February 12:00 ET, 18:00 ET. The tanks are history of his battalion (1st of the 180th); where he himself stood that day is not known. His page alone gives the scrapbook, the clerk's job and the Bronze Star. His face is invented: no picture could be read."
-  },
-  {
-   "slug": "bailey",
-   "name": "Doyle Charles Bailey",
-   "war": "WWII",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/wwii-bailey-private-first-class-doyle-bailey",
-   "hook": "Medical detachment, 362nd Infantry, wounded in the Apennines, September 1944",
-   "status": "skipped",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Too thin: 773 characters; no account of how he was wounded, and a search found no independent source for him (2027-01-01)."
-  },
-  {
-   "slug": "poles",
-   "name": "Richard Poles",
-   "war": "WWII",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-pfc-richard-poles-ww2",
-   "hook": "Riding on a tank when a Panzerfaust hits; the two friends beside him are killed",
-   "status": "scheduled",
-   "scheduled_for": "2027-02-01T12:00:00-05:00",
-   "post_ids": {
-    "tiktok_metricool": 497725855,
-    "tiktok_uuid": "-3517443500761723689",
-    "youtube_metricool": 497725896,
-    "youtube_uuid": "4845537441333003433"
-   },
-   "notes": "75.0 s. January full (20 of 20 waiting). February now has 4 of 20 posts. Next free slots: 1 February 18:00 ET, 2 February 10:00 ET. Second source: the burial list of the Netherlands American Cemetery (both men, 407th Infantry, 11 April 1945). Not known: who sat on which side, the exact hill. Faces invented. The Oxford Leader article 'Sgt. stripes received 75 years later' could not be opened: not used."
-  },
-  {
-   "slug": "walsh",
-   "name": "Tyson Walsh",
-   "war": "GWOT",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-major-tyson-walsh-afghanistan",
-   "hook": "Alone on a road inside the base before sunrise, he finds an insurgent slipping through a gate",
-   "status": "scheduled",
-   "scheduled_for": "2027-02-02T10:00:00-05:00",
-   "post_ids": {
-    "tiktok_metricool": 498362095,
-    "tiktok_uuid": "-3161516159925794280",
-    "youtube_metricool": 498362146,
-    "youtube_uuid": "1988449573597693499"
-   },
-   "notes": "January is full (20 posts). Fight details come from cp-journal.com, a written summary of his own podcast interview; the audio itself could not be opened. Told as \"he believes\" that it was a suicide bomber. Sources differ on the hour (3 a.m. or just before sunrise)."
-  },
-  {
-   "slug": "stasney",
-   "name": "Cole Stasney",
-   "war": "GWOT",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-oef-cole-stasney",
-   "hook": "He shuts the truck door; the next thing he knows he is upside down and cannot breathe",
-   "status": "scheduled",
-   "scheduled_for": "2027-02-01T18:00:00-05:00",
-   "post_ids": {
-    "tiktok_metricool": 498044248,
-    "tiktok_uuid": "4707766381458113405",
-    "youtube_metricool": 498044287,
-    "youtube_uuid": "-3198405496179440186"
-   },
-   "notes": "75.0 s. January full. February now has 6 of 20 posts. Next free slots: 2 February 10:00 ET, 12:00 ET. Second source: Companions for Heroes, June 2012 (date, place, 500-pound bomb, unit, brain injury, shelter animal). Sgt. Doohen's part, the fourth truck and the position in the truck rest on Stasney's own account. The animal's species is not given and not shown; the page writes her name Io in the text and Lo in the heading. The two sources count the wounded flown to Bagram differently, so no number. Faces invented; how Doohen's name is spoken is a guess."
-  },
-  {
-   "slug": "cloninger",
-   "name": "Robert Cloninger",
-   "war": "Vietnam",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/usmc-corporal-robert-cloninger-vietnam",
-   "hook": "92 Marines in one training platoon: one gets Hawaii, he is one of the other 91",
-   "status": "scheduled",
-   "scheduled_for": "2027-02-02T18:00:00-05:00",
-   "post_ids": {
-    "tiktok_metricool": 498898010,
-    "tiktok_uuid": "4869371420071903515",
-    "youtube_metricool": 498898033,
-    "youtube_uuid": "5775630979701492559"
-   },
-   "notes": "75.0 s. January full. February now has 12 of 20 posts. Next free slots: 3 February 10:00, 12:00, 18:00 ET, 4 February 10:00 (then February is full). Second sources: WECT 12 Feb 2026 and WWAY 26 Apr 2026 (his own interviews). Date and place of the wound are not given anywhere, so the film names none. Sources say shoulder, arm and upper arm: the voice says arm. 77 days and 6,000 Americans are facts about the siege, not about how long he was there. No readable picture: face invented; how his name is spoken is a guess. Wife unnamed, seen only as a shape."
-  },
-  {
-   "slug": "tanaka",
-   "name": "Thomas Tanaka",
-   "war": "Korea",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-pfc-thomas-tanaka-korean-war",
-   "hook": "19th Regiment, 24th Division",
-   "status": "skipped",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Too thin: page and press release say only drafted November 1950, wounded by a mortar at Kumsong, October 1951; no account of the day (read 2027-01-01)."
-  },
-  {
-   "slug": "volock",
-   "name": "Frank Volock",
-   "war": "Korea",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/frank-volock-corporal-united-states-army",
-   "hook": "Thrown into the air by a shell, he wakes half a mile away: somebody dragged him. The farm he ran from is where he feels safe",
-   "status": "scheduled",
-   "scheduled_for": "2027-02-02T12:00:00-05:00",
-   "post_ids": {
-    "tiktok_metricool": 498681311,
-    "tiktok_uuid": "4744247311505835264",
-    "youtube_metricool": 498681324,
-    "youtube_uuid": "-2261749490485866994"
-   },
-   "notes": "75.0 s. January full (20 posts). February now has 10 of 20 posts. Next free slots: 2 February 18:00 ET, 3 February 10:00 ET. Second sources: two obituaries (March 2025) for farm, Korea, wound, medals, dates; the war details are his own account on the story page only. No readable picture: face invented."
-  },
-  {
-   "slug": "evans",
-   "name": "Edward P. Evans",
-   "war": "Korea",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-command-sergeant-major-edward-evans-korean-war",
-   "hook": "Enlisted 1948, 20-year veteran",
-   "status": "todo",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Read 2027-01-01: story page thin (forward observer, G Company, 9th Infantry, September 1950, mortar round lands behind him in his foxhole, hospital in Tokyo), but a longer interview should be at gulfcoastmedia.com/stories/silverhill-purple-heart-recipient-has-vivid-memories-of-war,113816 (search first). Decide after reading it. 2 Jan 2027: one search (\"Command Sergeant Major Edward Evans Korean War Silverhill Purple Heart recipient has vivid memories of war\") returns gulfcoastnewstoday.com/stories/silverhill-purple-heart-recipient-has-vivid-memories-of-war,113816 , yellowhammernews.com and the story page, so all can be opened after it."
-  },
-  {
-   "slug": "flavio-martinez",
-   "name": "Flavio Martinez",
-   "war": "GWOT",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/staff-sergeant-flavio-martinez-united-states-air-force",
-   "hook": "Injured near Bagram, 21 December 2015",
-   "status": "todo",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Read 2027-01-01: detailed page, many sources (OSI, Task and Purpose). Six airmen killed: needs great care, no blast on people."
-  },
-  {
-   "slug": "martino",
-   "name": "Amanda Martino",
-   "war": "GWOT",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/amanda-martino-senior-airman-united-states-marine-corps-and-air-force",
-   "hook": "Marine, then Air Force",
-   "status": "todo",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Added 2027-01-01 from a search; page not read yet."
-  },
-  {
-   "slug": "gerbeth",
-   "name": "Richard Gerbeth Jr.",
-   "war": "GWOT",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/richard-gerbeth-jr-sergeant-united-states-navy-and-army",
-   "hook": "Navy, then Army",
-   "status": "todo",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Added 2027-01-01 from a search; page not read yet."
-  },
-  {
-   "slug": "blair",
-   "name": "Stephen Blair",
-   "war": "GWOT",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-sgm-stephen-blair-operation-enduring-freedom",
-   "hook": "Gunner in a vehicle hit by a bomb in Zabul, July 2012",
-   "status": "todo",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Read 2027-01-01: about 190 words. Thin."
-  },
-  {
-   "slug": "burdette",
-   "name": "Justin Burdette",
-   "war": "GWOT",
-   "url": "https://www.purpleheartmission.org/stories-of-valor/sgt-justin-burdette-united-states-army-operation-enduring-freedom",
-   "hook": "Hit by a 107 mm rocket on foot patrol, Wardak, 9 June 2013",
-   "status": "todo",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Read 2027-01-01: about 320 words; rocket went through his left leg and exploded behind him; retired 24 Dec 2014; boat captain, fishing with veterans, drove the Purple Heart Truck 2017 and 2018. Needs a second source. No second source found in one search."
-  }
- ]
+  "stories": [
+    {
+      "slug": "mchenry",
+      "name": "William S. McHenry Jr.",
+      "war": "WWII",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-2lt-william-mchenry-world-war-ii-",
+      "hook": "Pilot holds a burning B-24 steady so six can bail out",
+      "status": "scheduled",
+      "scheduled_for": "2027-01-01T12:00:00-05:00",
+      "post_ids": {
+        "tiktok_metricool": 483012072,
+        "uuid": "7835354289761173611"
+      },
+      "notes": "Private test published 2026-12-23 14:20 ET (Metricool 482989619). Moved from 30 December: the 20 December posts are used up."
+    },
+    {
+      "slug": "pirga",
+      "name": "Michael J. Pirga",
+      "war": "WWII",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/wwii/us-army-air-force-ssg-michael-pirga",
+      "hook": "Buried under a collapsed barracks at Pearl Harbor, dug out by comrades",
+      "status": "scheduled",
+      "scheduled_for": "2026-12-24T12:05:00-05:00",
+      "post_ids": {
+        "tiktok_metricool": 483957936,
+        "tiktok_uuid": "-2370137166355739932",
+        "youtube_metricool": 483957967,
+        "youtube_uuid": "1966304377517394776"
+      },
+      "notes": "71.9 s. Second source: Hickam casualty list (Air Force history, Appendix F). Moved up; published 2026-12-24 12:05 ET."
+    },
+    {
+      "slug": "fike",
+      "name": "Zachariah Fike",
+      "war": "GWOT",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/zachariah-fike-captain-united-states-army",
+      "hook": "A tarnished medal in an antique shop leads to a story",
+      "status": "scheduled",
+      "scheduled_for": "2026-12-25T05:05:00-05:00",
+      "post_ids": {
+        "metricool_tiktok": 485355270,
+        "uuid_tiktok": "-966195391688520639",
+        "uuid_youtube": "-2252188441609744799"
+      },
+      "notes": "73.8 s. Moved up from 1 January at the owner's request."
+    },
+    {
+      "slug": "leavey",
+      "name": "Megan Leavey",
+      "war": "GWOT",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/megan-leavey-corporal-united-states-marine-corps",
+      "hook": "Marine reunited with her military dog Rex",
+      "status": "scheduled",
+      "scheduled_for": "2027-01-01T10:00:00-05:00",
+      "post_ids": {
+        "metricool_tiktok": 485145747,
+        "metricool_youtube": 485145756
+      },
+      "notes": "Finished 2026-12-24; December posts were used up, so first January slot."
+    },
+    {
+      "slug": "hackford",
+      "name": "Richard Hackford Jr.",
+      "war": "Vietnam",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/vietnam-air-force-col-richard-hackford-jr",
+      "hook": "F-105 pilot shot down over Laos in 1966",
+      "status": "scheduled",
+      "scheduled_for": "2026-12-24T18:21:00-05:00",
+      "post_ids": {
+        "metricool": 484926612,
+        "uuid": "-4595439841664283520"
+      },
+      "notes": "Owner asked for it to go out at once, 2026-12-24. TikTok and YouTube in one post."
+    },
+    {
+      "slug": "anderson-james",
+      "name": "James Anderson Jr.",
+      "war": "Vietnam",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/us-marine-corps-pfc-james-anderson-vietnam",
+      "hook": "First Black Marine to receive the Medal of Honor for Vietnam service",
+      "status": "scheduled",
+      "scheduled_for": "2026-12-24T20:14:00-05:00",
+      "post_ids": {
+        "metricool_tiktok": 485018024,
+        "metricool_youtube": 485023215
+      },
+      "notes": "TikTok published 2026-12-24 20:14. YouTube failed on the daily upload quota, so it is set for 2026-12-25 10:00 ET. TikTok confirmed live."
+    },
+    {
+      "slug": "davis",
+      "name": "Ralph Lester Davis",
+      "war": "WWII",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/world-war-ii-army-ralph-davis",
+      "hook": "Tank shelled and burned in Holland, 1944",
+      "status": "scheduled",
+      "scheduled_for": "2026-12-24T18:23:00-05:00",
+      "post_ids": {
+        "metricool": 484926656,
+        "uuid": "1233885850798279468"
+      },
+      "notes": "Owner asked for it to go out at once, 2026-12-24. TikTok and YouTube in one post."
+    },
+    {
+      "slug": "isom",
+      "name": "Luther J. Isom",
+      "war": "WWII",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/world-war-ii-us-navy-seaman-first-class-luther-isom",
+      "hook": "Killed aboard USS Arizona",
+      "status": "scheduled",
+      "scheduled_for": "2027-01-01T18:00:00-05:00",
+      "post_ids": {
+        "metricool_tiktok": 485460519,
+        "uuid_tiktok": "4763785063341182512",
+        "metricool_youtube": 485460537,
+        "uuid_youtube": "2485411943778242027"
+      },
+      "notes": "73.4 s. December was at its 20 posts (18 published, 2 waiting), so first free January slot. The next free slot is 2 January 10:00 ET."
+    },
+    {
+      "slug": "capers",
+      "name": "James Capers Jr.",
+      "war": "Vietnam",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/us-marine-corpos-maj-james-capers-jr-medal-of-honor",
+      "hook": "Marine major, three Purple Hearts, Medal of Honor",
+      "status": "scheduled",
+      "scheduled_for": "2026-12-24T18:19:00-05:00",
+      "post_ids": {
+        "metricool": 484926564,
+        "uuid": "6440920093129526926"
+      },
+      "notes": "Owner asked for it to go out at once, 2026-12-24. TikTok and YouTube in one post."
+    },
+    {
+      "slug": "detommaso",
+      "name": "Dominick De Tommaso",
+      "war": "WWII",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/tech-sgt-dominick-detommaso-us-army-world-war-ii",
+      "hook": "Combat engineer, D-Day and the Bulge",
+      "status": "skipped",
+      "scheduled_for": null,
+      "post_ids": {},
+      "notes": "Too thin: the page does not say how he was wounded, its service years disagree, and no independent source for his own story was found (2026-12-25)."
+    },
+    {
+      "slug": "oliver",
+      "name": "John D. Oliver",
+      "war": "WWII/Korea/Vietnam",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/wwii-korea-vietnam-cmsgt-john-d-oliver",
+      "hook": "Wounded on a 1944 bombing mission",
+      "status": "skipped",
+      "scheduled_for": null,
+      "post_ids": {},
+      "notes": "Too thin: one short paragraph without date, unit, place or injury, and no independent source found (2026-12-25)."
+    },
+    {
+      "slug": "craig",
+      "name": "Warren Craig",
+      "war": "WWII",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/water-tender-second-class-warren-craig-united-states-navy-world-war-ii-a-story-of-valor",
+      "hook": "Injured near Guadalcanal, 1942",
+      "status": "scheduled",
+      "scheduled_for": "2027-01-02T10:00:00-05:00",
+      "post_ids": {
+        "metricool_tiktok": 485674060,
+        "uuid_tiktok": "-8660729355786694872",
+        "metricool_youtube": 485674082,
+        "uuid_youtube": "4521618453712095757"
+      },
+      "notes": "75.0 s. December full (20 of 20). The page's date for joining USS Shubrick is impossible (she was commissioned in February 1943), so the film gives none. Next free slot: 2 January 12:00 ET."
+    },
+    {
+      "slug": "nadal",
+      "name": "Ramon \"Tony\" Nadal",
+      "war": "Vietnam",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-col-ramon-tony-nadal-vietnam",
+      "hook": "7th Cavalry officer",
+      "status": "scheduled",
+      "scheduled_for": "2026-12-24T22:00:00-05:00",
+      "post_ids": {
+        "metricool_tiktok": 485091993,
+        "metricool_youtube": 485092018
+      },
+      "notes": "TikTok 2026-12-24 22:00, YouTube 2026-12-25 12:00 (daily upload quota). TikTok confirmed live."
+    },
+    {
+      "slug": "pixler",
+      "name": "Ross Pixler",
+      "war": "GWOT",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/ross-pixler-captain-united-states-army",
+      "hook": "Dropped at night with no weapon, he walks back to his men by the stars",
+      "status": "scheduled",
+      "scheduled_for": "2027-01-02T12:00:00-05:00",
+      "post_ids": {
+        "metricool_tiktok": 485947057,
+        "uuid_tiktok": "-3376169493182658615",
+        "metricool_youtube": 485947078,
+        "uuid_youtube": "-4135691036519936060"
+      },
+      "notes": "75.3 s. December full (20 published). January now has 10 of 20 posts. Next free slot: 2 January 18:00 ET."
+    },
+    {
+      "slug": "parlatore",
+      "name": "Carl Pio Parlatore",
+      "war": "Vietnam",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/us-air-force-carl-pio-parlatore-vietnam",
+      "hook": "Hung in a tree under fire, used as bait; the helicopter that came for him crashed",
+      "status": "scheduled",
+      "scheduled_for": "2027-01-02T18:00:00-05:00",
+      "post_ids": {
+        "metricool_tiktok": 486186431,
+        "uuid_tiktok": "-2393100776632399988",
+        "metricool_youtube": 486186257,
+        "uuid_youtube": "955420946058265591"
+      },
+      "notes": "75.0 s. December full (20 published). January now has 12 of 20 posts. Next free slot: 3 January 10:00 ET."
+    },
+    {
+      "slug": "biles",
+      "name": "Denzil \"Buster\" Biles",
+      "war": "WWII",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/army-pfc-denzil-biles",
+      "hook": "Anzio, February 1944",
+      "status": "skipped",
+      "scheduled_for": null,
+      "post_ids": {},
+      "notes": "Too thin: the page gives no unit, date, place or injury, only \"wounded at Anzio\" (2026-12-25)."
+    },
+    {
+      "slug": "loren-anderson",
+      "name": "Loren Anderson",
+      "war": "WWII",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-corporal-loren-anderson-wwii",
+      "hook": "Under a church pew when a shell comes down the aisle",
+      "status": "scheduled",
+      "scheduled_for": "2027-01-03T10:00:00-05:00",
+      "post_ids": {
+        "metricool_tiktok": 486322987,
+        "uuid_tiktok": "-2364277312262419588",
+        "metricool_youtube": 486323002,
+        "uuid_youtube": "4094755872392497617"
+      },
+      "notes": "75.0 s. December full (20 published). January now has 14 of 20 posts. Next free slot: 3 January 12:00 ET. His own part in the chapel fight rests on the page alone; place, unit, night fighting there and Ohrdruf are confirmed elsewhere."
+    },
+    {
+      "slug": "reeff",
+      "name": "James Reeff",
+      "war": "Vietnam",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/us-marine-corps-lcpl-james-reeff-vietnam",
+      "hook": "Wounded in Operation Starlite, August 1965",
+      "status": "skipped",
+      "scheduled_for": null,
+      "post_ids": {},
+      "notes": "Too thin: the page, a press release and a newspaper all say only that he was wounded in Operation Starlite, with no unit, place, action or injury (2026-12-26)."
+    },
+    {
+      "slug": "patton",
+      "name": "Curtis Ray Patton",
+      "war": "Vietnam",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/vietnam/us-army-staff-sergeant-curtis-ray-patton",
+      "hook": "Left behind in the sand near Hue; his Purple Heart turned up in Dallas 58 years later",
+      "status": "scheduled",
+      "scheduled_for": "2027-01-03T12:00:00-05:00",
+      "post_ids": {
+        "metricool_tiktok": 486473763,
+        "uuid_tiktok": "919476118139849616",
+        "metricool_youtube": 486473785,
+        "uuid_youtube": "670740268635540228"
+      },
+      "notes": "75.0 s. December full (20 published). January now has 16 of 20 posts. Next free slots: 3 January 18:00 ET, 4 January 10:00 ET; then January is full. His face is never shown: no picture or description could be read."
+    },
+    {
+      "slug": "palmieri",
+      "name": "Vincent Palmieri Jr.",
+      "war": "Vietnam",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/us-marine-corps-cpl-vincent-palmieri-jr-vietnam",
+      "hook": "Behind a tank, then inside a bunker: twice his cover did not hold",
+      "status": "scheduled",
+      "scheduled_for": "2027-01-03T18:00:00-05:00",
+      "post_ids": {
+        "metricool_tiktok": 486687846,
+        "uuid_tiktok": "-5695129220862686235",
+        "metricool_youtube": 486687880,
+        "uuid_youtube": "-2446042829896855749"
+      },
+      "notes": "75.0 s. December full (20 published). January now has 18 of 20 posts. Next free slot: 4 January 10:00 ET, the last one; after that January is full. His two wounds rest on the mission's own pages; battle, unit, retirement, bank career and veterans' work are confirmed elsewhere. His face is never shown: no picture or description could be read."
+    },
+    {
+      "slug": "kaczmarek",
+      "name": "Walter Kaczmarek",
+      "war": "Vietnam",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/us-marine-corps-corporal-walter-kaczmarek-vietnam",
+      "hook": "Draws the short straw, goes in first; flies home first class",
+      "status": "scheduled",
+      "scheduled_for": "2027-01-04T10:00:00-05:00",
+      "post_ids": {
+        "metricool_tiktok": 486951658,
+        "uuid_tiktok": "1640857799245710535",
+        "metricool_youtube": 486951683,
+        "uuid_youtube": "-5806519900037559401"
+      },
+      "notes": "75.0 s. December full (20 published). January is now full too (20 of 20 posts): do not make another video before 1 January unless the owner upgrades Metricool; from then on the first free slot is 1 February 10:00 ET. Sources differ on who took the flag down in Hue and when: one names him and Alan McDonald at 16:03, another Gunnery Sgt. Thomas and an unnamed Marine at about 14:00, so the film gives no hour. The straw, the rice, the three soldiers and the first-class seat rest on the summaries of his own filmed interviews. His face is never shown: no picture or description could be read."
+    },
+    {
+      "slug": "teunissen",
+      "name": "Kenneth Teunissen",
+      "war": "Vietnam",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-staff-sergeant-kenneth-teunisse-vietnam",
+      "hook": "Hit in the leg while giving cover fire, February 1970",
+      "status": "skipped",
+      "scheduled_for": null,
+      "post_ids": {},
+      "notes": "Too thin: page and press release give only draft year, leg wound under cover fire in February 1970; no unit or place (read 2026-12-26)."
+    },
+    {
+      "slug": "carmona",
+      "name": "Daniel Carmona",
+      "war": "Vietnam",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-specialist-daniel-carmona-vietnam",
+      "hook": "173rd Airborne, booby trap, November 1968",
+      "status": "skipped",
+      "scheduled_for": null,
+      "post_ids": {},
+      "notes": "Too thin: one trail, third in line, a booby trap, 1 November 1968; nothing else about the man and no independent source (2027-01-01)."
+    },
+    {
+      "slug": "durante",
+      "name": "Angelo Durante",
+      "war": "WWII",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-private-angelo-durante",
+      "hook": "His sister's scrapbook stops before the war; 17 Tiger tanks hit his battalion on its first day",
+      "status": "scheduled",
+      "scheduled_for": "2027-02-01T10:00:00-05:00",
+      "post_ids": {
+        "tiktok_metricool": 497467089,
+        "tiktok_uuid": "6147950850126989463",
+        "youtube_metricool": 497467132,
+        "youtube_uuid": "-3113987895123358473"
+      },
+      "notes": "75.0 s. January full (20 of 20 waiting), so the first February slot. February now has 2 of 20 posts. Next free slots: 1 February 12:00 ET, 18:00 ET. The tanks are history of his battalion (1st of the 180th); where he himself stood that day is not known. His page alone gives the scrapbook, the clerk's job and the Bronze Star. His face is invented: no picture could be read."
+    },
+    {
+      "slug": "bailey",
+      "name": "Doyle Charles Bailey",
+      "war": "WWII",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/wwii-bailey-private-first-class-doyle-bailey",
+      "hook": "Medical detachment, 362nd Infantry, wounded in the Apennines, September 1944",
+      "status": "skipped",
+      "scheduled_for": null,
+      "post_ids": {},
+      "notes": "Too thin: 773 characters; no account of how he was wounded, and a search found no independent source for him (2027-01-01)."
+    },
+    {
+      "slug": "poles",
+      "name": "Richard Poles",
+      "war": "WWII",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-pfc-richard-poles-ww2",
+      "hook": "Riding on a tank when a Panzerfaust hits; the two friends beside him are killed",
+      "status": "scheduled",
+      "scheduled_for": "2027-02-01T12:00:00-05:00",
+      "post_ids": {
+        "tiktok_metricool": 497725855,
+        "tiktok_uuid": "-3517443500761723689",
+        "youtube_metricool": 497725896,
+        "youtube_uuid": "4845537441333003433"
+      },
+      "notes": "75.0 s. January full (20 of 20 waiting). February now has 4 of 20 posts. Next free slots: 1 February 18:00 ET, 2 February 10:00 ET. Second source: the burial list of the Netherlands American Cemetery (both men, 407th Infantry, 11 April 1945). Not known: who sat on which side, the exact hill. Faces invented. The Oxford Leader article 'Sgt. stripes received 75 years later' could not be opened: not used."
+    },
+    {
+      "slug": "walsh",
+      "name": "Tyson Walsh",
+      "war": "GWOT",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-major-tyson-walsh-afghanistan",
+      "hook": "Alone on a road inside the base before sunrise, he finds an insurgent slipping through a gate",
+      "status": "scheduled",
+      "scheduled_for": "2027-02-02T10:00:00-05:00",
+      "post_ids": {
+        "tiktok_metricool": 498362095,
+        "tiktok_uuid": "-3161516159925794280",
+        "youtube_metricool": 498362146,
+        "youtube_uuid": "1988449573597693499"
+      },
+      "notes": "January is full (20 posts). Fight details come from cp-journal.com, a written summary of his own podcast interview; the audio itself could not be opened. Told as \"he believes\" that it was a suicide bomber. Sources differ on the hour (3 a.m. or just before sunrise)."
+    },
+    {
+      "slug": "stasney",
+      "name": "Cole Stasney",
+      "war": "GWOT",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-oef-cole-stasney",
+      "hook": "He shuts the truck door; the next thing he knows he is upside down and cannot breathe",
+      "status": "scheduled",
+      "scheduled_for": "2027-02-01T18:00:00-05:00",
+      "post_ids": {
+        "tiktok_metricool": 498044248,
+        "tiktok_uuid": "4707766381458113405",
+        "youtube_metricool": 498044287,
+        "youtube_uuid": "-3198405496179440186"
+      },
+      "notes": "75.0 s. January full. February now has 6 of 20 posts. Next free slots: 2 February 10:00 ET, 12:00 ET. Second source: Companions for Heroes, June 2012 (date, place, 500-pound bomb, unit, brain injury, shelter animal). Sgt. Doohen's part, the fourth truck and the position in the truck rest on Stasney's own account. The animal's species is not given and not shown; the page writes her name Io in the text and Lo in the heading. The two sources count the wounded flown to Bagram differently, so no number. Faces invented; how Doohen's name is spoken is a guess."
+    },
+    {
+      "slug": "cloninger",
+      "name": "Robert Cloninger",
+      "war": "Vietnam",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/usmc-corporal-robert-cloninger-vietnam",
+      "hook": "92 Marines in one training platoon: one gets Hawaii, he is one of the other 91",
+      "status": "scheduled",
+      "scheduled_for": "2027-02-02T18:00:00-05:00",
+      "post_ids": {
+        "tiktok_metricool": 498898010,
+        "tiktok_uuid": "4869371420071903515",
+        "youtube_metricool": 498898033,
+        "youtube_uuid": "5775630979701492559"
+      },
+      "notes": "75.0 s. January full. February now has 12 of 20 posts. Next free slots: 3 February 10:00, 12:00, 18:00 ET, 4 February 10:00 (then February is full). Second sources: WECT 12 Feb 2026 and WWAY 26 Apr 2026 (his own interviews). Date and place of the wound are not given anywhere, so the film names none. Sources say shoulder, arm and upper arm: the voice says arm. 77 days and 6,000 Americans are facts about the siege, not about how long he was there. No readable picture: face invented; how his name is spoken is a guess. Wife unnamed, seen only as a shape."
+    },
+    {
+      "slug": "tanaka",
+      "name": "Thomas Tanaka",
+      "war": "Korea",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-pfc-thomas-tanaka-korean-war",
+      "hook": "19th Regiment, 24th Division",
+      "status": "skipped",
+      "scheduled_for": null,
+      "post_ids": {},
+      "notes": "Too thin: page and press release say only drafted November 1950, wounded by a mortar at Kumsong, October 1951; no account of the day (read 2027-01-01)."
+    },
+    {
+      "slug": "volock",
+      "name": "Frank Volock",
+      "war": "Korea",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/frank-volock-corporal-united-states-army",
+      "hook": "Thrown into the air by a shell, he wakes half a mile away: somebody dragged him. The farm he ran from is where he feels safe",
+      "status": "scheduled",
+      "scheduled_for": "2027-02-02T12:00:00-05:00",
+      "post_ids": {
+        "tiktok_metricool": 498681311,
+        "tiktok_uuid": "4744247311505835264",
+        "youtube_metricool": 498681324,
+        "youtube_uuid": "-2261749490485866994"
+      },
+      "notes": "75.0 s. January full (20 posts). February now has 10 of 20 posts. Next free slots: 2 February 18:00 ET, 3 February 10:00 ET. Second sources: two obituaries (March 2025) for farm, Korea, wound, medals, dates; the war details are his own account on the story page only. No readable picture: face invented."
+    },
+    {
+      "slug": "evans",
+      "name": "Edward P. Evans",
+      "war": "Korea",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-command-sergeant-major-edward-evans-korean-war",
+      "hook": "Enlisted 1948, 20-year veteran",
+      "status": "skipped",
+      "scheduled_for": null,
+      "post_ids": {},
+      "notes": "Too thin: read 2 Jan 2027, story page and three news pages give only the foxhole mortar of September 1950 and the Tokyo hospital; no account of his own."
+    },
+    {
+      "slug": "flavio-martinez",
+      "name": "Flavio Martinez",
+      "war": "GWOT",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/staff-sergeant-flavio-martinez-united-states-air-force",
+      "hook": "Injured near Bagram, 21 December 2015",
+      "status": "todo",
+      "scheduled_for": null,
+      "post_ids": {},
+      "notes": "Read 2027-01-01: detailed page, many sources (OSI, Task and Purpose). Six airmen killed: needs great care, no blast on people."
+    },
+    {
+      "slug": "martino",
+      "name": "Amanda Martino",
+      "war": "GWOT",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/amanda-martino-senior-airman-united-states-marine-corps-and-air-force",
+      "hook": "Marine, then Air Force",
+      "status": "todo",
+      "scheduled_for": null,
+      "post_ids": {},
+      "notes": "Read 2 Jan 2027: long, strong page (Marine wireman, Lioness Program 2008, Delta gunner at Bagram 2013, two concussions on 10 August and 18 October, now works for a basketball league). Needs a second source. Others named on the page were killed: care."
+    },
+    {
+      "slug": "gerbeth",
+      "name": "Richard Gerbeth Jr.",
+      "war": "GWOT",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/richard-gerbeth-jr-sergeant-united-states-navy-and-army",
+      "hook": "In the dark, under fire, his lieutenant falls into a canal; the man who goes after him drives a delivery truck at home",
+      "status": "making",
+      "scheduled_for": null,
+      "post_ids": {},
+      "notes": "Making since 2 Jan 2027 02:10 ET."
+    },
+    {
+      "slug": "blair",
+      "name": "Stephen Blair",
+      "war": "GWOT",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-sgm-stephen-blair-operation-enduring-freedom",
+      "hook": "Gunner in a vehicle hit by a bomb in Zabul, July 2012",
+      "status": "todo",
+      "scheduled_for": null,
+      "post_ids": {},
+      "notes": "Read 2027-01-01: about 190 words. Thin."
+    },
+    {
+      "slug": "burdette",
+      "name": "Justin Burdette",
+      "war": "GWOT",
+      "url": "https://www.purpleheartmission.org/stories-of-valor/sgt-justin-burdette-united-states-army-operation-enduring-freedom",
+      "hook": "Hit by a 107 mm rocket on foot patrol, Wardak, 9 June 2013",
+      "status": "todo",
+      "scheduled_for": null,
+      "post_ids": {},
+      "notes": "Read 2027-01-01: about 320 words; rocket went through his left leg and exploded behind him; retired 24 Dec 2014; boat captain, fishing with veterans, drove the Purple Heart Truck 2017 and 2018. Needs a second source. No second source found in one search."
+    }
+  ]
 }
