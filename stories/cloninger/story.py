@@ -56,7 +56,7 @@ def walk(*a,**k): lib('palmieri').walk(*a,**k)
 def ports(J,*a): lib('nadal').ports(J,*a)
 def dn(cam,loc,tgt,lens=34,up=(0,1,0)): lib('stasney').look_at(cam,V(loc),V(tgt),up,lens)
 # ---------------------------------------------------------------- looks
-DECK=dict(sun=(-.62,.34,.40),sunc='#ffe2b0',sunp=3.1,amb_up='#a4b6d8',amb_dn='#80807c',fog='#e6dcc8',fogd=300,sky_top='#5f94d4',sky_hor='#f6e8cc',sky_bot='#cfcab8',ao=.5,beams=.15,plain=True)
+DECK=dict(sun=(-.62,.34,.40),sunc='#ffdc9c',sunp=3.5,amb_up='#8ea6d8',amb_dn='#80807c',fog='#e6dcc8',fogd=300,sky_top='#5f94d4',sky_hor='#f6e8cc',sky_bot='#cfcab8',ao=.5,beams=.15,plain=True)
 BEACH=dict(sun=(-.45,.52,.42),sunc='#ffe6ac',sunp=3.3,amb_up='#a8c4e8',amb_dn='#a09880',fog='#e8ecdc',fogd=700,sky_top='#3f90e0',sky_hor='#fbeecb',sky_bot='#bfe0e0',ao=.5,beams=.15,plain=True)
 DAWN=dict(sun=(.30,.80,.16),sunc='#ffb070',sunp=2.7,amb_up='#8c94c4',amb_dn='#6a6474',fog='#eeb48c',fogd=150,sky_top='#5470b8',sky_hor='#ffd29a',sky_bot='#d8a080',ao=.6,beams=.4,plain=True)
 RANK=dict(sun=(-.62,-.50,.42),sunc='#ffe6b8',sunp=2.7,amb_up='#a4b4d4',amb_dn='#84807c',fog='#e0dccc',fogd=90,sky_top='#6c9cd8',sky_hor='#f4e8d0',sky_bot='#cfcab8',ao=.3,beams=.15,plain=True)
@@ -100,7 +100,7 @@ def solid(J,name='man'):   # one mesh out of a jointed figure, for scatter()
 def block(skip=None,cols=7,rows=13,dx=1.02,dy=1.22,y0=0):   # seven files of thirteen: the ninety-one
     K=kit(*[solid(recruit(i)) for i in range(5)]); P=[((c*3+r*2+r*c)%5,((c-(cols-1)/2)*dx,y0+r*dy,0),(0,0,.03*math.sin(c*5+r*3)),1+.025*math.sin(c*3+r*7)) for r in range(rows) for c in range(cols) if not(skip and skip==(c,r))]; return scatter(K,P,'platoon')
 def deck(look=DECK):
-    s=reset(look); lib('nadal').ground(70,lambda x,y:0,('#b0a898','#b8b0a0','#a89f90'),46,3,(0,8),.3); [quads([((0,y,.012),(30,0,0),(0,.05,0))],mat('#dcd8c4')) for y in (-2.2,17.6)]; terrain(900,24,.3,40,('#8fa260','#9aac68','#849858'),(0,8,-.5),3); return s
+    s=reset(look); lib('nadal').ground(70,lambda x,y:0,('#c2a67c','#ccb188','#b89b72'),46,3,(0,8),.3); [quads([((0,y,.012),(30,0,0),(0,.05,0))],mat('#dcd8c4')) for y in (-2.2,17.6)]; terrain(900,24,.3,40,('#8fa260','#9aac68','#849858'),(0,8,-.5),3); return s
 def woods(look=JUNG,seed=2,trail=1.0,grass=1300,trees=44,wide=0):
     s=lib('kaczmarek').green(look,seed,trail,grass,(-10,10),(1.5,30),trees,True); rd=random.Random(seed+5); B=Batch()
     for i in range(70): sx=rd.choice((-1,1)); leafy(B,(sx*rd.uniform(trail+.5+wide,7),rd.uniform(3+2*wide,26),.2),rd.uniform(.9,2.3),rd,JG,7)

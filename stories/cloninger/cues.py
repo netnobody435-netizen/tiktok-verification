@@ -108,7 +108,7 @@ lane(bp(rng.normal(size=N),2200,5200)*(1+.3*np.sin(2*np.pi*9*tt)),Z((15.8,17.95,
 for a,g in ((15.95,.28),(16.35,.24),(16.75,.30),(17.15,.26),(17.5,.30)): shell_(a,g,True)
 add(fx,prop_(3.0,92),18.0,.12,.1)
 for i,a in enumerate(np.linspace(18.1,20.75,17)): shell_(a,rng.uniform(.12,.24),True)
-shell_(H1,.62); add(fx,ring_(1.6),H1+.25,.15); shell_(21.97,.20); shell_(22.62,.18); scuffle(21.3,22.3,.16); add(fx,crumble(1.2,20),21.4,.35)
+shell_(H1,.48); add(fx,ring_(1.6),H1+.25,.15); shell_(21.97,.20); shell_(22.62,.18); scuffle(21.3,22.3,.16); add(fx,crumble(1.2,20),21.4,.35)
 # the jungle
 birds(23.6,26.8,7,.10)
 for a in np.arange(23.6,25.0,.526): add(fx,step(150,1900,.8),a,.20); add(fx,leafr(.3),a+.1,.10,.3)
