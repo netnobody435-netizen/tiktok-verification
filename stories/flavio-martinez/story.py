@@ -112,7 +112,7 @@ def face(loc,rot=pi,k=1.0,helm=True,cap=False):
     return b,h,P
 def blink(P,*W): [on(o,lambda t,o=o:setattr(o,'hide_render',not any(a<t<b for a,b in W))) for o in P['lids']]
 DC=('#c9ae82','#b89b70','#d8c096','#a98c62')
-def haze(seed=1,n=7,x=(-5,5),y=(3,14),a=.16,size=(.8,2.2),z=.6): rd=random.Random(seed); [soft((rd.uniform(*x),rd.uniform(*y),z),-3+.35*i,9,3.2,1.4,seed=seed*9+i,life=(5,8),size=size,a=a,cols=DC) for i in range(n)]
+def haze(seed=1,n=7,x=(-5,5),y=(3,14),a=.16,size=(.8,2.2),z=.6): rd=random.Random(seed); [soft((rd.uniform(*x),rd.uniform(*y),z),-3+.35*i,3,3.2,1.4,seed=seed*9+i,life=(5,8),size=size,a=a*.55,cols=DC) for i in range(n)]; c_=bpy.context.scene.cycles; c_.transparent_max_bounces=14; c_.min_transparent_bounces=14
 # ---- the same place, three times
 SAME=(V((1.05,-5.4,1.50)),V((-.10,6.0,1.50)))
 def same(s,t,push=.10): aim(s.camera,SAME[0]+V((-.03*t,push*t,0)),SAME[1],30,.0)
@@ -190,19 +190,19 @@ def s09():   # nothing to hear
         if o.name.startswith('rifle'): o.parent=None; o.location=(.78,1.9,.07); o.rotation_euler=(0,1.5,.9)
     join(J,f); lib('gerbeth').post(lambda im,t:(im.astype('float32')*ease(t/.5)+__import__('numpy').float32([144,190,216])*(1-ease(t/.5))).astype('uint8')); motes(90,((-2,2),(-.5,4),(.0,1.8)),5,(.004,.014),(.05,.02,-.10),('#8d7450','#b0936a','#d8c096')); return lambda t:aim(s.camera,V((.35-.06*t,-.35+.05*t,.42)),V((-.02,2.3,.46)),29,.05-.03*t)
 def s10():   # alone at the front
-    s=road({**THIN,'fogd':34},far=False,stones=900); haze(4,9,(-5,4),(6,13),.34,(1.0,3.0),1.0); J=man(0); u=lambda t:ease((t-.15)/.7)
+    s=road({**THIN,'fogd':17},far=False,stones=900); haze(4,9,(-5,4),(6,13),.34,(1.0,3.0),1.0); J=man(0); u=lambda t:ease((t-.15)/.7)
     def f(t): kneel(J,0,-.55+.37*u(t)); J['root'].location=(-.25,1.2,J['root'].location.z); J['root'].rotation_euler=(0,0,pi+.15+.55*math.sin(t*1.3-.6)); pose(J,head=(.25*(1-u(t)),0,.25*math.sin(t*1.9)))
     join(J,f); lib('pixler').point(J); join(J,f); return lambda t:aim(s.camera,V((1.1-.2*t,-2.5-.35*t,.98+.08*t)),V((-.10,1.4,1.02)),29,.0)
 def s11():   # out there, or back there
-    s=road({**THIN,'sun':(-.50,-.60,.45),'fogd':26},far=False,stones=500); haze(4,5,(-4,4),(5,11),.26,(1.0,2.6),1.2); b,h,P=face((.02,0,1.05),pi,.96); [noshade(quads([((x,y,z),(r,0,0),(0,0,r*.6))],mat('#a98a62'),h)) for x,y,z,r in ((-.062,.158,.130,.016),(.070,.155,.115,.012),(.02,.168,.262,.018))]; tt=lambda t:-.50+1.05*ease((t-.75)/.45)-.50*ease((t-1.95)/.45)
+    s=road({**THIN,'sun':(-.50,-.60,.45),'fogd':13},far=False,stones=500); haze(4,5,(-4,4),(5,11),.26,(1.0,2.6),1.2); b,h,P=face((.02,0,1.05),pi,.96); [noshade(quads([((x,y,z),(r,0,0),(0,0,r*.6))],mat('#a98a62'),h)) for x,y,z,r in ((-.062,.158,.130,.016),(.070,.155,.115,.012),(.02,.168,.262,.018))]; tt=lambda t:-.50+1.05*ease((t-.75)/.45)-.50*ease((t-1.95)/.45)
     on(h,lambda t:setattr(h,'rotation_euler',(.02*math.sin(t*3),0,tt(t)))); on(b,lambda t:setattr(b,'location',(.02,0,1.05+.012*math.sin(t*5)))); blink(P,(.85,.95),(2.05,2.15)); return lambda t:aim(s.camera,V((.12-.05*t,-1.95+.07*t,1.56)),V((.0,0,1.48)),35,.0)
 def dressed(J,part,z0=-.12,z1=-.30,r=.082): loft([ring_z(z1,r,r),ring_z(z0,r*1.08,r*1.08)],mat('#efe9dc'),None,J[part],'dressing')
 def s12():   # against the wall
-    s=road({**THIN,'sun':(-.62,-.30,.42)},far=False); haze(6,6,(-5,2),(5,11),.26); A=man(1,arms=None); dressed(A,'shinR',-.10,-.30,.092); join(A,lambda t:(lib('pixler').sitting(A,(3.25,2.5,0),pi/2+.25,-.12+.05*math.sin(t*2)),reach(A,'L',(-.34,.05,-.02),(-1,-.3,-.2)),reach(A,'R',(.34,.05,-.02),(1,-.3,-.2)))); J=man(0,arms=None); to=lib('walsh').to
+    s=road({**THIN,'fogd':36,'sun':(-.62,-.30,.42)},far=False); haze(6,6,(-5,2),(5,11),.26); A=man(1,arms=None); dressed(A,'shinR',-.10,-.30,.092); join(A,lambda t:(lib('pixler').sitting(A,(3.25,2.5,0),pi/2+.25,-.12+.05*math.sin(t*2)),reach(A,'L',(-.34,.05,-.02),(-1,-.3,-.2)),reach(A,'R',(.34,.05,-.02),(1,-.3,-.2)))); J=man(0,arms=None); to=lib('walsh').to
     def f(t): kneel(J,0,-.52-.05*math.sin(t*3.5)); J['root'].location=(1.95,1.75,J['root'].location.z); J['root'].rotation_euler=(0,0,-.62); pose(J,head=(-.10+.35*ease((t-1.5)/.4),0,-.1)); w=math.sin(t*6); to(J,'R',(2.50+.04*w,2.42,.34+.05*abs(w))); to(J,'L',(2.44-.04*w,2.28,.34-.03*w))
     join(J,f); return lambda t:aim(s.camera,V((3.45-.12*t,-1.55+.10*t,1.15)),V((2.55,2.15,.66)),32,.01)
 def s12b():   # your post now
-    s=road({**THIN,'sun':(-.62,-.30,.42)},far=False); haze(6,7,(-5,2),(6,12),.26); A=man(1); dressed(A,'shinR',-.10,-.30,.092); join(A,lambda t:(kneel(A,0,-.16),setattr(A['root'],'location',(2.6,.6,A['root'].location.z)),setattr(A['root'],'rotation_euler',(0,0,pi+.10)),pose(A,head=(.02,0,-.30+.35*ease((t-.9)/.5))))); lib('pixler').point(A); J=man(0); to=lib('walsh').to; go=lambda t:ease((t-.95)/.9)
+    s=road({**THIN,'fogd':36,'sun':(-.62,-.30,.42)},far=False); haze(6,7,(-5,2),(6,12),.26); A=man(1); dressed(A,'shinR',-.10,-.30,.092); join(A,lambda t:(kneel(A,0,-.16),setattr(A['root'],'location',(2.6,.6,A['root'].location.z)),setattr(A['root'],'rotation_euler',(0,0,pi+.10)),pose(A,head=(.02,0,-.30+.35*ease((t-.9)/.5))))); lib('pixler').point(A); J=man(0); to=lib('walsh').to; go=lambda t:ease((t-.95)/.9)
     def f(t):
         g=go(t); J['root'].location=(1.95-.6*g,1.12+3.0*g*g,0); J['root'].rotation_euler=(0,0,-1.9+1.9*ease((t-.85)/.4)); lib('walsh').runp(J,7.5*t,.75*g); pose(J,body=(-.30*(1-g)-.20*g,0,0))
         if t<1.0: to(J,'L' if 0 else 'R',(2.44,.72,1.10)); reach(J,'L',(-.16,.30,.05),(-1,-.3,-.5))
