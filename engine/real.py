@@ -160,6 +160,10 @@ def _beams(s):
     d=lp.ico(1,lp.mat('#000000'),None,(0,0,0),3,name='airdome'); s.collection.objects.unlink(d); z.collection.objects.link(d); d.scale=(900,)*3; d.visible_shadow=d.visible_raycast=d.visible_glossy=False; cam_=s.camera; lp.ANIM.append((d,lambda t:setattr(d,'location',cam_.location)))
     return z
 def shoot(path,pct):
+    """LOOK['post'] = a function picture -> picture, laid over the finished frame: night goggles, blurred eyes (see `post` in stories/gerbeth)"""
+    _shoot(path,pct); f=lp.LOOK.get('post')
+    if f: import cv2; cv2.imwrite(path,f(cv2.imread(path)),[cv2.IMWRITE_JPEG_QUALITY,96])
+def _shoot(path,pct):
     """the picture, then the light in the air laid over it"""
     import cv2,numpy as np,os
     s=bpy.context.scene; s.render.resolution_percentage=pct; s.render.filepath=path; bpy.ops.render.render(write_still=True); z=lp.LOOK.get('_vol')
