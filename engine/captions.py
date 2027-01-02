@@ -47,7 +47,7 @@ def main(st,SD,WD,ROOT,preview=None):
             if a<=t<b:
                 used=True; al=min(1,(t-a)/.2+(.99 if a==0 else 0),(b-t)/.2 if b<st.END-.1 else 1); y=ly
                 for i,x in enumerate(ls):
-                    z=50 if i==0 else 38; ww=wid(c,x,z); text(c,70,y,x,z,WH if i==0 else GOLD,al,.14); y+=58
+                    eq=len(ls)>3; z=42 if eq else 50 if i==0 else 38; ww=wid(c,x,z); text(c,70,y,x,z,WH if i==0 or eq else GOLD,al,.14); y+=58
                 break
         if t>st.SOURCE[0]:
             used=True; text(c,70,1580,st.SOURCE[1],27,WH,min(1,(t-st.SOURCE[0])/.3)*.95,.14)
