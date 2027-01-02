@@ -192,3 +192,13 @@ This branch is public. Do not commit any file from the seven repos to it.
 - `par.py` can start at once and finished shots can be deleted and redone while it runs.
 - Web reader: pages open only after a search in the same run has returned their address. Search first; a refused page cannot be tried again.
 - 2250 frames took about 100 minutes, the whole run about 140. 58 MB, no re-encode.
+
+## Learned while making Gerbeth (2027-01-02), REAL=True
+- New in engine/real.py: `LOOK['post']` = a function picture -> picture, laid over the finished frame. In a story: `post(lambda im,t: ...)` after `reset`. Ready in stories/gerbeth: `nvg` (green night goggles with tube, grain and glow), `scope` (rifle glass with cross hairs), `dazed` (blur, white, seen twice).
+- New models in stories/gerbeth/story.py, call with `lib('gerbeth')`: `canal` (night canal with mirror water, road, vineyards, palms; `near=`/`farc=` keep the reeds off the picture), `splash`, `sol` (desert uniform of 2003 to 2005, `radio=`, `gog='up'/'down'`), `goggles`, `pack` (radio with aerial), `creep`, `prone`, `farmer`, `parachute_flare`, `lasers`, `van` and `town` (delivery van, American street), ship's radio room in s05, `carbine` with a working charging handle, `refinery`, `post_set` (checkpoint), corridor in s23, `arcom` (Army Commendation Medal, front and back).
+- Mirror water: a flat quad in its own colour plus `wet=dict(amount=1.55,cols=(colour,),ripple=.018)` and `plain=True`, or the land turns to puddles too.
+- `loft` closes its ends: rings on water need `obj` with side faces only.
+- Night-goggle brightness must come from red and green, not blue, or the sky outshines the men.
+- Medals: camera low, medal ends above y 1250; no number card over a medal.
+- The web reader only takes addresses that a search in the same run has returned: search first, always.
+- 2250 frames took about 75 minutes, the whole run about 115. 63 MB, no re-encode.

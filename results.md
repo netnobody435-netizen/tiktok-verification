@@ -24,9 +24,12 @@
 | walsh | 75 s | 2027-02-02 10:00 ET | REAL layer, one gate seen three times, shadows on a wall, 2 HITS, no card, no physics | not public yet |
 | volock | 75 s | 2027-02-02 12:00 ET | REAL layer, same hands-in-earth picture three times, onion rows by scatter, 3 HITS, 1 INSERT (15), no physics | not public yet |
 | cloninger | 75 s | 2027-02-02 18:00 ET | REAL layer, square of 92 men by scatter seen twice from straight above, 2 HITS, 1 INSERT (77), no physics | not public yet |
+| gerbeth | 75 s | 2027-02-03 10:00 ET | REAL layer, night goggles, rifle scope and blinded eyes laid over the frame, mirror water, 2 HITS, no card, no physics | not public yet |
 
 TikTok figures from Metricool, 1 January 2027 (views / likes / comments / shares). The two Medal of Honor films from before this pipeline: Adams 403 / 32, Agerholm 274 / 21. Best so far: Capers, Hackford, Pirga. The posts sent late in the evening of 24 December did worst (12 and 18 views).
 
 Evening of 1 January 2027: Leavey (75 s, dog story, 10:00 ET) is the best so far with 679 views and 74 likes in 8 hours. Hackford 561 / 78, Capers 514 / 36, Pirga 224 / 19, Fike 176 / 4, Davis 121 / 6, Anderson 22 / 1, Nadal 15 / 1. McHenry (50 s) 181 / 4 after 6 hours. So far the longer length does not seem to hurt; subject and hour of posting seem to matter more. Too few days to be sure.
 
 After midnight, 2 January 2027: Metricool shows the same figures as on the evening of 1 January; Isom (1 January 18:00 ET) has no row yet.
+
+3:38 ET, 2 January 2027: same figures again; Isom (public since 1 January 18:00 ET) still has no row. Three posts are due today: Craig, Pixler, Parlatore.
