@@ -159,7 +159,7 @@ def s05():   # a check with nothing filled in, and a name on it
     NS=150; sg=[(.075+.34*i/NS+.012*math.sin(i*.30),-.138+(.034-.018*i/NS)*math.sin(i*.30+1.2)*(1+.5*math.sin(i*.11))+.010*math.sin(i*.047),.0052) for i in range(NS+1)]; I=mat('#22346c'); S_=[tube(a,b,.0026,.0026,I,p,4) for a,b in zip(sg,sg[1:])]
     w=lambda t:max(0,min(1,(t-.55)/1.55)); [on(o,lambda t,o=o,i=i:setattr(o,'hide_render',w(t)*NS<i)) for i,o in enumerate(S_)]; H=lib('leavey'); R,fr=H.hand(None,(0,0,0),(0,0,0),SKN,'#8a5a4a',1.55); H.grip(fr,.62); pen=empty('pen'); tube((0,0,0),(0,0,.03),.002,.009,mat('#c8a850'),pen,7); tube((0,0,.03),(0,0,.27),.010,.011,mat('#26334c'),pen,8)
     def fn(t): u=w(t); i=min(NS,int(u*NS)); q=p.matrix_basis@V(sg[i]) ; lift=.05*(1-ease((t-.2)/.35))+.05*ease((t-2.15)/.4); q=q+V((0,0,lift)); pen.location=q; pen.rotation_euler=(.50,.52,0); R.location=q+V((.115,-.165,.055)); R.rotation_euler=(.10,-.35,.42)
-    on(R,fn); on(pen,lambda t:None); [on(x,lambda t:None) for q in fr for x in q if x]; return lambda t:dn(s.camera,(.10+.02*t,-.62+.03*t,1.62-.06*t),(.10,-.07,0),40)
+    on(R,fn); on(pen,lambda t:None); [on(x,lambda t:None) for q in fr for x in q if x]; return lambda t:dn(s.camera,(.15+.01*t,-.66+.03*t,1.98-.07*t),(.15,-.09,0),40)
 def trench(look,men=5,duck=None,seed=4):
     s=lib('palmieri').trench(look); M=[]
     for i,(sx,y) in enumerate(((1,2.9),(-1,4.2),(1,5.9),(-1,7.6),(1,9.6),(-1,11.6))[:men]):
