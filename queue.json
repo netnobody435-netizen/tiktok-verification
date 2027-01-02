@@ -473,11 +473,16 @@
    "name": "Amanda Martino",
    "war": "GWOT",
    "url": "https://www.purpleheartmission.org/stories-of-valor/amanda-martino-senior-airman-united-states-marine-corps-and-air-force",
-   "hook": "Marine, then Air Force",
-   "status": "making",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Read 2 Jan 2027: long, strong page (Marine wireman, Lioness Program 2008, Delta gunner at Bagram 2013, two concussions on 10 August and 18 October, now works for a basketball league). Needs a second source. Others named on the page were killed: care."
+   "hook": "She says I'm OK a hundred times and cannot feel her left side; what does a wireman tell her father?",
+   "status": "scheduled",
+   "scheduled_for": "2027-02-03T18:00:00-05:00",
+   "post_ids": {
+    "tiktok_metricool": 499845545,
+    "tiktok_uuid": "3508489720028351987",
+    "youtube_metricool": 499845607,
+    "youtube_uuid": "6209258551656336979"
+   },
+   "notes": "75.0 s. January full. February now has 18 of 20 posts; last free slot 4 February 10:00 ET. Second sources: New York National Guard and DVIDS 2014 (two Purple Hearts, Bagram 2013), Stony Brook, Glam4Good (roadside bomb, then suicide bomber). Dates and details of both attacks, the call to her father and the parkway rest on the story page alone. Where the medals were given differs: not said. Face invented; how Martino and Lobraico are spoken is a guess."
   },
   {
    "slug": "gerbeth",

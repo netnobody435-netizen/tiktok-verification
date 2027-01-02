@@ -14,7 +14,7 @@ Runs start every 4 hours and each has its own machine. If a story is `making` an
 Read `queue.json`. Resume a story in state `making`; otherwise take the first `todo`, set `making`, commit, push.
 Skip stories in state `assigned` (a parallel agent has them) and `ready` (finished, waiting for a posting slot).
 When fewer than 3 `todo` are left, add more from https://www.purpleheartmission.org/stories-of-valor-home .
-Metricool's free plan publishes 20 posts per calendar month (https://help.metricool.com/main-differences-between-free-and-paid-plans-bl0v9). Only published posts count, each network separately, so a video on TikTok and YouTube uses 2: about 10 videos a month. More can be scheduled, but they are not published. Paid plans have no monthly cap; if the owner says he upgraded, ignore the cap.
+Metricool's free plan publishes 20 posts per calendar month (https://help.metricool.com/main-differences-between-free-and-paid-plans-bl0v9). Only published posts count, each network separately, so a video on TikTok and YouTube uses 2: about 10 videos a month. More can be scheduled, but they are not published. Seen 2027-01-02: Metricool also limits free accounts, for now, to 4 YouTube videos a month; the fifth (Pixler) failed with "Due to high demand, Metricool Free accounts can temporarily publish 4 YouTube videos a month". TikTok still goes out. The owner was told. Still send both; check the YouTube status of the month's posts and say in the report if it has changed. Paid plans have no monthly cap; if the owner says he upgraded, ignore the cap.
 If this month's published plus waiting posts would pass 20, make the video and give it the first open slot next month. If next month is full too, stop: more videos would only pile up.
 
 ## 1. Facts
