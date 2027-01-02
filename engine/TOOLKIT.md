@@ -181,3 +181,14 @@ This branch is public. Do not commit any file from the seven repos to it.
 - The container can restart in the middle of a render: the frames stay. Run `python engine/par.py <slug>` again with `setsid nohup`.
 - To fix a few frames delete just those jpgs and run par.py for that shot.
 - 2250 frames took about 110 minutes, the whole run about 145. Came out at 97 MB: one re-encode at 8 Mbit/s.
+
+## Learned while making Cloninger (2027-01-02), REAL=True
+- New models in stories/cloninger/story.py, call with `lib('cloninger')`: `recruit` + `cover` (1960s Marine utilities, eight-pointed cap), `solid` (one mesh out of a jointed figure) + `block` (a whole platoon by scatter, one place left empty with `skip`), `deck`, `seabag`, bus and yellow footprints in s04 and s04b, `shoe`, blank check with a signature that writes itself in s05, `trench(look, duck=)` (men who duck at a time), `khe` (Khe Sanh base and hills from the air), `woods` (dense trail; `wide=` keeps plants off the lens), `jboot` (jungle boot and leg), arm with sleeve and hand in s14, X-ray of an upper arm in s15, calendar in s17, arrivals hall in s18, `shop` (woodworking shop), night room in s20, writing table and lit shed in s21, `US` (outlines of the south-eastern states) in s22, `veteran`.
+- `bust` rows seen from a distance need legs: add a loft below and lower the ground.
+- `palmieri.helm` hides the eyes of a `crop_hair` head: use `nadal.m1(h,.27,1.14)`.
+- `nadal.tracers` wants a list of starting points; keep its end at y 7 or more, or a tracer fills the picture.
+- Smoke near the camera: 150 lumps of .03 to .12, never 30 big ones.
+- Leaves for a frame in front of the lens: keep them below the face or leave them out.
+- `par.py` can start at once and finished shots can be deleted and redone while it runs.
+- Web reader: pages open only after a search in the same run has returned their address. Search first; a refused page cannot be tried again.
+- 2250 frames took about 100 minutes, the whole run about 140. 58 MB, no re-encode.

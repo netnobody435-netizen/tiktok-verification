@@ -403,11 +403,16 @@
    "name": "Robert Cloninger",
    "war": "Vietnam",
    "url": "https://www.purpleheartmission.org/stories-of-valor/usmc-corporal-robert-cloninger-vietnam",
-   "hook": "Delta Company, 1st Battalion, 26th Marines; local TV story as second source",
-   "status": "making",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Read 2027-01-01: short page, good second source at wect.com 2026/02/12 (92 in his platoon, 91 to Vietnam, grenade, did not notice the wound, 30 days in hospital, sent back). Possible."
+   "hook": "92 Marines in one training platoon: one gets Hawaii, he is one of the other 91",
+   "status": "scheduled",
+   "scheduled_for": "2027-02-02T18:00:00-05:00",
+   "post_ids": {
+    "tiktok_metricool": 498898010,
+    "tiktok_uuid": "4869371420071903515",
+    "youtube_metricool": 498898033,
+    "youtube_uuid": "5775630979701492559"
+   },
+   "notes": "75.0 s. January full. February now has 12 of 20 posts. Next free slots: 3 February 10:00, 12:00, 18:00 ET, 4 February 10:00 (then February is full). Second sources: WECT 12 Feb 2026 and WWAY 26 Apr 2026 (his own interviews). Date and place of the wound are not given anywhere, so the film names none. Sources say shoulder, arm and upper arm: the voice says arm. 77 days and 6,000 Americans are facts about the siege, not about how long he was there. No readable picture: face invented; how his name is spoken is a guess. Wife unnamed, seen only as a shape."
   },
   {
    "slug": "tanaka",
@@ -445,7 +450,7 @@
    "status": "todo",
    "scheduled_for": null,
    "post_ids": {},
-   "notes": "Read 2027-01-01: story page thin (forward observer, G Company, 9th Infantry, September 1950, mortar round lands behind him in his foxhole, hospital in Tokyo), but a longer interview should be at gulfcoastmedia.com/stories/silverhill-purple-heart-recipient-has-vivid-memories-of-war,113816 (search first). Decide after reading it."
+   "notes": "Read 2027-01-01: story page thin (forward observer, G Company, 9th Infantry, September 1950, mortar round lands behind him in his foxhole, hospital in Tokyo), but a longer interview should be at gulfcoastmedia.com/stories/silverhill-purple-heart-recipient-has-vivid-memories-of-war,113816 (search first). Decide after reading it. 2 Jan 2027: one search (\"Command Sergeant Major Edward Evans Korean War Silverhill Purple Heart recipient has vivid memories of war\") returns gulfcoastnewstoday.com/stories/silverhill-purple-heart-recipient-has-vivid-memories-of-war,113816 , yellowhammernews.com and the story page, so all can be opened after it."
   },
   {
    "slug": "flavio-martinez",
