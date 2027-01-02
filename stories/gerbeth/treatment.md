@@ -9,5 +9,5 @@ Signature shot: the same black canal bank, and the goggles come down: the whole 
 Peak: white, then a ringing blur, and one hand moving in slow motion.
 Near silences: the naked-eye dark before the goggles; the seconds after the mortar.
 Camera: fall with him to the water, low track with the squad, push to the face, goggle point of view, rise over the valley, slow motion, still medal turning to its bare back.
-HITS: the splash, the mortar. Card: 7 years.
+HITS: the splash, the mortar. No number card: the medals need the room.
 Last line answers the first: in the dark, and not alone.
