@@ -170,3 +170,14 @@ This branch is public. Do not commit any file from the seven repos to it.
 - Shoes need the ankle 2.5 cm lower than the old box boots, or they float.
 - A written summary of a podcast can hold what the story page leaves out: search the name with "podcast" and the place.
 - 2250 frames took about 115 minutes, the whole run about 140. Free slots in February start at 2 February 12:00.
+
+## Learned while making Volock (2027-01-01), REAL=True
+- New models in stories/volock/story.py, call with `lib('volock')`: `farm` (flat black-earth farm, rows of onions, white house, red barn; `snow=True`, `lit=True`), `rows` + `onionkit`, `onion`, `basket`, `hands` + `topcam` (two hands in the earth from straight above, any soil and sleeve), `frank(kind)` (boy, teen, young, war, tan uniform, man), `face_` + `lidf` (portrait whose eyes open), `korea` (shelled slope with stumps and hills), `post` (gun pit with the .30 calibre), `line_` (bunkers on the back of a hill), `path_`, `lipbags`, `cans` (tins on a wire), `rat`, `choc`, `thrown` (a man in the air), `hospital` (long 1950s ward), `cap_`, `helm_`.
+- `palmieri.RED` colours its bunkers and rooms: set it on the loaded module for other earth (see `lib` in volock).
+- `kaczmarek.flare` has a white core that is a block on a frozen HIT frame: scale its first lump to .3 (see `flare` in volock).
+- A `bust` seen lying or from behind at a distance ends at the chest: add belt and legs (s02, s17b).
+- Smoke and dirt of a blast go 3 m or more behind a man who must be seen.
+- Uniform cap: `helmet(hd,'overseas',.055)`, never `hat_on(garrison)`.
+- The container can restart in the middle of a render: the frames stay. Run `python engine/par.py <slug>` again with `setsid nohup`.
+- To fix a few frames delete just those jpgs and run par.py for that shot.
+- 2250 frames took about 110 minutes, the whole run about 145. Came out at 97 MB: one re-encode at 8 Mbit/s.

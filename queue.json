@@ -407,7 +407,7 @@
    "status": "todo",
    "scheduled_for": null,
    "post_ids": {},
-   "notes": "Added 2027-01-01 from a search; page not read yet."
+   "notes": "Read 2027-01-01: short page, good second source at wect.com 2026/02/12 (92 in his platoon, 91 to Vietnam, grenade, did not notice the wound, 30 days in hospital, sent back). Possible."
   },
   {
    "slug": "tanaka",
@@ -415,10 +415,10 @@
    "war": "Korea",
    "url": "https://www.purpleheartmission.org/stories-of-valor/us-army-pfc-thomas-tanaka-korean-war",
    "hook": "19th Regiment, 24th Division",
-   "status": "todo",
+   "status": "skipped",
    "scheduled_for": null,
    "post_ids": {},
-   "notes": "Added 2027-01-01 from a search; page not read yet."
+   "notes": "Too thin: page and press release say only drafted November 1950, wounded by a mortar at Kumsong, October 1951; no account of the day (read 2027-01-01)."
   },
   {
    "slug": "volock",
@@ -426,10 +426,15 @@
    "war": "Korea",
    "url": "https://www.purpleheartmission.org/stories-of-valor/frank-volock-corporal-united-states-army",
    "hook": "Thrown into the air by a shell, he wakes half a mile away: somebody dragged him. The farm he ran from is where he feels safe",
-   "status": "making",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Chosen 2027-01-01 evening. Second sources: Warwick Advertiser and Purta obituaries, March 2025."
+   "status": "scheduled",
+   "scheduled_for": "2027-02-02T12:00:00-05:00",
+   "post_ids": {
+    "tiktok_metricool": 498681311,
+    "tiktok_uuid": "4744247311505835264",
+    "youtube_metricool": 498681324,
+    "youtube_uuid": "-2261749490485866994"
+   },
+   "notes": "75.0 s. January full (20 posts). February now has 10 of 20 posts. Next free slots: 2 February 18:00 ET, 3 February 10:00 ET. Second sources: two obituaries (March 2025) for farm, Korea, wound, medals, dates; the war details are his own account on the story page only. No readable picture: face invented."
   },
   {
    "slug": "evans",
@@ -440,7 +445,7 @@
    "status": "todo",
    "scheduled_for": null,
    "post_ids": {},
-   "notes": "Added 2027-01-01 from a search; page not read yet."
+   "notes": "Read 2027-01-01: story page thin (forward observer, G Company, 9th Infantry, September 1950, mortar round lands behind him in his foxhole, hospital in Tokyo), but a longer interview should be at gulfcoastmedia.com/stories/silverhill-purple-heart-recipient-has-vivid-memories-of-war,113816 (search first). Decide after reading it."
   },
   {
    "slug": "flavio-martinez",
@@ -451,7 +456,7 @@
    "status": "todo",
    "scheduled_for": null,
    "post_ids": {},
-   "notes": "Added 2027-01-01 from a search; page not read yet."
+   "notes": "Read 2027-01-01: detailed page, many sources (OSI, Task and Purpose). Six airmen killed: needs great care, no blast on people."
   },
   {
    "slug": "martino",
@@ -495,7 +500,7 @@
    "status": "todo",
    "scheduled_for": null,
    "post_ids": {},
-   "notes": "Read 2027-01-01: about 320 words; rocket went through his left leg and exploded behind him; retired 24 Dec 2014; boat captain, fishing with veterans, drove the Purple Heart Truck 2017 and 2018. Needs a second source."
+   "notes": "Read 2027-01-01: about 320 words; rocket went through his left leg and exploded behind him; retired 24 Dec 2014; boat captain, fishing with veterans, drove the Purple Heart Truck 2017 and 2018. Needs a second source. No second source found in one search."
   }
  ]
 }
