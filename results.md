@@ -25,6 +25,7 @@
 | volock | 75 s | 2027-02-02 12:00 ET | REAL layer, same hands-in-earth picture three times, onion rows by scatter, 3 HITS, 1 INSERT (15), no physics | not public yet |
 | cloninger | 75 s | 2027-02-02 18:00 ET | REAL layer, square of 92 men by scatter seen twice from straight above, 2 HITS, 1 INSERT (77), no physics | not public yet |
 | gerbeth | 75 s | 2027-02-03 10:00 ET | REAL layer, night goggles, rifle scope and blinded eyes laid over the frame, mirror water, 2 HITS, no card, no physics | not public yet |
+| flavio-martinez | 74.5 s | 2027-02-03 12:00 ET | REAL layer, one road seen three times from the same camera, straight-down shots, no HIT (people died in the blast), no card, no physics | not public yet |
 
 TikTok figures from Metricool, 1 January 2027 (views / likes / comments / shares). The two Medal of Honor films from before this pipeline: Adams 403 / 32, Agerholm 274 / 21. Best so far: Capers, Hackford, Pirga. The posts sent late in the evening of 24 December did worst (12 and 18 views).
 

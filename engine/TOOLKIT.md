@@ -202,3 +202,13 @@ This branch is public. Do not commit any file from the seven repos to it.
 - Medals: camera low, medal ends above y 1250; no number card over a medal.
 - The web reader only takes addresses that a search in the same run has returned: search first, always.
 - 2250 frames took about 75 minutes, the whole run about 115. 63 MB, no re-encode.
+
+## Learned while making Flavio Martinez (2027-01-02), REAL=True
+- New models in stories/flavio-martinez/story.py, call with `lib('flavio-martinez')`: `road` (dirt road, mud walls, bare winter trees; `mark=True` a dark patch), `peaks` (snow mountains, no shadow: mountains that cast one put the whole evening in the dark), `moto` (small motorcycle with rider), `man` (2015 OCP uniform), `patrol` (thirteen walkers), `over` (straight down), `same` (one camera used three times), `case_` (flag-draped case, 13 stripes that fit, blue at the head over the left shoulder), `bay` (C-17 cargo hold), `left` (gear on the ground), `smokes` (smoke grenade), jail corridor in s05, `hangar_row`.
+- Overlapping big see-through lumps are the slowest thing there is: nine clouds of nine took 45 s a frame, and with few layers they look like glass blocks. Let the fog (fogd 9 to 17) hide the background and keep lumps very faint (a .08 to .15, 3 a cloud, `transparent_max_bounces` 14): 5 s a frame.
+- `leavey.ground` lies amp*.8 below zero: with people or stands on it use amp .015, or they float. Look for a gap between feet and shadow.
+- The `post` picture is BGR: give colours as blue, green, red.
+- A label with more than three lines (names of the dead) is now white and one size, so nobody stands out.
+- No HIT on a blast that killed people.
+- The web reader opens a page only after a search returned its address; an unanswered one costs five minutes. Search first.
+- 2235 frames took about 115 minutes, the whole run about 155. 82 MB, no re-encode.

@@ -457,11 +457,16 @@
    "name": "Flavio Martinez",
    "war": "GWOT",
    "url": "https://www.purpleheartmission.org/stories-of-valor/staff-sergeant-flavio-martinez-united-states-air-force",
-   "hook": "Injured near Bagram, 21 December 2015",
-   "status": "making",
-   "scheduled_for": null,
-   "post_ids": {},
-   "notes": "Read 2027-01-01: detailed page, many sources (OSI, Task and Purpose). Six airmen killed: needs great care, no blast on people."
+   "hook": "He walks in front; the bomb comes from behind. Then he goes back in three times, the last time when nobody is left to save",
+   "status": "scheduled",
+   "scheduled_for": "2027-02-03T12:00:00-05:00",
+   "post_ids": {
+    "tiktok_metricool": 499448716,
+    "tiktok_uuid": "-6355978286223767085",
+    "youtube_metricool": 499448777,
+    "youtube_uuid": "3166387449752997405"
+   },
+   "notes": "74.5 s. January full. February now has 16 of 20 posts. Next free slots: 3 February 18:00 ET, 4 February 10:00 ET (then February is full: stop until the owner upgrades or a month frees up). Second sources: Mid-Hudson News, Hudson Valley Post, AP (job, unit, honorary agent), OSI and Air Force Times (the attack, the six). His treating two men, the smoke, the three trips and the journey home rest on the story page alone. Sources differ on whether the motorcycle stopped or drove in: worded around. Face invented; smoke color and the notebook are invented details; how Flavio and Bonacasa are spoken is a guess."
   },
   {
    "slug": "martino",
