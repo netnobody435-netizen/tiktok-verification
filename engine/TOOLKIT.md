@@ -212,3 +212,12 @@ This branch is public. Do not commit any file from the seven repos to it.
 - No HIT on a blast that killed people.
 - The web reader opens a page only after a search returned its address; an unanswered one costs five minutes. Search first.
 - 2235 frames took about 115 minutes, the whole run about 155. 82 MB, no re-encode.
+
+## Learned while making Martino (2027-01-02), REAL=True
+- New models in stories/martino/story.py, call with `lib('martino')`: `face` (woman's portrait with `hair_`: hairline, tied back or `loose`; `civil=True` takes off pockets and collar; lids, `talk` for a moving mouth), `amy`, `flat` (portrait lying on its back, seen from straight above), `back` (bed of a truck at night), `truck` (Cougar with a gun aimed from inside), `halt`, switchboard in s05 (jacks, patch cords, a hand that plugs in), `wire` (a bead of light on a telephone wire), gym in s08, `phone`, cinema in s15, silhouettes driving past a window in s17, `sight` (a gunner's black and white screen, with signal loss at `imp`), `dash` + `rig` (behind the wheel: the same seat on any road), `shine`, party and popping balloon in s25, `s26` basketball arena.
+- `bust` without a cap is bald at the front: women need `hair_`. Portrait sun nearly in front (x under .2), or the shadow of the nose bends the mouth.
+- On a HIT frame the thing must already have happened: put the change .03 s before the HIT time.
+- Check small lit things (a phone, a lamp) against the caption line at y 1330, too: one shot was rendered twice for that.
+- Nothing red may fly over a face.
+- Editing story.py while par.py runs is safe: each shot reads it when it starts.
+- 2250 frames took about 155 minutes, the whole run about 210. 97 MB: one re-encode at 8 Mbit/s.
